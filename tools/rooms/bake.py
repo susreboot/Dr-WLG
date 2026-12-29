@@ -9,13 +9,24 @@ T0 = time.time()
 FLIP = [0, 2, 1]   # corner order after Blender turns a triangle over
 def say(*a, sep=' '): print(f'[{time.time() - T0:6.1f}s]', *a, sep=sep, flush=True)
 
-def face_room(objs, scene):
-    """Turns over every piece whose back, not its front, is what people see: light is only calculated for the front."""
+def tree_of(objs):
     from mathutils.bvhtree import BVHTree
     P, F = [], []
-    for o in scene: k = len(P); P += [v.co.copy() for v in o.data.vertices]; F += [tuple(i + k for i in f.vertices) for f in o.data.polygons]
-    tree = BVHTree.FromPolygons(P, F); w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall']; hubs = [V((x * w, y * l, z)) for x in (-.6, 0, .6) for y in (-.75, -.25, .25, .75) for z in (.35, 1.6, h * .75)]; rnd = np.random.default_rng(1); turned = []
-    def seen(p): return sum(tree.ray_cast(p, d.normalized(), d.length)[0] is None for d in (q - p for q in hubs))
+    for o in objs: k = len(P); P += [v.co.copy() for v in o.data.vertices]; F += [tuple(i + k for i in f.vertices) for f in o.data.polygons]
+    return BVHTree.FromPolygons(P, F)
+def hubs(): w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall']; return [V((x * w, y * l, z)) for x in (-.6, 0, .6) for y in (-.75, -.25, .25, .75) for z in (.35, 1.6, h * .75)]
+TREE = None
+def outdoors(p, n):
+    """Points that stick out through a wall or the ceiling and that nobody indoors can see. The sky lights them, and that light would run along the piece into the room."""
+    w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall'] if kit.room['ceiling'] == 'flat' else 1e9; e = .002; out = np.flatnonzero((np.abs(p[:, 0]) > w - e) | (np.abs(p[:, 1]) > l - e) | (p[:, 2] > h - e) | (p[:, 2] < e)); m = np.zeros(len(p), bool); H = hubs()
+    for i in out:
+        q = V(p[i]) + V(n[i]) * .004; m[i] = all((d := t - q).dot(V(n[i])) <= 0 or TREE.ray_cast(q, d.normalized(), d.length)[0] is not None for t in H)
+    return m
+
+def face_room(objs, scene):
+    """Turns over every piece whose back, not its front, is what people see: light is only calculated for the front."""
+    tree = tree_of(scene); H = hubs(); rnd = np.random.default_rng(1); turned = []
+    def seen(p): return sum(tree.ray_cast(p, d.normalized(), d.length)[0] is None for d in (q - p for q in H))
     for o in objs:
         f = o.data.polygons
         if not len(f): continue
@@ -27,7 +38,7 @@ def face_room(objs, scene):
             continue
         s, m = 0, min(40, len(f) * 2)
         for i in rnd.choice(len(f), m, p=a / a.sum()): c, n = f[int(i)].center, f[int(i)].normal * .003; s += seen(c + n) - seen(c - n)
-        if s < -.04 * m * len(hubs): o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}] at {tuple(round(x, 2) for x in sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices))}")
+        if s < -.04 * m * len(H): o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}] at {tuple(round(x, 2) for x in sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices))}")
     say(f'turned {len(turned)} pieces to face the room', *turned[:60], sep='\n   ') if turned else say('all pieces face the room')
 
 def charts(objs, size, gap=5):
@@ -89,7 +100,8 @@ def bake_verts(o, samples, layer):
     vi = np.empty(n, np.int32); me.loops.foreach_get('vertex_index', vi); nm = np.empty(n * 3, np.float32); me.corner_normals.foreach_get('vector', nm); nm = nm.reshape(n, 3); key = np.column_stack([vi, np.round(nm * 3).astype(np.int32)]); _, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel(); k = inv.max() + 1
     cnt = np.bincount(inv, minlength=k); q = np.column_stack([np.bincount(inv, c[:, j], k) for j in range(3)]) / cnt[:, None]
     ls = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', ls); lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); nxt = np.arange(n) + 1; nxt[ls + lt - 1] = ls; A, B = np.concatenate([inv, inv[nxt]]), np.concatenate([inv[nxt], inv])
-    y = q.mean(1); near = np.zeros(k); np.maximum.at(near, A, y[B]); bad = y < np.maximum(near * .06, 1e-6)
+    co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); first = np.unique(inv, return_index=True)[1]; hid = outdoors(co.reshape(-1, 3)[vi[first]], nm[first]) if TREE else np.zeros(k, bool); say(hid.sum(), 'points of', o.name, 'are out of doors and borrow their light')
+    y = q.mean(1); near = np.zeros(k); np.maximum.at(near, A, np.where(hid, 0, y)[B]); bad = hid | (y < np.maximum(near * .06, 1e-6))
     bad |= (y > 5 * near) & (y > .5 * np.percentile(y, 99.5)) | (y > CAP.get(layer.removesuffix('back'), 1e9))   # stray sparks: far brighter than anything around, or than full sun
     for _ in range(12):
         if not bad.any(): break
@@ -164,7 +176,7 @@ def bake(samples, size=1536):
     for m in bpy.data.materials:
         for n in (m.node_tree.nodes if m.node_tree else []):
             if n.type == 'BSDF_PRINCIPLED': i = n.inputs['Metallic']; metal.append((m.node_tree, i, i.default_value, i.links[0].from_socket if i.links else None)); [m.node_tree.links.remove(l) for l in list(i.links)]; i.default_value = 0
-    layers = ['day'] + (['flame'] if room['flame'] else []); maps = {}; verts = {}
+    global TREE; TREE = tree_of([o for o in [L, *[x for x, _ in X]] if o]); layers = ['day'] + (['flame'] if room['flame'] else []); maps = {}; verts = {}
     for y in layers:
         if y == 'flame':
             for m in bpy.data.materials:
