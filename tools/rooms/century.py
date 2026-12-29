@@ -110,7 +110,7 @@ def cushion(lo, hi, m, r=.05, puff=.02):
 door = (-DOOR_W / 2, DOOR_W / 2, 0, DOOR_H); wu, ww, z0, z1 = -.15, 4.60, .98, 2.72
 hole = window('L', wu, ww, z0, z1, steel, glass, cols=4, rows=2, sash=False, casing=False, deep=.24); slab(0, terr, along=1); slab(T, tiles, up=False)
 wall('L', wallg, 0, None, [hole]); wall('R', wallc); wall('F', wallg, 0, None, [door]); wall('B', wallg, 0, None, [door]); slabw('L', wu - ww / 2 - .06, wu + ww / 2 + .06, -.22, .085, z0 - .035, z0 + .004, birch, .006, 1)
-for a, b, c, d_ in ((wu - ww / 2 - .014, wu - ww / 2 + .003, z0, z1 + .014), (wu + ww / 2 - .003, wu + ww / 2 + .014, z0, z1 + .014), (wu - ww / 2, wu + ww / 2, z1 - .003, z1 + .014)): slabw('L', a, b, -.012, .004, c, d_, steel, 0)   # steel angle: covers the hairline between plaster and reveal
+for a, b, c, d_ in ((wu - ww / 2 - .014, wu - ww / 2 + .003, z0, z1 + .014), (wu + ww / 2 - .003, wu + ww / 2 + .014, z0, z1 + .014), (wu - ww / 2, wu + ww / 2, z1 - .003, z1 + .014)): slabw('L', a, b, .0005, .004, c, d_, steel, 0)   # steel angle: covers the hairline between plaster and reveal
 slabw('L', wu - ww / 2, wu + ww / 2, -.150, -.096, z0 - .004, z0 + .016, steel, .002, 1)
 for i in (1, 2, 3): u = wu - ww / 2 + ww * i / 4; slabw('L', u - .024, u + .024, -.155, -.075, z0, z1, steel, .003, 2)
 trim([(0, 0), (.030, 0), (.016, .008), (.008, .02), (.006, .10), (0, .102)], black, 0); trim([(0, -.045), (.016, -.045), (.022, -.03), (.022, 0)], birch, T, doors=False)
