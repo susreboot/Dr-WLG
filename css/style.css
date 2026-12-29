@@ -16,18 +16,19 @@ button.solid{background:var(--red);border-color:var(--red);color:#fff}button.sol
 :focus-visible{outline:3px solid #ffd479;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,2.4vw,32px);pointer-events:none;transition:opacity .5s}
-header>*{pointer-events:auto}header div{display:flex;gap:8px;flex:none}#where{font-size:19px;text-shadow:0 1px 10px #000a}
+header>*{pointer-events:auto}header div{display:flex;gap:8px;flex:none}#where{font-size:19px;text-shadow:0 1px 3px #000c,0 0 16px #000c}
 .lobby header,.lobby footer{opacity:0}
 /* nothing should stand between the visitor and the room: controls fade when they are not used */
-header::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(180deg,rgb(8 6 5/.5),rgb(8 6 5/0));pointer-events:none;z-index:-1}
+body:has(#title.on) #where{opacity:0}#where{transition:opacity .8s}
 .idle header,.idle footer{opacity:0;transition-duration:1.6s}.idle header>*,.idle footer>*{pointer-events:none}.idle #view{cursor:none}.idle #caption{bottom:clamp(22px,5vh,52px);background:rgb(10 8 7/.42)}
 #title{position:fixed;left:clamp(20px,4vw,64px);bottom:clamp(250px,34vh,330px);max-width:min(440px,calc(100vw - 40px));opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 2.4s;pointer-events:none;text-shadow:0 1px 2px #000a,0 0 26px #000c}
+#title::before{content:"";position:absolute;inset:-90px -150px -80px -160px;z-index:-1;background:radial-gradient(closest-side,rgb(10 7 5/.72),rgb(10 7 5/.55) 45%,rgb(10 7 5/0))}
 #title.on{opacity:1;transform:none;transition-delay:.5s}#title p{margin:0}#t-year{font:400 clamp(17px,1.5vw,21px)/1.3 Besley,Georgia,serif;color:#ecd9b4}#title h2{margin:2px 0 12px;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.01em}#t-text{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
 .lobby #title,.open #title{opacity:0;transition-delay:0s;transition-duration:.4s}#state2{position:fixed;inset:auto 0 46%;margin:0;text-align:center;color:var(--dim);pointer-events:none}
 #lobby{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,5vw,72px);padding-bottom:clamp(28px,7vh,84px);background:linear-gradient(0deg,rgb(14 11 12/.92),rgb(14 11 12/.55) 36%,rgb(14 11 12/0) 72%)}
 #lobby h1{margin:0;font-size:clamp(38px,6vw,76px);letter-spacing:-.015em}#lobby p{margin:0;max-width:60ch;font-size:clamp(16px,1.4vw,19px)}#state{color:var(--dim);min-height:1.55em;font-size:15px!important}
 #load{height:3px;max-width:420px;background:var(--line)}#bar{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
-footer{position:fixed;inset:auto 0 0;padding:44px clamp(16px,2.4vw,32px) 14px;background:linear-gradient(0deg,rgb(14 11 12/.86) 45%,rgb(14 11 12/0));pointer-events:none;transition:opacity .5s}
+footer{position:fixed;inset:auto 0 0;padding:44px clamp(16px,2.4vw,32px) 14px;background:linear-gradient(0deg,rgb(14 11 12/.8),rgb(14 11 12/.5) 45%,rgb(14 11 12/0));pointer-events:none;transition:opacity .5s}
 footer>*{pointer-events:auto}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
 #chips,#rooms{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}#chips button{flex:none;font-weight:400}#chips button[aria-pressed=true]{background:var(--paper);color:var(--text)}
 .tour{display:flex;gap:8px;flex:none}#play{min-width:112px}
@@ -51,7 +52,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   .bar{flex-direction:column-reverse;align-items:stretch;gap:8px}.tour{justify-content:space-between}#play{flex:1}
   /* not quite opaque: some browsers skip the part of the canvas behind an opaque full-width sheet, and pick the wrong part */
   #panel{background:rgb(247 245 239/.985);top:auto;left:0;right:0;bottom:0;width:auto;max-height:48%;padding:18px 18px 26px;z-index:2}#panel h2{font-size:22px}
-  #caption{bottom:218px}.open footer{visibility:hidden}#title{bottom:310px}#title h2{margin-bottom:8px}
+  #state2{bottom:68%}#caption{bottom:218px}.open footer{visibility:hidden}#title{bottom:310px}#title h2{margin-bottom:8px}
 }
 @media(max-height:560px) and (min-width:860px){#panel{max-height:calc(100% - 96px)}.open footer{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

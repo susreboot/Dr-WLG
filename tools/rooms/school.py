@@ -52,6 +52,7 @@ def vct(S=2048, name='vct', spread=.05, accents=(), seed=2):
         scuff = np.asarray(im.filter(ImageFilter.GaussianBlur(1.4))) / 255; out = out * (1 - .30 * scuff[..., None]) * (1 + .018 * w[..., None]); hh += -(1 - e) * .0005 + noise(S, 1.6, 30, 3, 60) * .00006; r = .20 + rr + .045 * w + .22 * scuff + .25 * (1 - e) + .02 * noise(S, .5, 33)
         return out, normal(hh, px), pack(np.clip(r, .09, .9))
     return once(name, make)
+def half(a): return (a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4
 def acoustic(S=2048):
     """Lay-in ceiling: 2 x 4 ft mineral tiles with pinholes and fissures in a white T-bar grid. One picture is 2.44 m: eight tiles, no two of one tone."""
     def make():
@@ -63,14 +64,14 @@ def acoustic(S=2048):
             d.line(p, fill=g.randint(0, 70), width=g.randint(2, 5), joint='curve')
         hole = 1 - np.asarray(im.resize((S, S), Image.BOX)) / 255; y, x = np.mgrid[0:S, 0:S] * px; dx = np.minimum(x % .6096, .6096 - x % .6096); dy = np.minimum(y % 1.2192, 1.2192 - y % 1.2192); dd = np.minimum(dx, dy); bar = dd < .012; edge = np.exp(-((dd - .0135) / .0018) ** 2)
         n = np.random.default_rng(11); tone = 1 - n.random((2, 4)) * .085; warm = n.random((2, 4)) * .035; ty, tx = (y // 1.2192).astype(int) % 2, (x // .6096).astype(int) % 4; tn, wm = tone[ty, tx], warm[ty, tx]
-        c = np.where(bar, .90, (.815 + .012 * noise(S, 1.0, 4, 4)) * tn) * (1 - .62 * hole * ~bar) * (1 - .60 * edge); h = np.where(bar, .0016, 0) - hole * .0022 * ~bar - edge * .001 + noise(S, .4, 5, 60) * .00015 * ~bar; w = np.where(bar, 0, wm); return np.stack([c, c * (.992 - w * .5), c * (.965 - w * 1.6)], 2), normal(h, px), pack(np.where(bar, .45, .95))
-    return once('acoustic2', make)
+        c = np.where(bar, .90, (.815 + .012 * noise(S, 1.0, 4, 4)) * tn) * (1 - .62 * hole * ~bar) * (1 - .60 * edge); h = np.where(bar, .0016, 0) - hole * .0022 * ~bar - edge * .001 + noise(S, .4, 5, 60) * .00015 * ~bar; w = np.where(bar, 0, wm); return np.stack([c, c * (.992 - w * .5), c * (.965 - w * 1.6)], 2), half(normal(h, px)), half(pack(np.where(bar, .45, .95)))
+    return once('acoustic3', make)
 def stained(S=512):
     """One ceiling tile that has met a leak: brown tide lines, faded inwards."""
     def make():
         a = np.asarray(Image.open(acoustic()['d']).convert('RGB').crop((0, 0, 512, 1024)).resize((S, 2 * S))) / 255; y, x = np.mgrid[0:2 * S, 0:S] / S; n = noise(S, 1.5, 5, 1, 40, 2 * S) * .05; o = np.zeros((2 * S, S))
         for cx, cy, r, k in ((.30, 1.45, .30, 1), (.42, 1.38, .19, .8)): d = np.hypot(x - cx, (y - cy) * .9) + n; o += k * (np.exp(-((d - r) / .012) ** 2) * .8 + np.where(d < r, .22 + .35 * np.exp(-(r - d) / .06), 0))
-        o = np.clip(o, 0, 1)[..., None]; return (a * (1 - o * np.array([.22, .36, .55])),)
+        o = np.clip(o, 0, 1)[..., None]; return (a * (1 - o * np.array([.12, .20, .32])),)
     return once('stained', make, 'd')
 def flock(S=512):
     """The dyed fibre lawn of an architect's model."""

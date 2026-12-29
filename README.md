@@ -68,7 +68,7 @@ No recording of a real performer is used or imitated.
 ## Credits and rights
 
 - Photographs: credited one by one in the museum and in `js/photos.js`. The portrait and campus picture from the school's website
-  belong to the school and need its permission before the site goes public.
+  are used with the school's permission.
 - Room materials, skies and scanned furniture: [Poly Haven](https://polyhaven.com), CC0.
 - Voice: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0. 3D: [three.js](https://threejs.org), MIT.
 - The rooms are reconstructions of typical places of their time. They don't copy documented interiors.

@@ -24,7 +24,7 @@ void main() {
   float y = ( p.y + .06 ) / ( .86 + .2 * flick ), t = time + seed * 17.; if ( y < 0. || y > 1.2 ) discard;
   float x = p.x - ( vn( vec2( t * 1.1, 2. ) ) - .5 ) * .14 * y * y - ( vn( vec2( t * 4.3, y * 1.6 - t * 1.7 ) ) - .5 ) * .05 * y;
   float tip = mix( 1., 1.02 - .1 * smoothstep( .05, .4, abs( x ) ) + .05 * vn( vec2( x * 6. + t, t * 1.3 ) ), flat_ ), v = clamp( y / tip, 0., 1. );
-  float w = mix( .2, .3, flat_ ) * ( pow( sin( 3.14159 * pow( v, mix( .5, .62, flat_ ) ) ), .8 ) + .28 * ( 1. - v ) );                         // round shoulders low down, drawn out to a soft tip
+  float w = mix( .2, .23, flat_ ) * ( pow( sin( 3.14159 * pow( v, mix( .5, .62, flat_ ) ) ), .8 ) + .28 * ( 1. - v ) );                         // round shoulders low down, drawn out to a soft tip
   float d = 1. - abs( x ) / max( w, .001 ), body = smoothstep( -.12, .55, d ) * smoothstep( 1., .8, v ), core = smoothstep( .1, 1., d );
   float wick = smoothstep( .04, .5, y + ( 1. - core ) * .16 );                                      // the dark cone of vapour round the wick
   vec3 c = mix( vec3( 1., .27, .03 ), vec3( 1., .62, .2 ), core * ( .4 + .6 * smoothstep( .1, .55, y ) ) ) * body * body * mix( .1, 1., wick ) * mix( 1., .55, smoothstep( .6, 1., v ) );
@@ -113,7 +113,7 @@ export function atmosphere(rooms, { small, calm }) {
   const time = { value: 0 }, px = { value: 900 }, air = airMaterial(), A = air.uniforms; let shown = -1, fade = 0;
   function furnish(r) { // called once the room is there
     r.fires = []; (r.flames || []).forEach((f, i) => {
-      const u = { time, px, size: { value: f.size }, flick: { value: 1 }, seed: { value: rnd(i + r.zc) }, gain: { value: ({ fire: 3.4, stove: 5 }[f.kind] || 6.5) / r.exposure }, flat_: { value: f.kind === 'lamp' ? 1 : 0 } }, at = new THREE.Vector3(f.p[0], f.p[1], f.p[2] + r.zc), put = o => { o.position.copy(at); if (f.kind === 'lamp' || f.kind === 'candle') o.position.y -= f.size * .35; o.renderOrder = 4; r.group.add(o); };
+      const u = { time, px, size: { value: f.size * (f.kind === 'lamp' ? 1.85 : 1) }, flick: { value: 1 }, seed: { value: rnd(i + r.zc) }, gain: { value: ({ fire: 3.4, stove: 5 }[f.kind] || 9) / r.exposure }, flat_: { value: f.kind === 'lamp' ? 1 : 0 } }, at = new THREE.Vector3(f.p[0], f.p[1], f.p[2] + r.zc), put = o => { o.position.copy(at); o.renderOrder = 4; r.group.add(o); };
       if (f.kind === 'fire') { put(new THREE.Mesh(quad(1, -.7, .2, .22), add({ uniforms: { ...u, gain: { value: 2.6 / r.exposure } }, vertexShader: FLAME_V, fragmentShader: COALS }))); for (const z of [-.16, 0, .15]) put(new THREE.Mesh(quad(1, -.16, 1.1, z), add({ uniforms: { ...u, seed: { value: u.seed.value + z * 7 }, gain: { value: u.gain.value * (z ? .55 : .8) } }, vertexShader: FLAME_V, fragmentShader: FIRE }))); put(embers(f, { ...u, gain: { value: 16 / r.exposure } })); }
       else put(new THREE.Mesh(f.kind === 'stove' ? quad(.5, -.5, .5) : quad(.8, -.08, 1.2), add({ uniforms: u, vertexShader: f.kind === 'stove' ? FLAME_V.replace('p = position.xy', 'p = position.xy * 2.') : FLAME_V, fragmentShader: f.kind === 'stove' ? GLOW : WICK })));
       r.fires.push({ f, u, at, seed: i * 13 + r.len, power: { fire: 3.2, stove: 1.2, candle: .35 }[f.kind] || 1 });
@@ -127,8 +127,8 @@ export function atmosphere(rooms, { small, calm }) {
       if (!calm) time.value = t; px.value = height / Math.tan(camera.fov * Math.PI / 360);
       for (const r of rooms) if (r.fires?.length && r.group.visible) { let s = 0, w = 0; for (const k of r.fires) { const v = calm ? 1 : flicker(k.f.kind, t, k.seed); k.u.flick.value = v; s += v * k.power; w += k.power; } r.flick = s / w; }
       const r = rooms[here]; if (shown !== here) { fade -= dt * 2.5; if (fade <= 0 || shown < 0) { fade = 0; if (r.furnished) shown = here; } } else fade = Math.min(1, fade + dt * .8);
-      const s = rooms[shown]; if (!s) return void (A.nw.value = A.nf.value = 0); const b = s.beams || [], f = s.fires || []; A.nw.value = b.length; A.nf.value = Math.min(MAXF, f.length); A.haze.value = fade * (s.haze ?? 1) * .024 / s.exposure; if (s.sun) { A.sun.value.set(...s.sun.dir).normalize(); A.tint.value.setRGB(...s.sun.color).multiplyScalar(s.sun.strength ?? 1); }
-      b.forEach((w, i) => { A.wp.value[i].set(w.p[0], w.p[1], w.p[2] + s.zc); A.wn.value[i].set(...w.n); A.ws.value[i].set(w.w / 2, w.h / 2); A.wc.value[i].set(w.cols || 1, w.rows || 1); }); f.slice(0, MAXF).forEach((k, i) => A.fl.value[i].set(k.at.x, k.at.y + k.f.size * .5, k.at.z, k.power * k.u.flick.value * .025));
+      const s = rooms[shown]; if (!s) return void (A.nw.value = A.nf.value = 0); const b = s.beams || [], f = s.fires || []; A.nw.value = b.length; A.nf.value = Math.min(MAXF, f.length); A.haze.value = fade * (s.haze ?? 1) * .013 / s.exposure; if (s.sun) { A.sun.value.set(...s.sun.dir).normalize(); A.tint.value.setRGB(...s.sun.color).multiplyScalar((s.sun.strength ?? 1) ** 2); }
+      b.forEach((w, i) => { A.wp.value[i].set(w.p[0], w.p[1], w.p[2] + s.zc); A.wn.value[i].set(...w.n); A.ws.value[i].set(w.w / 2, w.h / 2); A.wc.value[i].set(w.cols || 1, w.rows || 1); }); f.slice(0, MAXF).forEach((k, i) => A.fl.value[i].set(k.at.x, k.at.y + k.f.size * .5, k.at.z, k.power * k.u.flick.value * (k.f.kind === 'fire' ? .025 : .05)));
       A.time.value = t; A.eye.value.copy(camera.position);
     },
     settle(here) { shown = rooms[here].furnished ? here : -1; fade = 1; },

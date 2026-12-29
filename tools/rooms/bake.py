@@ -1,5 +1,5 @@
 """Bakes the path-traced light of the scene built with kit.py and writes assets/rooms/ID. See README, 'How the rooms are made'."""
-import bpy, json, math, os, struct, subprocess, time
+import bpy, bmesh, json, math, os, struct, subprocess, time
 import numpy as np
 from mathutils import Matrix, Vector as V
 from PIL import Image
@@ -7,7 +7,40 @@ import kit
 from denoise import clean
 T0 = time.time()
 FLIP = [0, 2, 1]   # corner order after Blender turns a triangle over
-def say(*a): print(f'[{time.time() - T0:6.1f}s]', *a, flush=True)
+def say(*a, sep=' '): print(f'[{time.time() - T0:6.1f}s]', *a, sep=sep, flush=True)
+
+def tree_of(objs):
+    from mathutils.bvhtree import BVHTree
+    P, F = [], []
+    for o in objs: k = len(P); P += [v.co.copy() for v in o.data.vertices]; F += [tuple(i + k for i in f.vertices) for f in o.data.polygons]
+    return BVHTree.FromPolygons(P, F)
+def hubs(): w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall']; return [V((x * w, y * l, z)) for x in (-.6, 0, .6) for y in (-.75, -.25, .25, .75) for z in (.35, 1.6, h * .75)]
+TREE = None
+def outdoors(p, n):
+    """Points that stick out through a wall or the ceiling and that nobody indoors can see. The sky lights them, and that light would run along the piece into the room."""
+    w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall'] if kit.room['ceiling'] == 'flat' else 1e9; e = .002; out = np.flatnonzero((np.abs(p[:, 0]) > w - e) | (np.abs(p[:, 1]) > l - e) | (p[:, 2] > h - e) | (p[:, 2] < e)); m = np.zeros(len(p), bool); H = hubs()
+    side = np.maximum(np.abs(p[:, 0]) - w, np.abs(p[:, 1]) - l); m[(side > -e) & (side < .02)] = True   # edges that end in the plane of a wall see the sky through the crack behind it
+    for i in out[~m[out]]:
+        q = V(p[i]) + V(n[i]) * .004; m[i] = all((d := t - q).dot(V(n[i])) <= 0 or TREE.ray_cast(q, d.normalized(), d.length)[0] is not None for t in H)
+    return m
+
+def face_room(objs, scene):
+    """Turns over every piece whose back, not its front, is what people see: light is only calculated for the front."""
+    tree = tree_of(scene); H = hubs(); rnd = np.random.default_rng(1); turned = []
+    def seen(p): return sum(tree.ray_cast(p, d.normalized(), d.length)[0] is None for d in (q - p for q in H))
+    for o in objs:
+        f = o.data.polygons
+        if not len(f): continue
+        a = np.empty(len(f)); f.foreach_get('area', a)
+        if a.sum() <= 0: continue
+        bm = bmesh.new(); bm.from_mesh(o.data); shut = all(len(e.link_faces) == 2 for e in bm.edges); vol = bm.calc_volume(signed=True); bm.free()
+        if shut:   # a closed body needs no guessing: its front is its outside
+            if vol < 0: o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}], closed")
+            continue
+        s, m = 0, min(40, len(f) * 2)
+        for i in rnd.choice(len(f), m, p=a / a.sum()): c, n = f[int(i)].center, f[int(i)].normal * .003; s += seen(c + n) - seen(c - n)
+        if s < -.04 * m * len(H): o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}] at {tuple(round(x, 2) for x in sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices))}")
+    say(f'turned {len(turned)} pieces to face the room', *turned[:60], sep='\n   ') if turned else say('all pieces face the room')
 
 def charts(objs, size, gap=5):
     """Flat charts for the lightmap: one per object and facing, true to scale, packed on shelves as large as they fit."""
@@ -33,16 +66,34 @@ def charts(objs, size, gap=5):
         m = (lo + hi) / 2; lo, hi = (m, hi) if pack(m) else (lo, m)
     for o in objs: o.data.uv_layers.new(name='lm')
     for c, (x, y) in zip(C, pack(lo)):
-        d = c[0].data.uv_layers['lm'].data
-        for i, q in zip(c[1], c[2]): d[i].uv = ((x + .5 + q[0] * lo) / size, (y + .5 + q[1] * lo) / size)
+        d = c[0].data.uv_layers['lm'].data; dx, dy = (max(0, .5 - n * lo / 2) for n in c[3:5])   # a strip thinner than a pixel sits on the pixel's middle, or nothing would be traced for it
+        for i, q in zip(c[1], c[2]): d[i].uv = ((x + dx + q[0] * lo) / size, (y + dy + q[1] * lo) / size)   # the edge lies between two pixels, so no pixel samples the dark corner itself
     say(f'lightmap: {len(C)} charts at {lo:.0f} px/m'); return lo
+
+CAP = {}
+def covered(o, size):
+    """Which pixels of the light map have their middle on a surface."""
+    me = o.data; uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers['lm'].data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) * size - .5; m = np.zeros((size, size), bool)
+    for f in me.polygons:
+        q = uv[f.loop_start:f.loop_start + f.loop_total]
+        for k in range(1, len(q) - 1):
+            t = q[[0, k, k + 1]]; x0, y0 = np.floor(t.min(0)).astype(int).clip(0); x1, y1 = np.ceil(t.max(0)).astype(int) + 1; yy, xx = np.mgrid[y0:min(y1, size), x0:min(x1, size)]; e = [(t[(i + 1) % 3, 0] - t[i, 0]) * (yy - t[i, 1]) - (t[(i + 1) % 3, 1] - t[i, 1]) * (xx - t[i, 0]) for i in range(3)]; m[yy, xx] |= np.minimum.reduce(e) > 1e-3 if sum(x.sum() for x in e) > 0 else np.maximum.reduce(e) < -1e-3
+    return m
+def refill(a, m, steps=7):
+    """Spreads the cleaned light outwards into the gaps between charts, so that no grain from there bleeds back over an edge."""
+    a = np.where(m[..., None], a, 0); m = m.copy()
+    for _ in range(steps):
+        s, w = np.zeros_like(a), np.zeros(m.shape, np.float32)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)): k = np.roll(m, (dy, dx), (0, 1)); s += np.roll(a, (dy, dx), (0, 1)) * k[..., None]; w += k
+        n = ~m & (w > 0); a[n] = s[n] / w[n, None]; m |= n
+    return a
 
 def bake_map(o, samples, size, layer):
     im = bpy.data.images.new('bake', size, size, alpha=False, float_buffer=True)
     for m in o.data.materials:
         t = m.node_tree; n = t.nodes.get('BAKE') or t.nodes.new('ShaderNodeTexImage'); n.name = 'BAKE'; n.image = im; t.nodes.active = n
     o.data.uv_layers['lm'].active = True; kit._lights(layer); kit._bake(o, samples, False); a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); a = a.reshape(size, size, 4)[..., :3]
-    say('traced', layer, 'map, mean', a.mean()); return clean(np.clip(np.nan_to_num(a), 0, 1e4))
+    a = clean(np.clip(np.nan_to_num(a), 0, 1e4)); say('traced', layer, 'map, mean', a.mean()); a = refill(a, covered(o, size)); CAP[layer] = 2.5 * float(np.percentile(a.max(2), 99.95)); return a
 
 def bake_verts(o, samples, layer):
     """Light at every face corner, averaged over corners that share a point and a normal; points buried in other pieces borrow from their neighbours."""
@@ -50,11 +101,14 @@ def bake_verts(o, samples, layer):
     vi = np.empty(n, np.int32); me.loops.foreach_get('vertex_index', vi); nm = np.empty(n * 3, np.float32); me.corner_normals.foreach_get('vector', nm); nm = nm.reshape(n, 3); key = np.column_stack([vi, np.round(nm * 3).astype(np.int32)]); _, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel(); k = inv.max() + 1
     cnt = np.bincount(inv, minlength=k); q = np.column_stack([np.bincount(inv, c[:, j], k) for j in range(3)]) / cnt[:, None]
     ls = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', ls); lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); nxt = np.arange(n) + 1; nxt[ls + lt - 1] = ls; A, B = np.concatenate([inv, inv[nxt]]), np.concatenate([inv[nxt], inv])
-    y = q.mean(1); near = np.zeros(k); np.maximum.at(near, A, y[B]); bad = y < np.maximum(near * .06, 1e-6)
+    co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); first = np.unique(inv, return_index=True)[1]; hid = outdoors(co.reshape(-1, 3)[vi[first]], nm[first]) if TREE else np.zeros(k, bool); say(hid.sum(), 'points of', o.name, 'are out of doors and borrow their light')
+    y = q.mean(1); near = np.zeros(k); np.maximum.at(near, A, np.where(hid, 0, y)[B]); bad = hid | (y < np.maximum(near * .06, 1e-6))
+    bad |= (y > 5 * near) & (y > .5 * np.percentile(y, 99.5)) | (y > CAP.get(layer.removesuffix('back'), 1e9))   # stray sparks: far brighter than anything around, or than full sun
     for _ in range(12):
         if not bad.any(): break
         ok = ~bad[B]; w = np.bincount(A[ok], minlength=k); s = np.column_stack([np.bincount(A[ok], q[B[ok], j], k) for j in range(3)]); f = bad & (w > 0); q[f] = s[f] / w[f, None] * .8; bad &= ~f
-    w = np.bincount(A, minlength=k); q = q * .6 + .4 * np.column_stack([np.bincount(A, q[B, j], k) for j in range(3)]) / np.maximum(w, 1)[:, None]
+    w = np.maximum(np.bincount(A, minlength=k), 1)[:, None]
+    for _ in range(3): q = q * .5 + .5 * np.column_stack([np.bincount(A, q[B, j], k) for j in range(3)]) / w   # neighbours on the same smooth surface even out the grain
     say('traced', layer, 'on', k, 'points of', o.name, 'mean', q.mean()); return q[inv]
 
 def gltf(parts, path):
@@ -110,6 +164,7 @@ def pano(path, size, samples, exposure=None, world=False, at=(0, 0, 1.5)):
 def bake(samples, size=1536):
     room = kit.room; out = f'{kit.ROOT}/assets/rooms/{room["id"]}'; os.makedirs(out, exist_ok=True); sky = room.pop('_sky', None); kit._tidy(); M = [o for o in bpy.data.objects if o.type == 'MESH']; by = lambda k: [o for o in M if o.get('bake') == k and not o.get('move')]
     lm, vx, gl, mv = by('lm'), by('vx'), by('glass'), [o for o in M if o.get('move')]
+    face_room(lm + vx + mv, lm + vx + mv)
     for o in lm + gl: kit._split_long(o, 1e9)
     scale = charts(lm, size); groups = {}
     for o in mv: groups.setdefault(o['move'], []).append(o)
@@ -122,7 +177,7 @@ def bake(samples, size=1536):
     for m in bpy.data.materials:
         for n in (m.node_tree.nodes if m.node_tree else []):
             if n.type == 'BSDF_PRINCIPLED': i = n.inputs['Metallic']; metal.append((m.node_tree, i, i.default_value, i.links[0].from_socket if i.links else None)); [m.node_tree.links.remove(l) for l in list(i.links)]; i.default_value = 0
-    layers = ['day'] + (['flame'] if room['flame'] else []); maps = {}; verts = {}
+    global TREE; TREE = tree_of([o for o in [L, *[x for x, _ in X]] if o]); layers = ['day'] + (['flame'] if room['flame'] else []); maps = {}; verts = {}
     for y in layers:
         if y == 'flame':
             for m in bpy.data.materials:

@@ -3,13 +3,17 @@ Usage: python make_photos.py SOURCE_DIR   (needs Pillow)
 A source file is named after its key, for example SOURCE_DIR/dial.jpg. Photos that are not there are left out,
 and the museum simply hangs the ones it has."""
 import json, os, sys
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageFilter, ImageOps
+Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WM, LOC = 'https://commons.wikimedia.org/wiki/File:', 'https://www.loc.gov/item/'
-PD, SCHOOL = 'Public domain', 'All rights reserved. Shown pending the school’s permission'
+PD, SCHOOL = 'Public domain', '© Wil Lou Gray Opportunity School. Used with permission'
 HIGH = 'Photographs in the Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication'
 P = [  # key, kind, date, caption, alt, by, licence, url
  ('grayLate','then','Undated','Painted portrait of Dr. Wil Lou Gray.','Painted portrait of an older woman with white hair, Dr. Wil Lou Gray','Artist not named; from the school’s website',SCHOOL,'https://willougray.org/'),
+ ('lesson','then','Undated','A lesson for grown-ups. From the school’s “100 years” collection.','A woman pours milk from a pitcher in front of a blackboard that says Drink milk every day, while men and women of all ages watch from wooden chairs','Photographer not recorded; from the school’s website',SCHOOL,'https://willougray.org/'),
+ ('names','then','Undated','Writing their names. From the school’s “100 years” collection.','Two young men write their names in chalk on a blackboard','Photographer not recorded; from the school’s website',SCHOOL,'https://willougray.org/'),
+ ('sewing','then','Undated','At the sewing machines. From the school’s “100 years” collection.','Seven young men gather round two Singer sewing machines','Photographer not recorded; from the school’s website',SCHOOL,'https://willougray.org/'),
  ('gray1903','then','1903','Wil Lou Gray at Columbia College.','Studio portrait of Wil Lou Gray as a young woman in 1903','Photographer unknown',PD,WM+'Wil_Lou_Gray.jpg'),
  ('laurensCourt','then','1890 to 1910','Court house and Confederate monument, Laurens. Wittemann Collection.','A crowd in front of the domed courthouse in Laurens, South Carolina, around 1900','Library of Congress, Prints and Photographs Division','Published before 1931, public domain in the United States',LOC+'93510648/'),
  ('laurensNow','now','2019','Downtown Laurens.','The downtown welcome sign in Laurens, South Carolina','Gpeytoncrowder','CC BY-SA 4.0',WM+'Laurenssc.jpg'),
@@ -29,12 +33,24 @@ P = [  # key, kind, date, caption, alt, by, licence, url
  ('stateNow','now','2013','South Carolina State House.','The domed South Carolina State House and its grounds from above','HaloMasterMind','CC BY-SA 3.0',WM+'South_Carolina_State_House.JPG'),
  ('campusNow','now','2010s','The campus in West Columbia.','Pale one-storey school buildings with green metal roofs','The school’s website',SCHOOL,'https://willougray.org/'),
 ]
+CROP = {  # left, top, right, bottom as shares: trims film edges and mounts
+'dial': (.22, .10, .93, .90), 'cora': (.078, .063, .925, .95), 'tamasseeHouse': (.03, .055, .955, .94), 'laurensCourt': (.012, .02, .985, .975), 'stateThen': (.02, .03, .97, .885), 'voorheesThen': (.012, .02, .985, .985)}
+GREY = {'names', 'laurensAir'}   # toned or tinted scans of black-and-white prints
+def ready(im, key, size=2048):
+    """A print worth framing: trimmed, evenly lit, crisp, and black-and-white pictures in one warm tone. Nothing in the picture is redrawn."""
+    im = ImageOps.exif_transpose(im); im = im.convert('RGB') if im.mode != 'L' else im.convert('RGB'); w, h = im.size
+    if key in CROP: l, t, r, b = CROP[key]; im = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+    k = size / max(im.size); k = min(k, 2) if k > 1 else k; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    c = im.resize((64, 64)).convert('YCbCr').split(); grey = all(max(abs(v - q) for v, q in zip(ch.getextrema(), (sum(ch.get_flattened_data()) / 4096,) * 2)) < 9 for ch in c[1:])
+    grey = grey or key in GREY
+    if grey: y = ImageOps.autocontrast(im.convert('L'), cutoff=(.4, .25)); y = y.filter(ImageFilter.UnsharpMask(60, 16, 0)); im = ImageOps.colorize(y, (20, 17, 15), (248, 243, 232), (133, 125, 114))
+    return im.filter(ImageFilter.UnsharpMask(1.3, 70 if k < 1 else 110, 2)), grey
 src, out = sys.argv[1], {}
 os.makedirs(f'{ROOT}/assets/photos', exist_ok=True)
 for key, kind, date, caption, alt, by, licence, url in P:
-    f = next((f'{src}/{key}.{e}' for e in ('jpg', 'jpeg', 'png', 'JPG', 'webp', 'img') if os.path.exists(f'{src}/{key}.{e}')), None)
+    f = next((f'{src}/{key}.{e}' for e in ('tif', 'jpg', 'jpeg', 'png', 'JPG', 'webp', 'img') if os.path.exists(f'{src}/{key}.{e}')), None)
     if not f: print('missing', key); continue
-    im = ImageOps.exif_transpose(Image.open(f)).convert('RGB'); im.thumbnail((1600, 1600)); im.save(f'{ROOT}/assets/photos/{key}.jpg', quality=84, optimize=True, progressive=True)
+    im, grey = ready(Image.open(f), key); im.save(f'{ROOT}/assets/photos/{key}.jpg', quality=86, optimize=True, progressive=True); print(key, im.size, 'black and white' if grey else 'colour')
     out[key] = dict(file=f'assets/photos/{key}.jpg', kind=kind, date=date, caption=caption, alt=alt, by=by, license=licence, url=url)
 open(f'{ROOT}/js/photos.js', 'w').write('// Written by tools/make_photos.py\nexport const photos = ' + json.dumps(out, indent=1, ensure_ascii=False) + ';\n')
 print(len(out), 'photos')

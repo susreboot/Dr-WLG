@@ -4,7 +4,7 @@
  "tall": 3.7,
  "len": 8,
  "flame": true,
- "exposure": 1.8,
+ "exposure": 2.4,
  "ceiling": "flat",
  "flames": [
   {
@@ -270,9 +270,9 @@
    "normalScale": 0.5
   },
   "wallpaper": {
-   "d": "wallpaper_d.webp",
-   "n": "wallpaper_n.webp",
-   "r": "wallpaper_r.webp",
+   "d": "laurens-wallpaper_d.webp",
+   "n": "laurens-wallpaper_n.webp",
+   "r": "laurens-wallpaper_r.webp",
    "color": [
     1,
     1,
@@ -306,7 +306,7 @@
    ],
    "rough": 1,
    "metal": 0.0,
-   "normalScale": 0.7
+   "normalScale": 0.3
   },
   "window glass": {
    "color": [
@@ -320,8 +320,8 @@
    "glass": true
   },
   "hearth marble": {
-   "d": "hearth marble_d.webp",
-   "r": "hearth marble_r.webp",
+   "d": "laurens-hearth-marble_d.webp",
+   "r": "laurens-hearth-marble_r.webp",
    "color": [
     1,
     1,
@@ -441,9 +441,9 @@
    ]
   },
   "rug": {
-   "d": "rug_d.webp",
-   "n": "rug_n.webp",
-   "r": "rug_r.webp",
+   "d": "laurens-rug_d.webp",
+   "n": "laurens-rug_n.webp",
+   "r": "laurens-rug_r.webp",
    "color": [
     1,
     1,
@@ -682,6 +682,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 10.98567,
- "flameScale": 1.63536
+ "lightScale": 11.00606,
+ "flameScale": 1.63682
 }

@@ -1,0 +1,964 @@
+{
+ "id": "nightschool",
+ "half": 3.6,
+ "tall": 3.6,
+ "len": 9.6,
+ "flame": true,
+ "exposure": 2.4,
+ "ceiling": "flat",
+ "flames": [
+  {
+   "p": [
+    -3.45,
+    1.8598,
+    1.48
+   ],
+   "kind": "lamp",
+   "size": 0.038
+  },
+  {
+   "p": [
+    -3.45,
+    1.8598,
+    -1.48
+   ],
+   "kind": "lamp",
+   "size": 0.038
+  },
+  {
+   "p": [
+    3.45,
+    1.8598,
+    1.48
+   ],
+   "kind": "lamp",
+   "size": 0.038
+  },
+  {
+   "p": [
+    -1.05,
+    1.8898,
+    4.65
+   ],
+   "kind": "lamp",
+   "size": 0.038
+  },
+  {
+   "p": [
+    2.15,
+    0.566,
+    -1.48
+   ],
+   "kind": "stove",
+   "size": 0.16
+  },
+  {
+   "p": [
+    -1.06,
+    1.0025,
+    0.95
+   ],
+   "kind": "lamp",
+   "size": 0.03864
+  },
+  {
+   "p": [
+    1.08,
+    1.0025,
+    0.08
+   ],
+   "kind": "lamp",
+   "size": 0.03864
+  },
+  {
+   "p": [
+    -2.82,
+    1.0025,
+    -0.79
+   ],
+   "kind": "lamp",
+   "size": 0.03864
+  },
+  {
+   "p": [
+    -2.47,
+    1.0349,
+    -3.61
+   ],
+   "kind": "lamp",
+   "size": 0.04725
+  },
+  {
+   "p": [
+    1.1,
+    1.7598,
+    -4.65
+   ],
+   "kind": "lamp",
+   "size": 0.038
+  }
+ ],
+ "windows": [
+  {
+   "p": [
+    -3.6,
+    1.95,
+    2.95
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.6,
+    1.95,
+    -0.0
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.6,
+    1.95,
+    -2.95
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.6,
+    1.95,
+    2.95
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.6,
+    1.95,
+    -0.0
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.6,
+    1.95,
+    -2.95
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 2.06,
+   "cols": 3,
+   "rows": 4
+  }
+ ],
+ "sun": {
+  "dir": [
+   0.7406,
+   -0.4937,
+   0.4558
+  ],
+  "color": [
+   0.42,
+   0.6,
+   1
+  ],
+  "strength": 0.5
+ },
+ "anchors": {
+  "board": {
+   "p": [
+    -2.19,
+    1.4,
+    -4.769
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 2.24,
+   "h": 0.76,
+   "view": {
+    "from": [
+     -1.75,
+     1.58,
+     -2.35
+    ],
+    "to": [
+     -2.05,
+     1.52,
+     -4.8
+    ]
+   }
+  },
+  "rural": {
+   "p": [
+    2.15,
+    2.0,
+    -4.79
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 1.02,
+   "h": 0.6802,
+   "view": {
+    "from": [
+     2.15,
+     2.0,
+     -3.063
+    ],
+    "to": [
+     2.15,
+     2.0,
+     -4.79
+    ]
+   }
+  },
+  "class": {
+   "p": [
+    -1.36,
+    0.8,
+    0.6
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.2,
+   "h": 0.8,
+   "view": {
+    "from": [
+     0.35,
+     1.5,
+     2.65
+    ],
+    "to": [
+     -1.75,
+     0.72,
+     -0.1
+    ]
+   },
+   "hit": [
+    2.6,
+    1.0,
+    4.2
+   ]
+  },
+  "model": {
+   "p": [
+    2.3,
+    1.0,
+    -4.12
+   ],
+   "n": [
+    -0.45,
+    0.0,
+    0.9
+   ],
+   "w": 0.95,
+   "h": 0.75,
+   "view": {
+    "from": [
+     1.15,
+     1.42,
+     -2.72
+    ],
+    "to": [
+     2.3,
+     1.0,
+     -4.12
+    ]
+   },
+   "hit": [
+    1.0,
+    0.75,
+    1.0
+   ]
+  }
+ },
+ "solids": [
+  [
+   1.97,
+   -1.88,
+   3.6,
+   -1.08
+  ],
+  [
+   2.82,
+   -2.61,
+   3.6,
+   -1.89
+  ],
+  [
+   -3.25,
+   -1.32,
+   -0.84,
+   2.98
+  ],
+  [
+   0.84,
+   -1.32,
+   1.9,
+   2.98
+  ],
+  [
+   1.9,
+   0.4,
+   3.25,
+   2.98
+  ],
+  [
+   -2.8,
+   -4.5,
+   -1.3,
+   -3.1
+  ],
+  [
+   1.7,
+   -4.8,
+   2.9,
+   -3.62
+  ],
+  [
+   1.15,
+   4.32,
+   2.75,
+   4.8
+  ]
+ ],
+ "stand": {
+  "p": [
+   0,
+   3.85
+  ],
+  "yaw": 0
+ },
+ "ambience": "schoolnight",
+ "materials": {
+  "cast iron": {
+   "color": [
+    0.022,
+    0.021,
+    0.02
+   ],
+   "rough": 0.5,
+   "metal": 0.6,
+   "normalScale": 1.0
+  },
+  "brass": {
+   "color": [
+    0.62,
+    0.4,
+    0.16
+   ],
+   "rough": 0.34,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "tin": {
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "rough": 0.27,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "lamp glass": {
+   "color": [
+    0.985,
+    0.985,
+    0.97
+   ],
+   "rough": 0.03,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true,
+   "double": true
+  },
+  "milk glass": {
+   "color": [
+    0.34,
+    0.47,
+    0.36
+   ],
+   "rough": 0.1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book page": {
+   "color": [
+    0.7,
+    0.63,
+    0.48
+   ],
+   "rough": 0.92,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "ink": {
+   "color": [
+    0.13,
+    0.115,
+    0.1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book red": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.75,
+    0.28,
+    0.22
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book green": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.55,
+    0.42
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book blue": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.42,
+    0.62
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book tan": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    1.5,
+    1.45,
+    1.35
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "painted boards": {
+   "d": "nightschool-painted-boards_d.webp",
+   "n": "nightschool-painted-boards_n.webp",
+   "r": "nightschool-painted-boards_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.2
+  },
+  "ceiling pine": {
+   "d": "wooden_planks_1k_d.webp",
+   "n": "wooden_planks_1k_n.webp",
+   "r": "wooden_planks_1k_r.webp",
+   "color": [
+    0.8,
+    0.62,
+    0.42
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.2
+  },
+  "trim paint": {
+   "d": "white_planks_clean_1k_d.webp",
+   "n": "white_planks_clean_1k_n.webp",
+   "r": "white_planks_clean_1k_r.webp",
+   "color": [
+    0.36,
+    0.385,
+    0.3
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 0.25
+  },
+  "pine floor": {
+   "d": "wood_floor_worn_2k_d.webp",
+   "n": "wood_floor_worn_2k_n.webp",
+   "r": "wood_floor_worn_2k_r.webp",
+   "color": [
+    0.44,
+    0.41,
+    0.38
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.3
+  },
+  "old pine": {
+   "d": "wood_table_worn_1k_d.webp",
+   "n": "wood_table_worn_1k_n.webp",
+   "r": "wood_table_worn_1k_r.webp",
+   "color": [
+    0.95,
+    0.85,
+    0.72
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 0.8
+  },
+  "school desk wood": {
+   "d": "wood_table_worn_1k_d.webp",
+   "n": "wood_table_worn_1k_n.webp",
+   "r": "wood_table_worn_1k_r.webp",
+   "color": [
+    1.05,
+    0.92,
+    0.8
+   ],
+   "rough": 0.72,
+   "metal": 0.0,
+   "normalScale": 0.7
+  },
+  "dark oak": {
+   "d": "lacquered_cherry_wood_1k_d.webp",
+   "n": "lacquered_cherry_wood_1k_n.webp",
+   "r": "lacquered_cherry_wood_1k_r.webp",
+   "color": [
+    2.0,
+    1.55,
+    1.2
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "normalScale": 0.6
+  },
+  "window glass": {
+   "color": [
+    0.95,
+    0.97,
+    0.96
+   ],
+   "rough": 0.02,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "stove pipe": {
+   "d": "rusty_metal_02_1k_d.webp",
+   "n": "rusty_metal_02_1k_n.webp",
+   "r": "rusty_metal_02_1k_r.webp",
+   "color": [
+    0.055,
+    0.05,
+    0.048
+   ],
+   "rough": 0.75,
+   "metal": 0,
+   "normalScale": 0.4
+  },
+  "ember": {
+   "color": [
+    0.05,
+    0.02,
+    0.01
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    1.7,
+    0.27,
+    0.03
+   ]
+  },
+  "slate": {
+   "color": [
+    0.03,
+    0.032,
+    0.034
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "dark wool": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.16,
+    0.15,
+    0.15
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "brown wool": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.36,
+    0.22,
+    0.13
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "plaid shawl": {
+   "n": "fabric_pattern_07_1k_n.webp",
+   "r": "fabric_pattern_07_1k_r.webp",
+   "color": [
+    0.62,
+    0.34,
+    0.28
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "felt": {
+   "color": [
+    0.045,
+    0.036,
+    0.03
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "straw": {
+   "d": "hessian_230_1k_d.webp",
+   "n": "hessian_230_1k_n.webp",
+   "r": "hessian_230_1k_r.webp",
+   "color": [
+    1.25,
+    1.1,
+    0.72
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.8
+  },
+  "bark": {
+   "d": "pine_bark_1k_d.webp",
+   "n": "pine_bark_1k_n.webp",
+   "r": "pine_bark_1k_r.webp",
+   "color": [
+    0.6,
+    0.52,
+    0.46
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "split wood": {
+   "d": "raw_plank_wall_1k_d.webp",
+   "n": "raw_plank_wall_1k_n.webp",
+   "r": "raw_plank_wall_1k_r.webp",
+   "color": [
+    0.72,
+    0.58,
+    0.42
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "enamel": {
+   "color": [
+    0.7,
+    0.7,
+    0.66
+   ],
+   "rough": 0.18,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "blackboard": {
+   "d": "nightschool-blackboard_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "letter cards": {
+   "d": "nightschool-letter-cards_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "clock dial": {
+   "d": "nightschool-clock-dial_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mount board": {
+   "d": "white_plaster_02_1k_d.webp",
+   "n": "white_plaster_02_1k_n.webp",
+   "r": "white_plaster_02_1k_r.webp",
+   "color": [
+    1.15,
+    1.08,
+    0.92
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.15
+  },
+  "small_wooden_table_01": {
+   "d": "small_wooden_table_01_diff.webp",
+   "r": "small_wooden_table_01_arm.webp",
+   "n": "small_wooden_table_01_nor_gl.webp",
+   "color": [
+    0.72,
+    0.56,
+    0.44
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "painted_wooden_chair_02": {
+   "d": "painted_wooden_chair_02_diff.webp",
+   "r": "painted_wooden_chair_02_arm.webp",
+   "n": "painted_wooden_chair_02_nor_gl.webp",
+   "color": [
+    0.42,
+    0.25,
+    0.15
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "white paint": {
+   "d": "white_planks_clean_1k_d.webp",
+   "n": "white_planks_clean_1k_n.webp",
+   "r": "white_planks_clean_1k_r.webp",
+   "color": [
+    1.15,
+    1.12,
+    1.02
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 0.2
+  },
+  "shingles": {
+   "d": "rough_wood_1k_d.webp",
+   "n": "rough_wood_1k_n.webp",
+   "r": "rough_wood_1k_r.webp",
+   "color": [
+    0.62,
+    0.52,
+    0.42
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "lit windows": {
+   "color": [
+    0.9,
+    0.6,
+    0.3
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    5.5,
+    2.5,
+    0.62
+   ]
+  },
+  "model ground": {
+   "d": "brown_mud_leaves_01_1k_d.webp",
+   "n": "brown_mud_leaves_01_1k_n.webp",
+   "r": "brown_mud_leaves_01_1k_r.webp",
+   "color": [
+    0.75,
+    0.72,
+    0.55
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "model brick": {
+   "d": "red_brick_03_1k_d.webp",
+   "n": "red_brick_03_1k_n.webp",
+   "r": "red_brick_03_1k_r.webp",
+   "color": [
+    0.9,
+    0.8,
+    0.75
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "Lantern_01_brass": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "Lantern_01_glass": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "wooden_bucket_01": {
+   "d": "wooden_bucket_01_diff.webp",
+   "r": "wooden_bucket_01_arm.webp",
+   "n": "wooden_bucket_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "towel": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    1.5,
+    1.05,
+    0.62
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "wooden_broom": {
+   "d": "wooden_broom_diff.webp",
+   "r": "wooden_broom_arm.webp",
+   "n": "wooden_broom_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "wooden_broom_bristles": {
+   "d": "wooden_broom_bristles_diff.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  }
+ },
+ "lightScale": 0.12298,
+ "flameScale": 1.35638
+}

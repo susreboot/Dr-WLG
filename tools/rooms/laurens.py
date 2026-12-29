@@ -2,11 +2,11 @@
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import kit, ornament
-start('laurens', 7, 8, 3.7, ambience='parlor', exposure=1.8); H, L, T = 3.5, 4, 3.7; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
+start('laurens', 7, 8, 3.7, ambience='parlor', exposure=2.4); H, L, T = 3.5, 4, 3.7; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
 sky('sunny_vondelpark', 5, turn=math.radians(20), view_exposure=1.1, tint=(1, .93, .84)); sun((.76, .34, -.50), 70, (1, .80, .56), 1.0)
 walnut = mat('walnut', 'dark_wood', 1.6, (.62, .50, .44), .62, grain='u', nscale=.6); ebony = mat('ebony', 'lacquered_cherry_wood', 1.4, (1.1, .95, .9), .6, grain='u', nscale=.5)
-paper = mat('wallpaper', files=ornament.wallpaper(art), size=.44, color=(1, 1, 1)); floor = mat('oak floor', 'old_wooden_floor_02', 2.2, (.82, .72, .66), .75, grain='u', res=2048); plaster = mat('ceiling plaster', 'painted_plaster_wall', 2.6, (1.05, .98, .86), 1, nscale=.7)
-glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True); marble = mat('hearth marble', files=ornament.marble(art, amount=.38, vein='#8f8a7c'), size=.9, rough=.3); iron = mat('cast iron', color=(.018, .017, .016), rough=.55, metal=.6); brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); mount = mat('mount board', 'white_plaster_02', .8, (1.25, 1.2, 1.05), 1, nscale=.15)
+paper = mat('wallpaper', files=ornament.wallpaper(art), size=.44, color=(1, 1, 1)); floor = mat('oak floor', 'old_wooden_floor_02', 2.2, (.82, .72, .66), .75, grain='u', res=2048); plaster = mat('ceiling plaster', 'painted_plaster_wall', 2.6, (1.05, .98, .86), 1, nscale=.3)
+glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True); marble = mat('hearth marble', files=ornament.marble(art, amount=.2, vein='#7d776a'), size=.9, rough=.3); iron = mat('cast iron', color=(.018, .017, .016), rough=.55, metal=.6); brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); mount = mat('mount board', 'white_plaster_02', .8, (1.25, 1.2, 1.05), 1, nscale=.15)
 velvet = mat('velvet', 'velour_velvet', .5, (.22, .34, .36), 1, thin=.03); lace = mat('sheer', 'rough_linen', .35, (1.6, 1.25, .85), 1, thin=.8); gilt = mat('gilt', color=(.60, .39, .15), rough=.36, metal=1.0); fire_brick = mat('fire brick', 'red_brick_03', .9, (.35, .32, .30), 1); coal = mat('coal', color=(.022, .02, .02), rough=.55); ember = mat('ember', color=(.05, .02, .01), rough=.9, emissive=(5.5, 1.1, .16)); carpet = mat('rug', files=ornament.rug(art), size=1.0, res=1536)
 # shell
 wy = (-1.75, 1.75); ww, z0, z1 = 1.12, .62, 3.02; WH = 1.02
