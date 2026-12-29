@@ -2,7 +2,7 @@
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import kit, ornament
-start('laurens', 7, 8, 3.7, ambience='parlor', exposure=1.8); H, L, T = 3.5, 4, 3.7; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
+start('laurens', 7, 8, 3.7, ambience='parlor', exposure=2.4); H, L, T = 3.5, 4, 3.7; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
 sky('sunny_vondelpark', 5, turn=math.radians(20), view_exposure=1.1, tint=(1, .93, .84)); sun((.76, .34, -.50), 70, (1, .80, .56), 1.0)
 walnut = mat('walnut', 'dark_wood', 1.6, (.62, .50, .44), .62, grain='u', nscale=.6); ebony = mat('ebony', 'lacquered_cherry_wood', 1.4, (1.1, .95, .9), .6, grain='u', nscale=.5)
 paper = mat('wallpaper', files=ornament.wallpaper(art), size=.44, color=(1, 1, 1)); floor = mat('oak floor', 'old_wooden_floor_02', 2.2, (.82, .72, .66), .75, grain='u', res=2048); plaster = mat('ceiling plaster', 'painted_plaster_wall', 2.6, (1.05, .98, .86), 1, nscale=.3)
