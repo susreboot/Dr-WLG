@@ -6,7 +6,7 @@ import json, os, sys
 from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WM, LOC = 'https://commons.wikimedia.org/wiki/File:', 'https://www.loc.gov/item/'
-PD, SCHOOL = 'Public domain', 'All rights reserved. Shown pending the school’s permission'
+PD, SCHOOL = 'Public domain', '© Wil Lou Gray Opportunity School. Used with permission'
 HIGH = 'Photographs in the Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication'
 P = [  # key, kind, date, caption, alt, by, licence, url
  ('grayLate','then','Undated','Painted portrait of Dr. Wil Lou Gray.','Painted portrait of an older woman with white hair, Dr. Wil Lou Gray','Artist not named; from the school’s website',SCHOOL,'https://willougray.org/'),
