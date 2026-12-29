@@ -83,6 +83,9 @@ def W(side, u, d, z):
     return {'L': V((-H + d, u, z)), 'R': V((H - d, u, z)), 'B': V((u, L - d, z)), 'F': V((u, -L + d, z))}[side]
 def slabw(side, u0, u1, d0, d1, z0, z1, m, b=.004, along=None, coll='vx', shift=None):
     p, q = W(side, u0, d0, z0), W(side, u1, d1, z1); return box([min(p[k], q[k]) for k in range(3)], [max(p[k], q[k]) for k in range(3)], m, b, along, coll, shift)
+def topped(lo, hi, m, b, along, fine=.22):
+    """A board whose flat top takes the light map and whose thin edges take vertex light: a sliver of light map is only grain."""
+    o = box(lo, hi, m, b, along); o['fine'] = fine; return slab(hi[2] + .0008, m, along=along, x=(lo[0] + b, hi[0] - b), y=(lo[1] + b, hi[1] - b))
 def standing(o, at, n=(0, -1, 0)):
     """Turns a lathed piece so that its axis points along n."""
     M = Matrix.Translation(at) @ V(n).to_track_quat('Z', 'Y').to_matrix().to_4x4()
@@ -107,11 +110,13 @@ def cushion(lo, hi, m, r=.05, puff=.02):
 door = (-DOOR_W / 2, DOOR_W / 2, 0, DOOR_H); wu, ww, z0, z1 = -.15, 4.60, .98, 2.72
 hole = window('L', wu, ww, z0, z1, steel, glass, cols=4, rows=2, sash=False, casing=False, deep=.24); slab(0, terr, along=1); slab(T, tiles, up=False)
 wall('L', wallg, 0, None, [hole]); wall('R', wallc); wall('F', wallg, 0, None, [door]); wall('B', wallg, 0, None, [door]); slabw('L', wu - ww / 2 - .06, wu + ww / 2 + .06, -.22, .085, z0 - .035, z0 + .004, birch, .006, 1)
+for a, b, c, d_ in ((wu - ww / 2 - .014, wu - ww / 2 + .003, z0, z1 + .014), (wu + ww / 2 - .003, wu + ww / 2 + .014, z0, z1 + .014), (wu - ww / 2, wu + ww / 2, z1 - .003, z1 + .014)): slabw('L', a, b, -.012, .004, c, d_, steel, 0)   # steel angle: covers the hairline between plaster and reveal
+slabw('L', wu - ww / 2, wu + ww / 2, -.150, -.096, z0 - .004, z0 + .016, steel, .002, 1)
 for i in (1, 2, 3): u = wu - ww / 2 + ww * i / 4; slabw('L', u - .024, u + .024, -.155, -.075, z0, z1, steel, .003, 2)
 trim([(0, 0), (.030, 0), (.016, .008), (.008, .02), (.006, .10), (0, .102)], black, 0); trim([(0, -.045), (.016, -.045), (.022, -.03), (.022, 0)], birch, T, doors=False)
 doorway('F', birch, floor=terr); doorway('B', birch, floor=terr); beyond('F'); beyond('B', (.6, .56, .46), .3)
-for k in range(-3, 4): slab(.0006, brass, x=(k * 1.0 - .002, k * 1.0 + .002), y=(-L, L))
-for k in range(-3, 4): slab(.0006, brass, x=(-H, H), y=(k * 1.0 - .002, k * 1.0 + .002))
+for k in range(-3, 4): q = slab(.0006, brass, x=(k * 1.0 - .002, k * 1.0 + .002), y=(-L, L)); q['bake'] = 'vx'; q['fine'] = .4
+for k in range(-3, 4): q = slab(.0006, brass, x=(-H, H), y=(k * 1.0 - .002, k * 1.0 + .002)); q['bake'] = 'vx'; q['fine'] = .4
 
 # ---------- venetian blinds with cloth tapes: one down, one drawn up a little ----------
 def blind(u0, u1, z_low, tilt, pitch=.044, w=.050):
@@ -121,11 +126,14 @@ def blind(u0, u1, z_low, tilt, pitch=.044, w=.050):
         for u in (u0 + .006, u1 - .006):
             for k in range(m + 1): a = k / m * 2 - 1; q = a * w / 2; r_ = .0045 * (1 - a * a); v.append(W('L', u, d + q * math.cos(t) - r_ * math.sin(t), z + j_ + q * math.sin(t) + r_ * math.cos(t)))
         f += [(b + k, b + k + 1, b + m + 1 + k + 1, b + m + 1 + k) for k in range(m)]
-    z = top - .02 - n * pitch; o = obj('slats', v, f, alu, True, coll='vx'); o['fine'] = .12; stack = int((z - z_low) * 0); slabw('L', u0 + .004, u1 - .004, d - .026, d + .026, z - .034, z - .020, alu, .004, 1); k = max(2, round((u1 - u0) / .75)); left = int((top - z0) / pitch) - n
-    for i in range(min(left, 24)): slabw('L', u0 + .006, u1 - .006, d - .025, d + .025, z - .020 + i * .0028, z - .0185 + i * .0028, alu, 0, 1)
+    z = top - .02 - n * pitch; o = obj('slats', v, f, alu, True, coll='vx'); o['fine'] = .12; k = max(2, round((u1 - u0) / .75)); left = min(int((top - z0) / pitch) - n, 24); hs = left * .0028; zb = z - .012 - hs
+    slabw('L', u0 + .004, u1 - .004, d - .026, d + .026, zb - .014, zb, alu, .004, 1)
+    if left > 3:
+        slabw('L', u0 + .008, u1 - .008, d - .021, d + .021, zb - .001, zb + hs, alu, 0, 1)
+        for i in range(left // 2): slabw('L', u0 + .006, u1 - .006, d - .025, d + .025, zb + .0010 + i * .0056, zb + .0046 + i * .0056, alu, 0, 1)
     for i in range(k):
         u = u0 + .16 + (u1 - u0 - .32) * i / (k - 1)
-        for s in (-1, 1): slabw('L', u - .019, u + .019, d + s * .0275 - .0006, d + s * .0275 + .0006, z - .03, top + .01, tape, 0, 2)
+        for s in (-1, 1): slabw('L', u - .019, u + .019, d + s * .0275 - .0006, d + s * .0275 + .0006, zb - .01, top + .01, tape, 0, 2)
     c = u1 - .10; tube([W('L', c, d + .04, top), W('L', c + .004, d + .042, top - .5), W('L', c, d + .04, z0 + .12)], .0018, leafm, 5); lathe([(0, 0), (.007, .004), (.009, .02), (.004, .035), (0, .036)], birch, W('L', c, d + .04, z0 + .09), 10)
 mid = wu + .02; blind(wu - ww / 2 + .02, wu - ww / 6 - .01, z0 + .03, .10); blind(wu - ww / 6 + .01, wu + ww / 6 - .01, z0 + .03, .16); blind(wu + ww / 6 + .01, wu + ww / 2 - .02, z0 + .62, .12)
 
@@ -135,12 +143,12 @@ for x, y in ((-1.6, -2.1), (1.6, -2.1), (-1.6, 2.1), (1.6, 2.1)):
 
 # ---------- one hundred pencils on the long table by the right-hand wall ----------
 cy, tl, th = .12, 3.96, .78; cx = H - .30; pitch = .0365; n = 100; W0 = pitch * n; rx = cx + .05
-box((cx - .24, cy - tl / 2, th - .032), (cx + .24, cy + tl / 2, th), teak, .006, 1, 'lm'); box((cx - .20, cy - tl / 2 + .05, th - .125), (cx + .22, cy + tl / 2 - .05, th - .032), teak, .004, 1)
+topped((cx - .24, cy - tl / 2, th - .032), (cx + .24, cy + tl / 2, th), teak, .006, 1); box((cx - .20, cy - tl / 2 + .05, th - .125), (cx + .22, cy + tl / 2 - .05, th - .032), teak, .004, 1)
 for i in range(3): y = cy - tl / 2 + .05 + (tl - .1) * (i + .5) / 3; box((cx - .214, y - .60, th - .118), (cx - .199, y + .60, th - .040), teak, .003, 1); q = lathe([(0, 0), (.007, 0), (.006, .012), (.013, .02), (.012, .026), (0, .028)], brass, seg=16); standing(q, (cx - .214, y, th - .079), (-1, 0, 0))
 for y in (-1, 1): 
     for s in (-1, 1): taper((cx + s * .15, cy + y * (tl / 2 - .20), th - .12), (cx + s * .185, cy + y * (tl / 2 - .10), 0), .021, .011, teak)
 for s in (-1, 1): taper((cx + s * .15, cy, th - .12), (cx + s * .17, cy, 0), .021, .011, teak)
-rk = .052; box((rx - .055, cy - W0 / 2 - .05, th), (rx + .055, cy + W0 / 2 + .05, th + rk), teak, .005, 1, 'lm'); marked = [m[0] for m in MARKS]
+rk = .052; topped((rx - .055, cy - W0 / 2 - .05, th), (rx + .055, cy + W0 / 2 + .05, th + rk), teak, .005, 1); marked = [m[0] for m in MARKS]
 paint = mat('pencil paint', color=(.66, .36, .045), rough=.28); red = mat('pencil red', color=(.48, .028, .020), rough=.28); pw = mat('pencil wood', color=(.62, .44, .26), rough=.8); lead = mat('pencil lead', color=(.05, .05, .052), rough=.4)
 P_ = {k: ([], []) for k in ('paint', 'red', 'wood', 'lead')}
 Y = lambda age: cy + W0 / 2 - (max(0, age - 1) + .5) * pitch   # her first year on the left of someone facing the table
@@ -156,7 +164,7 @@ for k, m in (('paint', paint), ('red', red), ('wood', pw), ('lead', lead)): v, f
 card = mat('pencil cards', files=cards(), size=1, rough=.6)
 for i, (a, t, y) in enumerate(MARKS):   # cards lean in brass slides along the front edge
     u = {0: Y(1) - .055, 32: Y(32) + .035, 37: Y(37) - .045, 100: Y(100) + .055}.get(a, Y(a)); hw, hh = .080, .064; x0, z = rx - .115, th + .006; lean = .022; q = [(x0, u + hw, z), (x0, u - hw, z), (x0 + lean, u - hw, z + hh), (x0 + lean, u + hw, z + hh)]; U0, V0_ = i % 2 * .5, 1 - (i // 2) * 204 / 1024; dv = 204 / 1024
-    obj('card', q, [(0, 1, 2, 3)], card, uvs=[(U0, V0_ - dv), (U0 + .5, V0_ - dv), (U0 + .5, V0_), (U0, V0_)], coll='vx'); obj('cardback', [(p[0] + .002, p[1], p[2]) for p in q], [(3, 2, 1, 0)], leafm, coll='vx'); box((x0 - .006, u - hw - .004, th), (x0 + .010, u + hw + .004, th + .010), brass, .002, 1)
+    obj('card', q, [(0, 1, 2, 3)], card, uvs=[(U0, V0_ - dv), (U0 + .5, V0_ - dv), (U0 + .5, V0_), (U0, V0_)], coll='vx'); box((x0 - .006, u - hw - .004, th), (x0 + .010, u + hw + .004, th + .010), brass, .002, 1)
 solid(cx - .28, cy - tl / 2 - .03, H, cy + tl / 2 + .03); anchor('pencils', (rx, cy, th + .14), (-1, 0, 0), 3.7, .3, view=(rx - 2.25, cy + .4, 1.45), to=(rx, cy, .84), hit=(.6, .6, 3.9))
 framed('statehouse', 'stateThen', 'R', cy, 1.92, black, leafm, w=1.38, border=.11, profile=[(0, 0), (0, .022), (.004, .026), (.022, .026), (.026, .022), (.026, 0)])
 
@@ -170,7 +178,7 @@ def sofa(w=2.02, d=.80):
     return o
 move(sofa(), (-3.36, sy, 0), -math.pi / 2); solid(-H, sy - 1.05, -2.55, sy + 1.05)
 q = cushion((-.20, -.055, -.20), (.20, .055, .20), mustard, .05, .035); q.matrix_basis = Matrix.Translation((-2.98, sy + .72, .64)) @ Matrix.Rotation(.35, 4, 'Z') @ Matrix.Rotation(-.30, 4, 'Y') @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(.25, 4, 'Y')
-rug = box((-2.55, -1.62, 0), (.15, 1.32, .010), rugm, .003, 1, 'lm')
+rug = topped((-2.55, -1.62, 0), (.15, 1.32, .010), rugm, .003, 1, .5)
 tx, ty = -1.62, -.18   # a low oval table
 oval = lambda a, b, z: [(tx + a * math.copysign(abs(math.cos(i / 48 * math.tau)) ** .8, math.cos(i / 48 * math.tau)), ty + b * math.copysign(abs(math.sin(i / 48 * math.tau)) ** .8, math.sin(i / 48 * math.tau)), z) for i in range(48)]
 v = sum([oval(.30 - e, .62 - e, z) for e, z in ((.03, .372), (.008, .378), (0, .388), (.004, .398), (.010, .400))], []); f = [(k * 48 + i, k * 48 + (i + 1) % 48, (k + 1) * 48 + (i + 1) % 48, (k + 1) * 48 + i) for k in range(4) for i in range(48)] + [tuple(range(192, 240)), tuple(range(48))[::-1]]; o = obj('oval', v, f, teak, True, coll='vx'); o.data.set_sharp_from_angle(angle=math.radians(40)); o['fine'] = .07; boxuv(o, 1)
