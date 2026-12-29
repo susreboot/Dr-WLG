@@ -2,8 +2,8 @@
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import kit, ornament
-start('denmark', 8.4, 9.6, 3.9, ambience='hall', exposure=1.9); H, L, T = 4.2, 4.8, 3.9; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
-sky('dry_orchard_meadow', 5, turn=math.radians(-36), view_exposure=.9, tint=(1, .95, .86)); sun((.76, -.20, -.47), 70, (1, .85, .64), 1.0)
+start('denmark', 8.4, 9.6, 3.9, ambience='hall', exposure=2.1); H, L, T = 4.2, 4.8, 3.9; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
+sky('dry_orchard_meadow', 6, turn=math.radians(-36), view_exposure=.9, tint=(1, .95, .86)); sun((.76, -.20, -.47), 54, (1, .85, .64), 1.0)
 
 # ---------- helpers ----------
 def noise(n, cells, r, o=4): return ornament.noise(n, n, cells, r, o)
@@ -34,6 +34,11 @@ def dial(S=512):
         a = i * 30; g = Image.new('L', (260, 130), 0); q = ImageDraw.Draw(g); q.text((130, 65), t, 255, font=f, anchor='mm', stroke_width=3); g = g.resize((200, 150)).rotate(-a if True else 0, expand=True, resample=Image.BICUBIC); x, y = c + c * .70 * math.sin(math.radians(a)), c - c * .70 * math.cos(math.radians(a)); im.paste('#1b1712', (int(x - g.width / 2), int(y - g.height / 2)), g)
     r = np.random.default_rng(1); a = np.asarray(im.resize((S, S), Image.LANCZOS), np.float32) * (1 + noise(S, 3, r, 5) * .12)[..., None]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(p); return {'d': p}
 
+def page_maps(S=512):
+    """Good book paper gone a little warm: faint fibres and foxing, nothing that looks like plaster."""
+    p = f'{art}/bookpaper_d.png'
+    if not os.path.exists(p): r = np.random.default_rng(6); a = np.array((226, 212, 180))[None, None] * (1 + noise(S, 3, r, 4) * .07 + r.normal(0, .008, (S, S)))[..., None]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(p)
+    return {'d': p}
 def board_maps(w=1536, h=640):
     """A slate board that was wiped with a dry felt at the end of the lesson."""
     from PIL import ImageDraw, ImageFilter
@@ -41,8 +46,8 @@ def board_maps(w=1536, h=640):
     if not all(os.path.exists(q) for q in p.values()):
         r = np.random.default_rng(12); c = Image.new('L', (w, h), 0); d = ImageDraw.Draw(c)
         for i in range(70):   # broad arcs of the eraser
-            x, y, q = r.uniform(-100, w), r.uniform(-60, h), r.uniform(120, 420); a = r.uniform(180, 330); k = Image.new('L', (w, h), 0); ImageDraw.Draw(k).arc((x, y, x + q * 2, y + q), a, a + r.uniform(30, 90), fill=int(r.uniform(14, 40)), width=int(r.uniform(30, 64))); c = Image.fromarray(np.maximum(np.asarray(c) * .985, np.asarray(k.filter(ImageFilter.GaussianBlur(7))) * 1.0).astype(np.uint8))
-        g = np.asarray(c, np.float32); n = noise(1536, 4, r, 6)[:h, :w]; f = np.repeat(noise(1536, 60, r, 3)[:1, :w], h, 0); g = g * (.7 + n * .9 + f * .5) + 14 * (n + .4).clip(0, 1); base = np.array((34, 38, 36))[None, None] * (1 + n * .2)[..., None]; o = base + (np.array((205, 205, 196)) - base) * (g.clip(0, 80) / 255)[..., None]
+            x, y, q = r.uniform(-100, w), r.uniform(-60, h), r.uniform(120, 420); a = r.uniform(180, 330); k = Image.new('L', (w, h), 0); ImageDraw.Draw(k).arc((x, y, x + q * 2, y + q), a, a + r.uniform(30, 90), fill=int(r.uniform(26, 70)), width=int(r.uniform(30, 64))); c = Image.fromarray(np.maximum(np.asarray(c) * .985, np.asarray(k.filter(ImageFilter.GaussianBlur(7))) * 1.0).astype(np.uint8))
+        g = np.asarray(c, np.float32); n = noise(1536, 4, r, 6)[:h, :w]; f = np.repeat(noise(1536, 60, r, 3)[:1, :w], h, 0); g = g * (.7 + n * .9 + f * .5) + 14 * (n + .4).clip(0, 1); base = np.array((34, 38, 36))[None, None] * (1 + n * .2)[..., None]; o = base + (np.array((205, 205, 196)) - base) * (g.clip(0, 110) / 255)[..., None]
         Image.fromarray(o.clip(0, 255).astype(np.uint8)).save(p['d']); Image.fromarray(np.dstack([np.full((h, w), 255.), (.55 + g / 255 * 1.2).clip(0, .95) * 255, np.zeros((h, w))]).astype(np.uint8)).save(p['r'])
     return p
 def twin(objs, at, turn=0, tint=None):
@@ -53,10 +58,10 @@ def twin(objs, at, turn=0, tint=None):
 def ribbon(pts, w, t, m, up): return sweep(pts, [(-w / 2, -t / 2), (-w / 2, t / 2), (w / 2, t / 2), (w / 2, -t / 2), (-w / 2, -t / 2)], m, up=up)
 
 # ---------- materials ----------
-floor = mat('pine floor', 'wood_floor_worn', 1.5, (.50, .52, .50), .8, grain='u', res=2048); brick = mat('dado brick', 'red_brick_03', 1.05, (.92, .80, .74), 1, nscale=1.0); plaster = mat('hall plaster', 'painted_plaster_wall', 3.2, (1.20, 1.19, 1.06), 1, nscale=.4); boards = mat('beadboard', 'white_planks_clean', 1.5, (1.28, 1.30, 1.20), 1, grain='v', nscale=.8)
-wood = mat('dark trim', 'dark_wood', 1.5, (.42, .36, .30), .62, grain='u', nscale=.7); tabletop = mat('table oak', 'wood_table_worn', 1.3, (.92, .82, .68), .9, grain='u'); ebony = mat('ebony', 'lacquered_cherry_wood', 1.4, (1.1, .95, .9), .6, grain='u', nscale=.5); glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True)
+floor = mat('pine floor', 'wood_floor_worn', 1.5, (.52, .53, .50), .62, grain='u', res=2048); brick = mat('dado brick', 'red_brick_03', 1.05, (.92, .80, .74), 1, nscale=1.0); plaster = mat('hall plaster', 'painted_plaster_wall', 3.2, (1.14, 1.22, 1.16), 1, nscale=.4); boards = mat('beadboard', 'white_planks_clean', 1.5, (1.28, 1.30, 1.20), 1, grain='v', nscale=.8)
+wood = mat('dark trim', 'dark_wood', 1.5, (.42, .36, .30), .62, grain='u', nscale=.7); tabletop = mat('table oak', 'wood_table_worn', 1.3, (.70, .62, .50), 1.0, grain='u'); ebony = mat('ebony', 'lacquered_cherry_wood', 1.4, (1.1, .95, .9), .6, grain='u', nscale=.5); glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True)
 brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); iron = mat('cast iron', color=(.028, .027, .025), rough=.5, metal=.6); silver = mat('radiator paint', 'painted_plaster_wall', 1.0, (.88, .82, .70), .55, nscale=.25); opal = mat('opal globe', color=(.88, .85, .78), rough=.14, emissive=(1.15, .92, .62), thin=.6)
-mount = mat('mount board', 'white_plaster_02', .8, (1.25, 1.2, 1.05), 1, nscale=.15); leafm = mat('old paper', 'rough_plaster_03', .6, (1.5, 1.32, 1.0), 1, nscale=.12); ivory = mat('piano keys', color=(.74, .68, .54), rough=.22); black = mat('sharps', color=(.02, .019, .018), rough=.25); shade_ = mat('window shade', 'rough_linen', .5, (1.5, 1.05, .62), 1, thin=.42, nscale=.6); slate = mat('wiped slate', files=board_maps(), size=1, res=1536); chalk = mat('chalk', color=(.80, .79, .74), rough=.95); felt = mat('felt', 'poly_wool_herringbone', .3, (.5, .46, .42), 1)
+leafm = mat('book paper', files=page_maps(), size=.5, rough=.9, res=512); ivory = mat('piano keys', color=(.74, .68, .54), rough=.22); black = mat('sharps', color=(.02, .019, .018), rough=.25); shade_ = mat('window shade', 'rough_linen', .5, (1.5, 1.05, .62), 1, thin=.42, nscale=.6); slate = mat('wiped slate', files=board_maps(), size=1, res=1536); chalk = mat('chalk', color=(.80, .79, .74), rough=.95); felt = mat('felt', 'poly_wool_herringbone', .3, (.5, .46, .42), 1)
 covers = [mat(n, 'brown_leather', .3, c, .9) for n, c in (('book cloth', (.6, .42, .35)), ('book cloth red', (1.1, .28, .20)), ('book cloth green', (.30, .62, .42)), ('book cloth blue', (.30, .50, .95)))]
 
 # ---------- shell ----------
@@ -75,7 +80,7 @@ slab(0, floor, along=1); slab(T, boards, up=False, along=1)
 for m, a, b in ((plaster, WH - .02, None), (brick, 0, WH)): wall('L', m, a, b, holesL, along=2); wall('R', m, a, b, along=2); wall('F', m, a, b, [door], along=2); wall('B', m, a, b, [door], along=2)
 trim([(0, 0), (.026, 0), (.026, .17), (.020, .185), (.010, .195), (0, .195)], wood, 0); trim([(0, -.05), (.030, -.05), (.034, -.044), (.034, -.012), (.052, -.006), (.058, .006), (.052, .018), (0, .022)], wood, WH, gaps=[('L', y - ww / 2 - .13, y + ww / 2 + .13) for y in wy])
 trim([(0, -.13), (.020, -.13), (.024, -.12), (.024, -.05), (.040, -.035), (.062, -.02), (.070, -.012), (.070, 0)], wood, T, doors=False); trim([(0, -.03), (.016, -.03), (.024, -.018), (.018, 0), (.024, .012), (.010, .022), (0, .022)], wood, 2.72, gaps=[('L', y - ww / 2 - .13, y + ww / 2 + .13) for y in wy], doors=False)
-for y in (-1.6, 1.6): box((-H, y - .13, T - .24), (H, y + .13, T + .02), wood, .008, 0, 'lm')   # boxed beams
+for y in (-1.6, 1.6): box((-H, y - .13, T - .24), (H, y + .13, T), wood, 0, 0, 'lm')   # boxed beams
 doorway('F', wood, floor=floor); doorway('B', wood, floor=floor); beyond('F'); beyond('B', glow=.2)
 for s, d in (('B', 1), ('F', 1)): slabw(s, -.76, .76, 0, .032, 2.42, 2.56, wood, .004, 0); round3(s, 0, 1.52, .032, [(0, 2.55), (.014, 2.56), (.030, 2.585), (.042, 2.59), (.042, 2.615), (0, 2.625)], wood)
 for y, z in zip(wy, (2.52, 2.86, 2.66)):   # roller shades, each left where the last hand put it
@@ -102,7 +107,7 @@ for y in wy: radiator('L', y, 17, .72)
 for x in (-1.95, 1.95):
     for y in (-2.75, 0.0, 2.75):
         z = 2.82; lathe([(0, 0), (.075, 0), (.078, -.010), (.062, -.03), (.03, -.045), (.012, -.05), (0, -.05)], brass, (x, y, T), 28); tube([(x, y, T - .04), (x, y, z + .22)], .008, brass, 8)
-        lathe([(0, .25), (.014, .25), (.020, .235), (.050, .215), (.078, .185), (.082, .16), (.082, .135), (.074, .13), (0, .13)], brass, (x, y, z), 32); lathe([(.070, .150), (.070, .125), (.098, .105), (.142, .070), (.168, .020), (.172, -.020), (.158, -.070), (.122, -.115), (.07, -.142), (0, -.150)], opal, (x, y, z), 40); lamp((x, y, z - .24), 15, (1, .76, .48), .14)
+        lathe([(0, .25), (.014, .25), (.020, .235), (.050, .215), (.078, .185), (.082, .16), (.082, .135), (.074, .13), (0, .13)], brass, (x, y, z), 32); lathe([(.070, .150), (.070, .125), (.098, .105), (.142, .070), (.168, .020), (.172, -.020), (.158, -.070), (.122, -.115), (.07, -.142), (0, -.150)], opal, (x, y, z), 40); lamp((x, y, z - .24), 25, (1, .76, .48), .14)
 
 # ---------- blackboard and lectern ----------
 bx0, bx1, bz0, bz1 = 1.10, 3.72, 1.24, 2.33
@@ -136,16 +141,20 @@ o = [box((-.27, -.22, 0), (.27, .22, .06), wood, .008), box((-.17, -.13, .06), (
 for s in (-1, 1): q = [(-.13, -.13 * 1, .14), (.13, -.13, .14), (.13, -.13, .94), (-.13, -.13, .94)]
 o.append(sweep(q, [(a * 1.1, b * 1.2) for a, b in PANEL], wood, up=(0, -1, 0), closed=True, side=1 if V((0, -1, 0)).cross(V((1, 0, 0))).z > 0 else -1)); sl = [box((-.31, -.22, 0), (.31, .24, .022), wood, .006, 0), box((-.31, .225, .02), (.31, .245, .045), wood, .004, 0)]
 for q in sl: q.matrix_basis = Matrix.Translation((0, 0, 1.085)) @ Matrix.Rotation(-.30, 4, 'X')
+v = [(x, y, z) for x in (-.185, .185) for y, z in ((-.145, 1.03), (.145, 1.03), (.145, 1.052), (-.145, 1.128))]; o.append(boxuv(obj('wedge', v, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (3, 7, 6, 2)], wood, coll='vx'), 0))
 move(o + sl, (lx, ly, 0), 0); solid(lx - .33, ly - .26, lx + .33, ly + .28); b = openbook(0, 0, 0, math.pi, 0, covers[1], 1.15)
 for q in b: q.matrix_basis = Matrix.Translation((lx, ly, 1.085)) @ Matrix.Rotation(-.30, 4, 'X') @ Matrix.Translation((0, .03, .023)) @ q.matrix_basis
 
 # ---------- chairs in rows ----------
-oakc = (.66, .30, .15); first = scan('painted_wooden_chair_02', (1.42, -3.62, 0), math.pi + .03, .80, 1900, tint=oakc); chairs = []
-for j, y in enumerate((-3.62, -2.70, -1.78)):
+oakc = (.66, .30, .15); first = scan('painted_wooden_chair_02', (1.42, -2.92, 0), math.pi + .03, .80, 1900, tint=oakc); chairs = []
+for j, y in enumerate((-2.92, -2.00, -1.08)):
     for i, x in enumerate((1.42, 2.04, 2.66, 3.28)):
         if i or j: twin(first, (x + R.uniform(-.03, .03), y + R.uniform(-.05, .05), 0), R.uniform(-.09, .09) + (.32 if (i, j) == (0, 2) else 0))
     solid(1.18, y - .30, 3.55, y + .28)
-move(closed(.15, .21, .022, covers[1]), (2.66, -1.74, .452), .3); move(closed(.15, .21, .022, covers[1]), (2.05, -3.60, .452), -.2)
+move(closed(.15, .21, .022, covers[1]), (2.66, -1.04, .470), .3); move(closed(.15, .21, .022, covers[1]), (2.05, -2.90, .470), -.2)
+
+for y, a in ((2.72, .05), (3.42, -.08)): twin(first, (H - .33, y, 0), a + math.pi / 2)   # two spare chairs along the wall
+solid(H - .62, 2.4, H, 3.75); pile(H - .36, 3.42, .470, ((.16, .22, .024, 3, .2), (.15, .21, .020, 0, -.1)))
 
 # ---------- the reading table ----------
 tx, ty, tw, tl, th = -2.42, .12, .98, 2.50, .765
@@ -226,7 +235,7 @@ def hat(u, m, tilt):
     for q in o: q.matrix_basis = Matrix.Translation(W('R', u, .058, 1.70)) @ Matrix.Rotation(-math.pi / 2 - tilt, 4, 'Y') @ Matrix.Scale(1.12, 4, (0, 1, 0)) @ q.matrix_basis
 hat(pegs[1], fel, .22); hat(pegs[4], mat('straw', 'hessian_230', .25, (1.25, 1.0, .62), 1), .18)
 scan('potted_plant_01', (-H - .06, 2.52, z0 + .002), .4, .42, 3500)
-framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, mount, w=1.55, border=.09); framed('wright', 'wright', 'B', 0, 3.2, ebony, mount, h=.7)
+framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'wright', 'B', 0, 3.2, ebony, leafm, h=.7)
 
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'dark trim': .28, 'radiator paint': .26, 'ebony': .22, 'table oak': .20, 'painted_wooden_chair_02': .34, 'book cloth': .2, 'book cloth red': .2, 'book cloth green': .2, 'book cloth blue': .2}.get(o.data.materials[0].name, .14)

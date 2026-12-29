@@ -70,7 +70,7 @@ def stained(S=512):
     def make():
         a = np.asarray(Image.open(acoustic()['d']).convert('RGB').crop((0, 0, 512, 1024)).resize((S, 2 * S))) / 255; y, x = np.mgrid[0:2 * S, 0:S] / S; n = noise(S, 1.5, 5, 1, 40, 2 * S) * .05; o = np.zeros((2 * S, S))
         for cx, cy, r, k in ((.30, 1.45, .30, 1), (.42, 1.38, .19, .8)): d = np.hypot(x - cx, (y - cy) * .9) + n; o += k * (np.exp(-((d - r) / .012) ** 2) * .8 + np.where(d < r, .22 + .35 * np.exp(-(r - d) / .06), 0))
-        o = np.clip(o, 0, 1)[..., None]; return (a * (1 - o * np.array([.22, .36, .55])),)
+        o = np.clip(o, 0, 1)[..., None]; return (a * (1 - o * np.array([.12, .20, .32])),)
     return once('stained', make, 'd')
 def flock(S=512):
     """The dyed fibre lawn of an architect's model."""

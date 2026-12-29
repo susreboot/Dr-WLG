@@ -1,7 +1,8 @@
 """Draws the patterned surfaces no scan exists for: a Victorian damask wallpaper and a Persian-style rug. Writes colour, normal and roughness."""
-import math, os, random
+import math, os, random, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
+def tag(name, *settings): return f'{name}-{zlib.crc32(repr(settings).encode()):08x}'   # a new setting makes a new picture
 def leaf(d, x, y, n, w, a, c, bend=0):
     """Pointed leaf from (x, y), n long, w wide, pointing at angle a, curling by bend."""
     L, R = [], []
@@ -38,16 +39,19 @@ def noise(h, w, cells, rng, octaves=4):
     return a
 def rgb(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
 def wallpaper(out, ground='#41574a', pattern='#62755d', seed=3):
-    if os.path.exists(out + '/wallpaper_d.png'): return {k: f'{out}/wallpaper_{k}.png' for k in 'dnr'}
+    name = tag('wallpaper', ground, pattern, seed)
+    if os.path.exists(f'{out}/{name}_d.png'): return {k: f'{out}/{name}_{k}.png' for k in 'dnr'}
     r = np.random.default_rng(seed); m = np.asarray(damask(), np.float32) / 255; H, W = m.shape; a = rgb(ground), rgb(pattern); age = noise(H, W, 3, r); weave = r.normal(0, 1, (H, W)); lines = np.sin(np.arange(W) * math.tau / 4)[None] * .5
-    c = a[0] + (a[1] - a[0]) * m[..., None]; c *= (1 + age * .16 + weave * .018 + lines * .02)[..., None]; Image.fromarray(c.clip(0, 255).astype(np.uint8)).save(f'{out}/wallpaper_d.png'); relief(m * 1.0 + weave * .03, .55).save(f'{out}/wallpaper_n.png')
-    z = np.dstack([np.full_like(m, 255), (.82 - .28 * m + age * .1) * 255, np.zeros_like(m)]); Image.fromarray(z.clip(0, 255).astype(np.uint8)).save(f'{out}/wallpaper_r.png'); return {k: f'{out}/wallpaper_{k}.png' for k in 'dnr'}
+    c = a[0] + (a[1] - a[0]) * m[..., None]; c *= (1 + age * .16 + weave * .018 + lines * .02)[..., None]; Image.fromarray(c.clip(0, 255).astype(np.uint8)).save(f'{out}/{name}_d.png'); relief(m * 1.0 + weave * .03, .55).save(f'{out}/{name}_n.png')
+    z = np.dstack([np.full_like(m, 255), (.82 - .28 * m + age * .1) * 255, np.zeros_like(m)]); Image.fromarray(z.clip(0, 255).astype(np.uint8)).save(f'{out}/{name}_r.png'); return {k: f'{out}/{name}_{k}.png' for k in 'dnr'}
 def marble(out, name='marble', base='#26282b', vein='#c9c4b8', amount=1.0, seed=9, S=1024):
+    name = tag(name, base, vein, amount, seed, S)
     if not os.path.exists(f'{out}/{name}_d.png'):
         r = np.random.default_rng(seed); a, b, c = noise(S, S, 3, r, 6), noise(S, S, 4, r, 6), noise(S, S, 9, r, 5); v = np.exp(-np.abs(a + c * .18) * 46) * (.35 + 1.3 * (b + .2).clip(0, 1)) + .45 * np.exp(-np.abs(b + a * .4) * 80) * (c + .4).clip(0, 1); v = (v * amount).clip(0, 1)[..., None]; g = rgb(base) * (1 + (b * .5 + c * .3))[..., None]; Image.fromarray((g + (rgb(vein) - g) * v).clip(0, 255).astype(np.uint8)).save(f'{out}/{name}_d.png')
         z = np.dstack([np.full((S, S), 255.), 255 * (.9 + c * .25), np.zeros((S, S))]); Image.fromarray(z.clip(0, 255).astype(np.uint8)).save(f'{out}/{name}_r.png')
     return {k: f'{out}/{name}_{k}.png' for k in 'dr'}
 def rug(out, name='rug', W=1024, H=1536, seed=5, field='#6a2320', deep='#232a3d', cream='#a8926a', gold='#8c6234', green='#475140'):
+    name = tag(name, W, H, seed, field, deep, cream, gold, green)
     if os.path.exists(f'{out}/{name}_d.png'): return {k: f'{out}/{name}_{k}.png' for k in 'dnr'}
     pr = random.Random(seed); q = Image.new('RGB', (W // 2, H // 2), field); d = ImageDraw.Draw(q); w, h = W // 2, H // 2; b = 118
     def rose(x, y, r, a, c, e):

@@ -211,7 +211,7 @@ def window(side, u, w, z0, z1, frame, glass, cols=2, rows=2, sash=True, casing=T
         p, q = base + t * a0 + n * -d1 + V((0, 0, c0)), base + t * a1 + n * -d0 + V((0, 0, c1)); return box([min(p[k], q[k]) for k in range(3)], [max(p[k], q[k]) for k in range(3)], m, b, along)
     h = w / 2; o = []
     for s in (-1, 1): o.append(bar(min(s * h, s * (h + .02)), max(s * h, s * (h + .02)), z0, z1, 0, deep, b=0, along=2))
-    o += [bar(-h, h, z1, z1 + .02, 0, deep, b=0, along=ax), bar(-h - .14, h + .14, z0 - .035, z0, -.075, deep, b=.008, along=ax), bar(-h - .1, h + .1, z0 - .14, z0 - .035, -.018, 0, along=ax)]
+    o += [bar(-h, h, z1, z1 + .02, 0, deep, b=0, along=ax), bar(-h - .14, h + .14, z0 - .035, z0, -.075, deep, b=.008, along=ax), bar(-h - .1, h + .1, z0 - .14, z0 - .035, -.027, 0, along=ax)]
     if casing: moulding(side, u - h - .005, u + h + .005, z0 - .3, z1 + .005, [(a, b) for b, a in [(q[0], q[1]) for q in CASE]], frame, outside=True)
     mid = (z0 + z1) / 2
     for k, (c0, c1, d) in enumerate([(mid - .02, z1, .13), (z0, mid + .02, .085)] if sash else [(z0, z1, .1)]):
