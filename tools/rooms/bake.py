@@ -19,7 +19,8 @@ TREE = None
 def outdoors(p, n):
     """Points that stick out through a wall or the ceiling and that nobody indoors can see. The sky lights them, and that light would run along the piece into the room."""
     w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall'] if kit.room['ceiling'] == 'flat' else 1e9; e = .002; out = np.flatnonzero((np.abs(p[:, 0]) > w - e) | (np.abs(p[:, 1]) > l - e) | (p[:, 2] > h - e) | (p[:, 2] < e)); m = np.zeros(len(p), bool); H = hubs()
-    for i in out:
+    side = np.maximum(np.abs(p[:, 0]) - w, np.abs(p[:, 1]) - l); m[(side > -e) & (side < .02)] = True   # edges that end in the plane of a wall see the sky through the crack behind it
+    for i in out[~m[out]]:
         q = V(p[i]) + V(n[i]) * .004; m[i] = all((d := t - q).dot(V(n[i])) <= 0 or TREE.ray_cast(q, d.normalized(), d.length)[0] is not None for t in H)
     return m
 
