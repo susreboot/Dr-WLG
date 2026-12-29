@@ -9,6 +9,7 @@ sky('wlg_grounds_today', 4.5, view_exposure=1.0); sun(RAY, 46, (1, .86, .67), .5
 def tube(pts, r, material, seg=8, coll='vx', closed=False, k=5):
     """Round bar along a smooth curve through pts, built straight as a mesh (the one from entrance.py)."""
     P = [V(p) for p in pts]; n = len(P); C = []; k = 1 if n == 2 else k; seg = max(5, seg)
+    if material.name == 'strap': k, seg = 3, 5
     for i in range(n if closed else n - 1):
         a, b = P[i], P[(i + 1) % n]; o_, e = P[i - 1] if closed or i else a * 2 - b, P[(i + 2) % n] if closed or i + 2 < n else b * 2 - a
         for j in range(k): t = j / k; C.append(.5 * (2 * a + (b - o_) * t + (2 * o_ - 5 * a + 4 * b - e) * t * t + (3 * a - o_ - 3 * b + e) * t ** 3))
@@ -22,6 +23,7 @@ def tube(pts, r, material, seg=8, coll='vx', closed=False, k=5):
     if not closed: uv += [(0, 0)] * (2 * seg); f += [tuple(range(seg))[::-1], tuple((m - 1) * seg + q for q in range(seg))]
     o = obj('tube', v, f, material, True, uv, coll); o.data.set_sharp_from_angle(angle=math.radians(50)); return o
 kit.tube = school.tube = tube
+_bevel = kit.bevel; kit.bevel = lambda o, w=.004, seg=1: _bevel(o, w, 1)   # one facet is enough on hundreds of small edges
 def dup(objs, at, turn=0):
     """Another copy of finished pieces that were built round the origin."""
     out = []
@@ -30,7 +32,8 @@ def dup(objs, at, turn=0):
 _row = bookrow
 def bookrow(*a, **k):   # hundreds of books: plain blocks, the edges are finer than a pixel
     school.box = lambda lo, hi, m, b=0, along=None, coll='vx', shift=None: box(lo, hi, m, 0, along, coll, shift)
-    try: return _row(*a, **k)
+    try:
+        o = _row(*a, **k); bands = [q for q in o if q.dimensions.z < .006 or max(v.co.z for v in q.data.vertices) - min(v.co.z for v in q.data.vertices) < .006]; drop(bands[::2]); return [q for q in o if q not in bands[::2]]
     finally: school.box = box
 def drop(objs): [bpy.data.objects.remove(o) for o in objs]
 rad = math.radians; C = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
@@ -218,7 +221,7 @@ solid(-H, lows[0] - LW / 2, -H + .34, lows[-1] + LW / 2)
 # on the window sills and the shelves: seedlings for the garden, books, a hard hat
 def on(name, p, turn=0, scale=1, tris=None, **k): return scan(name, p, turn, scale, tris, **k)
 SX = -H + .17; SZ = .764; LW = 1.36
-on('potted_plant_02', (SX + .01, -4.05, SZ), .8, .46, 3000); on('potted_plant_04', (SX, -2.95, SZ), 0, .85, 900); on('potted_plant_04', (SX + .02, -2.72, SZ), 2, .7, 900); on('potted_plant_02', (SX, 3.62, SZ), 2.4, .40, 3000)
+on('potted_plant_02', (SX + .01, -4.05, SZ), .8, .46, 1900); on('potted_plant_04', (SX, -2.95, SZ), 0, .85, 900); on('potted_plant_04', (SX + .02, -2.72, SZ), 2, .7, 900); on('potted_plant_02', (SX, 3.62, SZ), 2.4, .40, 1700)
 soil = mat('soil', color=(.045, .028, .018), rough=1); leaf = mat('seedling', color=(.13, .30, .06), rough=.6, thin=.5)
 def seedlings(y0, seed):
     g = random.Random(seed); x0, z = -H + .06, SZ; w, l = .24, .50; box((x0, y0, z), (x0 + w, y0 + l, z + .012), dark, .003); v, f = [], []
@@ -245,7 +248,7 @@ pile(H - .16, -5.02, .83, 12, 3); pile(H - .16, -4.99, 1.52, 13, 2); pile(H - .1
 for i, y in enumerate((-2.64, -1.27)):
     move(case(LW, .74, .32, (.09, .42), oak), (H - .325, y, 0), -math.pi / 2); g = random.Random(70 + i)
     for z in (.09, .42): move(bookrow(-.62, -.62 + g.uniform(.5, 1.15), z, COL, page, seed=80 + i * 3 + int(z * 9), depth=.2), (H - .315, y, 0), -math.pi / 2)
-solid(H - .34, -3.33, H, -.58); pile(H - .17, -2.95, SZ, 41, 3, .15); on('potted_plant_02', (H - .19, -.90, SZ), 1.5, .44, 2600); move(bookrow(-.24, .20, 0, COL, page, seed=47, depth=.18), (H - .28, -1.75, SZ), -math.pi / 2)
+solid(H - .34, -3.33, H, -.58); pile(H - .17, -2.95, SZ, 41, 3, .15); on('potted_plant_02', (H - .19, -.90, SZ), 1.5, .44, 1700); move(bookrow(-.24, .20, 0, COL, page, seed=47, depth=.18), (H - .28, -1.75, SZ), -math.pi / 2)
 # steel cupboard with hard hats, front right
 cy = 4.05; box((H - .46, cy - .62, .06), (H, cy + .62, 1.02), grey, .006, 2); box((H - .43, cy - .60, 0), (H, cy + .60, .06), dark, 0); box((H - .4615, cy - .0015, .08), (H - .4600, cy + .0015, 1.0), dark, 0); solid(H - .48, cy - .64, H, cy + .64)
 for s in (-1, 1): box((H - .485, cy + s * .05 - .008, .50), (H - .460, cy + s * .05 + .008, .64), chrome, .004, 2)
@@ -270,7 +273,7 @@ def desk0():
     for s in (-1, 1): o.append(tube([(s * .335, -.225, .012), (s * .300, -.200, h - .10), (s * .290, -.150, h - .036), (s * .290, .150, h - .036), (s * .300, .200, h - .10), (s * .335, .225, .012)], .0135, chrome, 7, k=3)); o += [lathe([(0, 0), (.016, 0), (.018, .006), (.017, .026), (0, .026)], dark, (s * .335, t * .225, 0), 7) for t in (-1, 1)]
     for q in o[:2]: q['fine'] = .09
     return o
-chair0 = on('SchoolChair_01', (0, 0, 0), math.pi, .88, 2300); dk = desk0(); gj = random.Random(12); DESKS = []
+chair0 = on('SchoolChair_01', (0, 0, 0), math.pi, .88, 1850); dk = desk0(); gj = random.Random(12); DESKS = []
 for r, y in enumerate((-2.75, -1.15, .45)):
     for c, x in enumerate((-3.20, -1.93, -.66, .61)):
         px, py, t = x + gj.gauss(0, .035), y + gj.gauss(0, .06), gj.gauss(0, .055); DESKS.append((px, py, t)); dup(dk, (px, py, 0), t); out_ = {(0, 3): (.20, -.36, -.62), (1, 1): (.10, -.22, .42), (2, 2): (-.16, -.30, .75), (2, 0): (.02, -.05, .1), (1, 3): (.05, -.18, -.25)}.get((r, c), (gj.gauss(0, .03), gj.uniform(-.10, .06), gj.gauss(0, .12))); cx, cy_ = px + out_[0], py - .47 + out_[1]; dup(chair0, (cx, cy_, 0), t + out_[2]); solid(px - .36, py - .62, px + .36, py + .27)
@@ -289,7 +292,7 @@ def at(i, u, v): x, y, t = DESKS[i]; return (x + u * math.cos(t) - v * math.sin(
 def sheetdown(key, i, u, v, a, w=.216, h=.279): p, t = at(i, u, v); q = printed(S, key, (p[0], p[1], p[2] + .0012), (0, 0, 1), w, h, t + a, .002, .006, 4); q['fine'] = .2
 def notebook(i, u, v, a, cover, keys_=('notes1', 'notes2')):
     p, t = at(i, u, v); M = [box((-.212, -.140, 0), (.212, .140, .003), cover, .001), box((-.206, -.135, .003), (-.004, .135, .008), page, 0), box((.004, -.135, .003), (.206, .135, .010), page, 0)]
-    M += [printed(S, keys_[0], (-.105, 0, .0085), (0, 0, 1), .200, .268), printed(S, keys_[1], (.105, 0, .0105), (0, 0, 1), .200, .268)] + [tube([(-.007, -.125 + k * .0147, .006), (0, -.125 + k * .0147, .0165), (.007, -.125 + k * .0147, .006)], .0009, chrome, 5, k=2) for k in range(18)]; move(M, p, t + a)
+    M += [printed(S, keys_[0], (-.105, 0, .0085), (0, 0, 1), .200, .268), printed(S, keys_[1], (.105, 0, .0105), (0, 0, 1), .200, .268)] + [tube([(-.007, -.125 + k * .0147, .006), (0, -.125 + k * .0147, .0165), (.007, -.125 + k * .0147, .006)], .0009, chrome, 5, k=1) for k in range(18)]; move(M, p, t + a)
 def pencil(i, u, v, a, m=yellow, z=0):
     p, t = at(i, u, v); r = .0036; o = [tube([(-.080, 0, r), (.075, 0, r)], r, m, 6), tube([(-.090, 0, r), (-.080, 0, r)], r * 1.02, chrome, 6), tube([(-.098, 0, r), (-.090, 0, r)], r * .95, red, 6), lathe([(r, 0), (.0008, .018), (0, .019)], oak, (0, 0, 0), 6)]; o[-1].matrix_basis = Matrix.Translation((.075, 0, r)) @ Matrix.Rotation(math.pi / 2, 4, 'Y'); move(o, (p[0], p[1], p[2] + z), t + a)
 def shut(i, u, v, a, cover):
@@ -324,6 +327,9 @@ on('potted_plant_01', (-3.98, 4.92, 0), .6, 1.0, 6500, block=True)
 
 anchor('classroom', (-1.4, -1.1, .8), (.5, -.86, 0), 3.4, 1.2, view=(1.75, -3.95, 1.62), to=(-1.75, .15, .92), hit=(4.2, 1.1, 4.0))
 solid(-2.75, L - .5, -2.1, L); solid(2.2, L - .5, 2.8, L); room['stand'] = {'p': [1.05, 4.35], 'yaw': .12}
+for o in bpy.data.objects:   # light changes slowly along thin rails and shelves: split them less finely
+    if o.type == 'MESH' and o.get('bake') == 'vx' and 'fine' not in o:
+        e = sorted(max(v.co[k] for v in o.data.vertices) - min(v.co[k] for v in o.data.vertices) for k in range(3)); o['fine'] = .20 if o.name.startswith('SchoolChair') else 1.0 if e[1] < .06 else .34 if e[0] < .03 else .18
 nt = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons); import collections; cn = collections.Counter()
 for o in bpy.data.objects:
     if o.type == 'MESH': cn[o.name.split('.')[0] + ':' + (o.data.materials[0].name if o.data.materials else '')] += sum(len(p.vertices) - 2 for p in o.data.polygons)
