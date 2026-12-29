@@ -1,0 +1,57 @@
+@font-face{font-family:Besley;font-weight:400;font-display:swap;src:url(../assets/fonts/besley-latin-400-normal.woff2)}
+@font-face{font-family:Besley;font-weight:600;font-display:swap;src:url(../assets/fonts/besley-latin-600-normal.woff2)}
+@font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url(../assets/fonts/public-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Public Sans";font-weight:600;font-display:swap;src:url(../assets/fonts/public-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Playwrite US Trad";font-display:swap;src:url(../assets/fonts/playwrite-us-trad-latin-400-normal.woff2)}
+/* One palette in both themes: the building supplies the colour, the controls stay out of its way */
+:root{--ink:#f6f1e7;--dim:#cbc3b6;--wall:#1b1719;--line:rgb(246 241 231/.24);--red:#c8372d;--paper:#f7f5ef;--text:#1c1a19}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+h1,h2,h3,h4,#where,#rooms b{font-family:Besley,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance}
+button{font:600 15px/1 "Public Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:3px;background:rgb(20 17 18/.72);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+button.solid{background:var(--red);border-color:var(--red);color:#fff}button.solid:hover{background:#ae2b22}
+:focus-visible{outline:3px solid #ffd479;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,2.4vw,32px);pointer-events:none;transition:opacity .5s}
+header>*{pointer-events:auto}header div{display:flex;gap:8px;flex:none}#where{font-size:19px;text-shadow:0 1px 10px #000a}
+.lobby header,.lobby footer{opacity:0}
+/* nothing should stand between the visitor and the room: controls fade when they are not used */
+header::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(180deg,rgb(8 6 5/.5),rgb(8 6 5/0));pointer-events:none;z-index:-1}
+.idle header,.idle footer{opacity:0;transition-duration:1.6s}.idle header>*,.idle footer>*{pointer-events:none}.idle #view{cursor:none}.idle #caption{bottom:clamp(22px,5vh,52px);background:rgb(10 8 7/.42)}
+#title{position:fixed;left:clamp(20px,4vw,64px);bottom:clamp(250px,34vh,330px);max-width:min(440px,calc(100vw - 40px));opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 2.4s;pointer-events:none;text-shadow:0 1px 2px #000a,0 0 26px #000c}
+#title.on{opacity:1;transform:none;transition-delay:.5s}#title p{margin:0}#t-year{font:400 clamp(17px,1.5vw,21px)/1.3 Besley,Georgia,serif;color:#ecd9b4}#title h2{margin:2px 0 12px;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.01em}#t-text{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
+.lobby #title,.open #title{opacity:0;transition-delay:0s;transition-duration:.4s}#state2{position:fixed;inset:auto 0 46%;margin:0;text-align:center;color:var(--dim);pointer-events:none}
+#lobby{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,5vw,72px);padding-bottom:clamp(28px,7vh,84px);background:linear-gradient(0deg,rgb(14 11 12/.92),rgb(14 11 12/.55) 36%,rgb(14 11 12/0) 72%)}
+#lobby h1{margin:0;font-size:clamp(38px,6vw,76px);letter-spacing:-.015em}#lobby p{margin:0;max-width:60ch;font-size:clamp(16px,1.4vw,19px)}#state{color:var(--dim);min-height:1.55em;font-size:15px!important}
+#load{height:3px;max-width:420px;background:var(--line)}#bar{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+footer{position:fixed;inset:auto 0 0;padding:44px clamp(16px,2.4vw,32px) 14px;background:linear-gradient(0deg,rgb(14 11 12/.86) 45%,rgb(14 11 12/0));pointer-events:none;transition:opacity .5s}
+footer>*{pointer-events:auto}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+#chips,#rooms{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}#chips button{flex:none;font-weight:400}#chips button[aria-pressed=true]{background:var(--paper);color:var(--text)}
+.tour{display:flex;gap:8px;flex:none}#play{min-width:112px}
+#rooms{gap:3px;position:relative}#rooms button{flex:1 0 104px;display:grid;gap:3px;justify-items:start;align-content:start;min-height:62px;padding:0 6px 6px 0;background:none;border:0;border-radius:0;color:var(--dim);text-align:left}
+#rooms i{width:100%;height:7px;margin-bottom:5px;border:1px solid var(--line);transition:height .25s,margin .25s}#rooms b{font-size:16px}#rooms span{font:400 13px/1.25 "Public Sans",system-ui,sans-serif}
+#rooms button:hover,#rooms [aria-current=true]{color:var(--ink)}#rooms [aria-current=true] i{height:12px;margin-bottom:0;border-color:var(--ink)}
+#caption{position:fixed;left:50%;bottom:172px;transform:translateX(-50%);width:max-content;max-width:min(760px,calc(100vw - 32px));margin:0;padding:10px 18px;background:rgb(14 11 12/.8);font-size:clamp(16px,1.5vw,20px);line-height:1.42;text-align:center;text-wrap:balance;pointer-events:none;transition:bottom .9s,background .9s}
+#tip{position:fixed;left:0;top:0;max-width:240px;padding:6px 10px;background:var(--paper);color:var(--text);font-size:14px;font-weight:600;line-height:1.3;pointer-events:none}
+#panel{position:fixed;top:76px;right:clamp(16px,2.4vw,32px);width:min(388px,38vw);max-height:calc(100% - 262px);overflow-y:auto;padding:22px 24px 24px;background:var(--paper);color:var(--text);color-scheme:light;outline:0;box-shadow:0 18px 50px #0007}
+#panel h2{margin:0 76px 4px 0;font-size:26px}#p-date{margin:0;color:#6b625a}#panel p{margin:12px 0 0}#p-close{position:absolute;top:14px;right:14px;min-height:44px;background:none;color:var(--text);border-color:#0003}#p-close:hover{border-color:#000}
+#p-act:not(:empty){margin-top:16px}#panel .credit{font-size:13px;line-height:1.45;color:#5d554e;border-top:1px solid #0002;padding-top:10px}#panel a,#catalogue a{color:#9c241c}
+#morph{margin-top:14px}#morph label{display:flex;justify-content:space-between;font-family:Besley,Georgia,serif;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:ew-resize}
+#write{margin-top:16px}#write label{font-weight:600}#write .row{margin-top:6px}#name{flex:1 1 100%;height:48px;padding:0 12px;border:1px solid #0006;border-radius:3px;font:20px "Playwrite US Trad",cursive;background:#fff;color:var(--text)}#erase{background:none;color:var(--text);border-color:#0004}
+#catalogue{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(20px,4vw,48px);border:0;background:var(--paper);color:var(--text);color-scheme:light;overscroll-behavior:contain}#catalogue::backdrop{background:#000b}
+#catalogue h2{margin:0 90px 0 0;font-size:clamp(28px,4vw,40px)}#catalogue p,#catalogue li{max-width:68ch}#catalogue h3{margin:44px 0 10px;padding-top:18px;border-top:2px solid var(--text);font-size:26px}#catalogue h4{margin:26px 0 0;font-size:19px}
+#catalogue-close{position:sticky;top:0;float:right;background:var(--text)}.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}.pics figure{margin:0}.pics img{display:block;width:100%;height:auto}.credit{font-size:13px;color:#5d554e}
+.flat #view,.flat #load{display:none}
+@media(max-width:859px){
+  #where{font-size:16px}header{padding-top:10px}header button{padding:0 11px;font-size:14px}
+  .bar{flex-direction:column-reverse;align-items:stretch;gap:8px}.tour{justify-content:space-between}#play{flex:1}
+  /* not quite opaque: some browsers skip the part of the canvas behind an opaque full-width sheet, and pick the wrong part */
+  #panel{background:rgb(247 245 239/.985);top:auto;left:0;right:0;bottom:0;width:auto;max-height:48%;padding:18px 18px 26px;z-index:2}#panel h2{font-size:22px}
+  #caption{bottom:218px}.open footer{visibility:hidden}#title{bottom:310px}#title h2{margin-bottom:8px}
+}
+@media(max-height:560px) and (min-width:860px){#panel{max-height:calc(100% - 96px)}.open footer{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
