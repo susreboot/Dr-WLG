@@ -309,7 +309,10 @@ def framed(id_, key, side, u, z, frame, matboard, h=None, w=None, border=.06, of
     a = aspect(key)
     if not a: return False
     h = h or w / a; w = h * a; b = border; H, L = room['half'], room['len'] / 2; n = V(INTO[side]); moulding(side, u - w / 2 - b, u + w / 2 + b, z - h / 2 - b, z + h / 2 + b, profile, frame, off=off, outside=True)
-    p = [V(q) + n * .008 for q in rect(side, u - w / 2 - b, u + w / 2 + b, z - h / 2 - b, z + h / 2 + b, off)]; o = obj('mount', p, [(0, 1, 2, 3)], matboard)
+    if b < .03: p = [V(q) + n * .008 for q in rect(side, u - w / 2 - b, u + w / 2 + b, z - h / 2 - b, z + h / 2 + b, off)]; o = obj('mount', p, [(0, 1, 2, 3)], matboard)
+    else:   # a cut mount: the board stands in front of the picture, its opening bevelled to the white core
+        k = .0045; p = [V(q) + n * .0165 for e, d in ((b, 1), (k, 1)) for q in rect(side, u - w / 2 - e, u + w / 2 + e, z - h / 2 - e, z + h / 2 + e, off)]; o = obj('mount', p, [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)], matboard)
+        moulding(side, u - w / 2, u + w / 2, z - h / 2, z + h / 2, [(0, .0118), (k, .0165)], mat('mount core', color=(.84, .82, .76), rough=.9), off=off, outside=True)
     if o.data.polygons[0].normal.dot(n) < 0: o.data.flip_normals()
     boxuv(o); photo(key, [V(q) + n * .0105 for q in rect(side, u - w / 2, u + w / 2, z - h / 2, z + h / 2, off)], n); c = V({'L': (-H + off, u, z), 'R': (H - off, u, z), 'B': (u, L - off, z), 'F': (u, -L + off, z)}[side]) + n * .01; anchor(id_, c, n, w, h); return True
 
