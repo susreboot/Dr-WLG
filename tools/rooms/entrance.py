@@ -69,7 +69,7 @@ def dial(S=512):
     r = np.random.default_rng(1); a = np.asarray(im.resize((S, S), Image.LANCZOS), np.float32) * (1 + noise(S, 3, r, 5) * .12)[..., None]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(p); return {'d': p}
 
 # ---------- materials ----------
-chq = mat('chequer marble', files=chequer(), size=2.64, res=2048); pale = mat('pale marble', files=slab_marble('dado marble', '#cfc8ba', '#7f7a70', '#e2ddd2', 14), size=1.5, rough=.40); black = mat('hearth marble', files=ornament.marble(art), size=.9, rough=.3)
+chq = mat('chequer marble', files=chequer(), size=2.64, res=2048); pale = mat('pale marble', files=slab_marble('dado marble', '#cfc8ba', '#7f7a70', '#e2ddd2', 14), size=1.5, rough=.40); black = mat('hearth marble', files=ornament.marble(art, amount=.35, vein='#9a9588'), size=.9, rough=.3)
 wallp = mat('buff plaster', 'painted_plaster_wall', 3.2, (.94, .93, .80), 1, nscale=.4); cream = mat('cream plaster', 'painted_plaster_wall', 2.6, (1.30, 1.22, 1.06), .9, nscale=.4); ceil = mat('ceiling plaster', 'painted_plaster_wall', 2.6, (1.30, 1.23, 1.10), 1, nscale=.5)
 oak = mat('dark oak', 'dark_wood', 1.5, (.38, .47, .44), .60, grain='u', nscale=.7); glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True)
 brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); bronze = mat('dark bronze', color=(.23, .145, .075), rough=.38, metal=1.0); bellm = mat('bell metal', files=bronze_maps(), size=.8, metal=1.0, color=(.86, .80, .76)); iron = mat('cast iron', color=(.018, .017, .016), rough=.62, metal=.3)
