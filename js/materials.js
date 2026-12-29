@@ -7,29 +7,30 @@ const LIGHTS = 4, none = () => Array.from({ length: LIGHTS }, () => new THREE.Ve
 
 const VERT = `
 varying vec3 vWp;
+// centroid: at the edge of a triangle the middle of a pixel can lie outside it, where the light would be extrapolated, even below zero: black specks along bright edges
 #ifdef BK_LM
-  attribute vec2 bakeUv; varying vec2 vBk;
+  attribute vec2 bakeUv; centroid varying vec2 vBk;
 #endif
 #ifdef BK_GRID
-  varying vec2 vBk;
+  centroid varying vec2 vBk;
 #endif
 #ifdef BK_VX
-  attribute vec3 bake0; varying vec3 vB0;
+  attribute vec3 bake0; centroid varying vec3 vB0;
   #ifdef BK_FLAME
-    attribute vec3 bake1; varying vec3 vB1;
+    attribute vec3 bake1; centroid varying vec3 vB1;
   #endif
 #endif
 `;
 const FRAG = `
 varying vec3 vWp;
-uniform float uFlick, uMean, uGloss; uniform vec2 uScale; uniform vec3 uMin, uMax, uProbe; uniform vec4 uWin[${LIGHTS}], uFire[${LIGHTS}];
+uniform float uFlick, uGloss, uTop; uniform vec2 uScale, uMean; uniform vec3 uMin, uMax, uProbe; uniform vec4 uSun, uWin[${LIGHTS}], uFire[${LIGHTS}];
 #if defined( BK_LM ) || defined( BK_GRID )
-  varying vec2 vBk; uniform sampler2D uLight, uFlame;
+  centroid varying vec2 vBk; uniform sampler2D uLight, uFlame;
 #endif
 #ifdef BK_VX
-  varying vec3 vB0;
+  centroid varying vec3 vB0;
   #ifdef BK_FLAME
-    varying vec3 vB1;
+    centroid varying vec3 vB1;
   #endif
 #endif
 #ifdef BK_MIRROR
@@ -75,6 +76,9 @@ vec3 day = vec3( 0. ), fire = vec3( 0. );
 #ifdef BK_GRID
   day = texture2D( uLight, vBk ).rgb; fire = texture2D( uFlame, vBk ).rgb;
 #endif
+#ifdef BK_FLAME
+  fire = mix( fire, min( fire, fire.r * vec3( 1., .62, .28 ) ), smoothstep( .8, .95, fire.r / uScale.y ) ); // right beside a flame the bake runs out of range and turns white
+#endif
 #ifdef USE_NORMALMAP
   day *= relief( uWin, wN0, wN );
   #ifdef BK_FLAME
@@ -82,14 +86,18 @@ vec3 day = vec3( 0. ), fire = vec3( 0. );
   #endif
 #endif
 vec3 baked = day + fire * uFlick;
-#ifdef USE_ROUGHNESSMAP
-  baked *= mix( 1., texelRoughness.r, .6 );
-#endif
 irradiance += baked * PI;
+#ifndef BK_GLASS
+if ( uSun.w > 0. ) { // the glint of the sun. Only sunlit spots are this much brighter than the rest of the room, so the bake tells where it falls.
+  float nl = saturate( dot( wN, uSun.xyz ) ), nv = saturate( dot( wN, wV ) ) + 1e-4, al = max( material.roughness * material.roughness, .02 ); vec3 h = normalize( uSun.xyz + wV ), direct = max( day - uMean.x * 6., 0. );
+  reflectedLight.directSpecular += min( direct * PI * D_GGX( al, saturate( dot( wN, h ) ) ) * V_GGX_SmithCorrelated( al, nl, nv ) * F_Schlick( material.specularColorBlended, material.specularF90, saturate( dot( wV, h ) ) ), vec3( 30. ) ) * smoothstep( 0., .1, nl ) * uGloss;
+}
+#endif
 #ifdef BK_FLAME
 { // the glint of each flame on brass, varnish and glaze. The bake says how much flame light gets here, so shadows are right without tracing any.
   float w[ ${LIGHTS} ], all = 1e-6; vec3 l[ ${LIGHTS} ];
   for ( int i = 0; i < ${LIGHTS}; i ++ ) { vec3 d = uFire[ i ].xyz - vWp; float q = dot( d, d ) + .001; l[ i ] = d / sqrt( q ); w[ i ] = uFire[ i ].w * saturate( dot( wN, l[ i ] ) + .02 ) / q; all += w[ i ]; }
+  reflectedLight.directSpecular += fire * uFlick * metalnessFactor * material.specularColorBlended * .16; // brushed metal scatters it widely as well: this is what fills a lamp's tin reflector
   float nv = saturate( dot( wN, wV ) ) + 1e-4, al = material.roughness * material.roughness;
   for ( int i = 0; i < ${LIGHTS}; i ++ ) { vec3 h = normalize( l[ i ] + wV ); float wide = saturate( al + ( .012 + .012 * uFire[ i ].w ) * .5 / distance( uFire[ i ].xyz, vWp ) ), nl = saturate( dot( wN, l[ i ] ) );
     reflectedLight.directSpecular += min( fire * uFlick * PI * w[ i ] / all * D_GGX( wide, saturate( dot( wN, h ) ) ) * V_GGX_SmithCorrelated( wide, nl, nv ) * F_Schlick( material.specularColorBlended, material.specularF90, saturate( dot( wV, h ) ) ) * pow2( al / wide ) * .8, vec3( 30. ) ) * step( 1e-3, nl ) * uGloss; }
@@ -101,7 +109,7 @@ irradiance += baked * PI;
   vec3 k = ( mix( uMin, uMax, step( vec3( 0. ), r ) ) - p ) / r; float d = min( min( k.x, k.y ), k.z ); vec3 h = p + r * d - uProbe; // where the reflected ray meets the walls
   float near = mix( clamp( d / max( length( h ), .05 ), .25, 1.6 ), 1., ro );                                                // reflections are sharper close to what they mirror; at low angles they stretch instead of spreading sideways
   vec3 env = textureLod( envMap, envMapRotation * h, roughnessToMip( clamp( ro * near * mix( .5, 1., saturate( dot( wN, wV ) * 1.6 ) ), .03, 1. ) ) ).rgb * envMapIntensity;
-  float lit = dot( baked, vec3( .2126, .7152, .0722 ) ) / uMean;                                                             // a corner that gets no light has nothing bright in front of it
+  float lit = ( dot( day, vec3( .2126, .7152, .0722 ) ) + min( dot( fire, vec3( .2126, .7152, .0722 ) ), uMean.y ) ) / ( uMean.x + uMean.y );                                                             // a corner that gets no light has nothing bright in front of it
   env *= mix( 1., clamp( pow( lit * 1.2, .9 ), .01, 1. ), mix( .7, 1., smoothstep( .1, .4, ro ) ) );
   #ifdef BK_FLAME
     env *= mix( 1., uFlick, .6 );
@@ -110,7 +118,7 @@ irradiance += baked * PI;
     if ( uMirrorOn > 0. && wN0.y > .9 && vWp.y < .03 ) {
       vec4 q = uMirrorM * vec4( vWp, 1. ); vec2 u = q.xy / q.w + wN.xz * vec2( .035, .05 ); float lod = ro * 7.5; vec2 e = exp2( lod ) * .55 / vec2( textureSize( uMirror, 0 ) );
       vec3 m = textureLod( uMirror, u, lod ).rgb * 2. + textureLod( uMirror, u + e, lod ).rgb + textureLod( uMirror, u - e, lod ).rgb + textureLod( uMirror, u + vec2( e.x, - e.y ), lod ).rgb + textureLod( uMirror, u + vec2( - e.x, e.y ), lod ).rgb;
-      env = mix( env, min( m / 6., vec3( 40. ) ), uMirrorOn * ( 1. - smoothstep( .3, .75, ro ) ) );
+      env = mix( env, min( m / 6., vec3( 40. ) ), uMirrorOn * ( 1. - smoothstep( .16, .42, ro ) ) );
     }
   #endif
   radiance += env * uGloss;
@@ -121,7 +129,7 @@ irradiance += baked * PI;
 /** What all materials of one room share. */
 export function roomUniforms(r) {
   return {
-    uFlick: { value: 1 }, uScale: { value: new THREE.Vector2(r.lightScale || 1, r.flameScale || 1) }, uMean: { value: 1 }, uGloss: { value: 1 },
+    uFlick: { value: 1 }, uTop: { value: 7 / r.exposure }, uScale: { value: new THREE.Vector2(r.lightScale || 1, r.flameScale || 1) }, uMean: { value: new THREE.Vector2(1, 0) }, uSun: { value: r.sun ? new THREE.Vector4(...new THREE.Vector3(...r.sun.dir).normalize().negate().toArray(), 1) : new THREE.Vector4() }, uGloss: { value: 1 },
     uMin: { value: new THREE.Vector3(-r.half, 0, r.z1) }, uMax: { value: new THREE.Vector3(r.half, r.top, r.z0) }, uProbe: { value: new THREE.Vector3(0, 1.5, r.zc) },
     uWin: { value: none() }, uFire: { value: none() }, uLight: { value: null }, uFlame: { value: null },
   };
@@ -129,7 +137,7 @@ export function roomUniforms(r) {
 
 /** Make a standard material take its light from the bake. kind: LM (lightmap), VX (per vertex) or GRID (a few samples, for pictures). */
 export function bake(m, kind, room, own = {}, { flame = false, mirrored = false, cubic = false, glass = false } = {}) {
-  m.defines = { ...m.defines, ['BK_' + kind]: '' }; if (flame) m.defines.BK_FLAME = ''; if (mirrored) m.defines.BK_MIRROR = ''; if (cubic) m.defines.BK_CUBIC = '';
+  m.defines = { ...m.defines, ['BK_' + kind]: '' }; if (flame) m.defines.BK_FLAME = ''; if (mirrored) m.defines.BK_MIRROR = ''; if (cubic) m.defines.BK_CUBIC = ''; if (glass) m.defines.BK_GLASS = '';
   m.customProgramCacheKey = () => 'baked' + glass; m.onBeforeCompile = s => {
     Object.assign(s.uniforms, room, own); if (mirrored) Object.assign(s.uniforms, { uMirror: mirror.map, uMirrorM: mirror.matrix, uMirrorOn: mirror.on });
     s.vertexShader = VERT + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
@@ -148,8 +156,10 @@ export function bake(m, kind, room, own = {}, { flame = false, mirrored = false,
       #endif`);
     s.uniforms.uScaleV = room.uScale; s.vertexShader = 'uniform vec2 uScaleV;\n' + s.vertexShader;
     s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', LIGHT).replace('void main() {', FRAG + '\nvoid main() {');
-    // Glass adds its reflection and lets the rest through: no sorting trouble, no second pass
-    if (glass) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float through = 1. - .05 - .5 * pow( 1. - saturate( dot( normal, geometryViewDir ) ), 4. ); gl_FragColor = vec4( totalSpecular, through );');
+    // Glass adds its reflection and lets the rest through; bent glass (a lamp chimney) goes dark at its edges: no sorting trouble, no second pass
+    if (glass) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float edge = 1. - saturate( abs( dot( normal, geometryViewDir ) ) ), through = ' + (glass === 'round' ? '1. - .04 - .8 * smoothstep( .72, 1., edge )' : '1. - .05 - .5 * pow( edge, 4. )') + '; gl_FragColor = vec4( totalSpecular, through );');
+    // Far beyond white the smoothing of edges fails: one sunlit sample outweighs all dark ones, and edges turn to steps
+    else s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= min( 1., uTop / max( max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ), 1e-4 ) );\n#include <opaque_fragment>');
   };
   if (glass) Object.assign(m, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
   return m;
