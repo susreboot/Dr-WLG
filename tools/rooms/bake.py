@@ -54,8 +54,8 @@ def charts(objs, size, gap=5):
         m = (lo + hi) / 2; lo, hi = (m, hi) if pack(m) else (lo, m)
     for o in objs: o.data.uv_layers.new(name='lm')
     for c, (x, y) in zip(C, pack(lo)):
-        d = c[0].data.uv_layers['lm'].data
-        for i, q in zip(c[1], c[2]): d[i].uv = ((x + q[0] * lo) / size, (y + q[1] * lo) / size)   # the edge lies between two pixels, so no pixel samples the dark corner itself
+        d = c[0].data.uv_layers['lm'].data; dx, dy = (max(0, .5 - n * lo / 2) for n in c[3:5])   # a strip thinner than a pixel sits on the pixel's middle, or nothing would be traced for it
+        for i, q in zip(c[1], c[2]): d[i].uv = ((x + dx + q[0] * lo) / size, (y + dy + q[1] * lo) / size)   # the edge lies between two pixels, so no pixel samples the dark corner itself
     say(f'lightmap: {len(C)} charts at {lo:.0f} px/m'); return lo
 
 def bake_map(o, samples, size, layer):
