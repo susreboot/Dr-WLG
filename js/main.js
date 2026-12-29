@@ -91,7 +91,7 @@ async function start() {
   function advance(dt) {
     walking += (0 - walking) * Math.min(1, dt * 5);
     if (jump) {
-      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (r.failed) { jump = null; return; } if (!r.ready || r.asleep) { $('state2').hidden = jump.t < 1.2; return; }
+      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (r.failed) { jump = null; return; } if (!r.ready || r.asleep) { r.wanted = true; $('state2').hidden = jump.t < 1.2; return; }
       $('state2').hidden = true; me.pos.copy(jump.to.pos); me.yaw = jump.to.yaw; me.pitch = jump.to.pitch; jump = null; film.reset(); return;
     }
     film.fade.value = Math.max(0, film.fade.value - dt / .8);
