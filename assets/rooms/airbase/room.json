@@ -1,0 +1,1212 @@
+{
+ "id": "airbase",
+ "half": 3.5,
+ "tall": 3,
+ "len": 13,
+ "flame": false,
+ "exposure": 2.25,
+ "ceiling": "gable",
+ "flames": [],
+ "windows": [
+  {
+   "p": [
+    -3.5,
+    1.66,
+    5.2
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.5,
+    1.66,
+    2.6
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.5,
+    1.66,
+    -0.0
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.5,
+    1.66,
+    -2.6
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -3.5,
+    1.66,
+    -5.2
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.5,
+    1.66,
+    5.2
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.5,
+    1.66,
+    2.6
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.5,
+    1.66,
+    -0.0
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.5,
+    1.66,
+    -2.6
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    3.5,
+    1.66,
+    -5.2
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.08,
+   "h": 1.4,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    0.0,
+    3.9,
+    6.5
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 0.92,
+   "h": 0.9200000000000004,
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "p": [
+    0.0,
+    3.9,
+    -6.5
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 0.92,
+   "h": 0.9200000000000004,
+   "cols": 3,
+   "rows": 2
+  }
+ ],
+ "sun": {
+  "dir": [
+   0.8619,
+   -0.309,
+   0.4019
+  ],
+  "color": [
+   1,
+   0.78,
+   0.52
+  ],
+  "strength": 1.0
+ },
+ "anchors": {
+  "bomber": {
+   "p": [
+    0.1,
+    2.86,
+    0.05
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 2.9,
+   "h": 0.9,
+   "view": {
+    "from": [
+     -0.72,
+     1.6,
+     2.45
+    ],
+    "to": [
+     0.18,
+     2.74,
+     0
+    ]
+   },
+   "hit": [
+    2.9,
+    0.9,
+    2.4
+   ]
+  },
+  "model": {
+   "p": [
+    -2.08,
+    0.9,
+    3.95
+   ],
+   "n": [
+    0.9,
+    0.0,
+    0.45
+   ],
+   "w": 1.3,
+   "h": 0.4,
+   "view": {
+    "from": [
+     -0.53,
+     1.62,
+     5.0
+    ],
+    "to": [
+     -2.03,
+     0.82,
+     3.9
+    ]
+   },
+   "hit": [
+    1.3,
+    0.5,
+    2.2
+   ]
+  },
+  "aerial": {
+   "p": [
+    -2.02,
+    1.74,
+    -6.4
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 1.16,
+   "h": 0.86,
+   "view": {
+    "from": [
+     -1.87,
+     1.66,
+     -5.25
+    ],
+    "to": [
+     -2.02,
+     1.74,
+     -6.5
+    ]
+   }
+  }
+ },
+ "solids": [
+  [
+   -2.72,
+   2.86,
+   -1.44,
+   5.04
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   1.48,
+   0.475,
+   2.48,
+   1.475
+  ],
+  [
+   -3.5,
+   1.33,
+   -0.9,
+   2.17
+  ],
+  [
+   -3.5,
+   -0.32,
+   -0.9,
+   0.52
+  ],
+  [
+   -3.5,
+   -1.97,
+   -0.9,
+   -1.13
+  ],
+  [
+   -3.5,
+   -3.52,
+   -0.9,
+   -2.68
+  ],
+  [
+   -3.5,
+   -5.07,
+   -0.9,
+   -4.23
+  ],
+  [
+   0.9,
+   -1.04,
+   3.5,
+   -0.2
+  ],
+  [
+   0.9,
+   -2.57,
+   3.5,
+   -1.73
+  ],
+  [
+   0.9,
+   -4.12,
+   3.5,
+   -3.28
+  ],
+  [
+   0.9,
+   -5.62,
+   3.5,
+   -4.78
+  ],
+  [
+   1.075,
+   4.69,
+   3.125,
+   5.41
+  ],
+  [
+   1.075,
+   3.36,
+   3.125,
+   4.08
+  ],
+  [
+   1.4,
+   5.4,
+   1.84,
+   5.84
+  ],
+  [
+   2.4,
+   5.44,
+   2.84,
+   5.88
+  ],
+  [
+   1.28,
+   4.11,
+   1.72,
+   4.55
+  ],
+  [
+   1.83,
+   4.02,
+   2.27,
+   4.46
+  ],
+  [
+   2.5,
+   4.08,
+   2.94,
+   4.52
+  ],
+  [
+   1.84,
+   1.74,
+   3.16,
+   2.51
+  ]
+ ],
+ "stand": {
+  "p": [
+   0.15,
+   5.55
+  ],
+  "yaw": 0
+ },
+ "ambience": "barracks",
+ "materials": {
+  "cast iron": {
+   "color": [
+    0.022,
+    0.021,
+    0.02
+   ],
+   "rough": 0.5,
+   "metal": 0.6,
+   "normalScale": 1.0
+  },
+  "book page": {
+   "color": [
+    0.7,
+    0.63,
+    0.48
+   ],
+   "rough": 0.92,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "ink": {
+   "color": [
+    0.13,
+    0.115,
+    0.1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book red": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.75,
+    0.28,
+    0.22
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book green": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.55,
+    0.42
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book tan": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    1.5,
+    1.45,
+    1.35
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pine sheathing": {
+   "d": "airbase-pine-sheathing_d.webp",
+   "n": "airbase-pine-sheathing_n.webp",
+   "r": "airbase-pine-sheathing_r.webp",
+   "color": [
+    0.56,
+    0.61,
+    0.74
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.1
+  },
+  "roof decking": {
+   "d": "airbase-pine-sheathing_d.webp",
+   "n": "airbase-pine-sheathing_n.webp",
+   "r": "airbase-pine-sheathing_r.webp",
+   "color": [
+    0.56,
+    0.57,
+    0.62
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.1
+  },
+  "barracks floor": {
+   "d": "airbase-barracks-floor_d.webp",
+   "n": "airbase-barracks-floor_n.webp",
+   "r": "airbase-barracks-floor_r.webp",
+   "color": [
+    0.74,
+    0.8,
+    0.86
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.1
+  },
+  "sawn stud": {
+   "d": "plywood_1k_d.webp",
+   "n": "plywood_1k_n.webp",
+   "r": "plywood_1k_r.webp",
+   "color": [
+    0.62,
+    0.6,
+    0.6
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.8
+  },
+  "planed pine": {
+   "d": "plywood_1k_d.webp",
+   "n": "plywood_1k_n.webp",
+   "r": "plywood_1k_r.webp",
+   "color": [
+    0.54,
+    0.46,
+    0.39
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 0.6
+  },
+  "shelf pine": {
+   "d": "plywood_1k_d.webp",
+   "n": "plywood_1k_n.webp",
+   "r": "plywood_1k_r.webp",
+   "color": [
+    0.8,
+    0.62,
+    0.44
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 0.7
+  },
+  "sash paint": {
+   "d": "white_planks_clean_1k_d.webp",
+   "n": "white_planks_clean_1k_n.webp",
+   "r": "white_planks_clean_1k_r.webp",
+   "color": [
+    0.74,
+    0.71,
+    0.6
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 0.25
+  },
+  "window glass": {
+   "color": [
+    0.95,
+    0.97,
+    0.96
+   ],
+   "rough": 0.02,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "cot enamel": {
+   "color": [
+    0.05,
+    0.046,
+    0.034
+   ],
+   "rough": 0.42,
+   "metal": 0.1,
+   "normalScale": 1.0
+  },
+  "zinc": {
+   "color": [
+    0.42,
+    0.42,
+    0.41
+   ],
+   "rough": 0.42,
+   "metal": 0.9,
+   "normalScale": 1.0
+  },
+  "black rubber": {
+   "color": [
+    0.02,
+    0.02,
+    0.019
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "bed linen": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    1.55,
+    1.18,
+    0.8
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "olive wool": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.31,
+    0.3,
+    0.15
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.8
+  },
+  "brown wool": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.21,
+    0.165,
+    0.095
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "ticking": {
+   "d": "airbase-ticking_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "locker paint": {
+   "d": "painted_plaster_wall_1k_d.webp",
+   "n": "painted_plaster_wall_1k_n.webp",
+   "r": "painted_plaster_wall_1k_r.webp",
+   "color": [
+    0.135,
+    0.135,
+    0.07
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 0.3
+  },
+  "leather": {
+   "color": [
+    0.085,
+    0.038,
+    0.017
+   ],
+   "rough": 0.42,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "green enamel": {
+   "color": [
+    0.022,
+    0.075,
+    0.048
+   ],
+   "rough": 0.18,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "white enamel": {
+   "color": [
+    0.8,
+    0.79,
+    0.74
+   ],
+   "rough": 0.22,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "bulb": {
+   "color": [
+    0.9,
+    0.8,
+    0.6
+   ],
+   "rough": 0.2,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    11,
+    7.2,
+    3.4
+   ]
+  },
+  "fire red": {
+   "color": [
+    0.36,
+    0.03,
+    0.018
+   ],
+   "rough": 0.38,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "stove pipe": {
+   "d": "rusty_metal_02_1k_d.webp",
+   "n": "rusty_metal_02_1k_n.webp",
+   "r": "rusty_metal_02_1k_r.webp",
+   "color": [
+    0.07,
+    0.064,
+    0.06
+   ],
+   "rough": 0.75,
+   "metal": 0,
+   "normalScale": 0.4
+  },
+  "locker steel": {
+   "color": [
+    0.17,
+    0.16,
+    0.125
+   ],
+   "rough": 0.5,
+   "metal": 0.5,
+   "normalScale": 1.0
+  },
+  "sand": {
+   "d": "burned_ground_01_1k_d.webp",
+   "n": "burned_ground_01_1k_n.webp",
+   "r": "burned_ground_01_1k_r.webp",
+   "color": [
+    1.6,
+    1.35,
+    1.05
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.6
+  },
+  "khaki cotton": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    0.62,
+    0.37,
+    0.165
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "dark serge": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.075,
+    0.085,
+    0.115
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "work denim": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    0.16,
+    0.19,
+    0.24
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pencil yellow": {
+   "color": [
+    0.62,
+    0.33,
+    0.04
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "aircraft skin": {
+   "d": "airbase-aircraft-skin_d.webp",
+   "n": "airbase-aircraft-skin_n.webp",
+   "r": "airbase-aircraft-skin_r.webp",
+   "color": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "perspex": {
+   "color": [
+    0.035,
+    0.045,
+    0.05
+   ],
+   "rough": 0.05,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "insignia": {
+   "d": "airbase-insignia_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "card cream": {
+   "color": [
+    0.6,
+    0.54,
+    0.4
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "card roof": {
+   "color": [
+    0.085,
+    0.092,
+    0.085
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "model road": {
+   "d": "airbase-model-road_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "model turf": {
+   "d": "airbase-model-turf_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "model tarmac": {
+   "color": [
+    0.1,
+    0.1,
+    0.098
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "lichen": {
+   "color": [
+    0.05,
+    0.08,
+    0.03
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "painted_wooden_chair_02": {
+   "d": "painted_wooden_chair_02_diff.webp",
+   "r": "painted_wooden_chair_02_arm.webp",
+   "n": "painted_wooden_chair_02_nor_gl.webp",
+   "color": [
+    0.66,
+    0.33,
+    0.17
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "blackboard": {
+   "d": "airbase-blackboard_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "fibreboard": {
+   "d": "painted_plaster_wall_1k_d.webp",
+   "n": "painted_plaster_wall_1k_n.webp",
+   "r": "painted_plaster_wall_1k_r.webp",
+   "color": [
+    0.5,
+    0.37,
+    0.235
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.5
+  },
+  "recognition card": {
+   "d": "airbase-recognition-card_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "wooden_broom": {
+   "d": "wooden_broom_diff.webp",
+   "r": "wooden_broom_arm.webp",
+   "n": "wooden_broom_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "wooden_broom_bristles": {
+   "d": "wooden_broom_bristles_diff.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  }
+ },
+ "move": {
+  "propeller1": {
+   "axis": [
+    -0.292,
+    -0.0523,
+    0.955
+   ],
+   "speed": 1.5
+  },
+  "propeller2": {
+   "axis": [
+    -0.292,
+    -0.0523,
+    0.955
+   ],
+   "speed": 1.5
+  }
+ },
+ "lightScale": 3.51156,
+ "flameScale": 1
+}
