@@ -270,7 +270,7 @@ def build():
     anchor('board', (-2.19, y_ - .001, 1.40), (0, -1, 0), 2.24, .76, view=(-1.75, 2.35, 1.58), to=(-2.05, L, 1.52))
     # clock over the door
     cz, cr = 2.92, .215; ring8 = lambda r, y: [(r * math.sin(rad(22.5 + 45 * i)), y, cz + r * math.cos(rad(22.5 + 45 * i))) for i in range(8)]
-    sweep(ring8(cr, L), [(0, 0), (0, .075), (-.012, .085), (-.045, .08), (-.052, .065), (-.054, .04)], oak, up=(0, -1, 0), closed=True, side=1); dl = mat('clock dial', files=dial(), size=1, rough=.5); r_ = .172; n = 40; v = [(r_ * math.cos(math.tau * i / n), L - .042, cz + r_ * math.sin(math.tau * i / n)) for i in range(n)]; obj('dial', v, [tuple(range(n))], dl, uvs=[(.5 + .5 * math.cos(math.tau * i / n), .5 + .5 * math.sin(math.tau * i / n)) for i in range(n)], coll='vx')
+    sweep(ring8(cr, L), [(0, 0), (0, .075), (-.012, .085), (-.045, .08), (-.052, .065), (-.054, .04)], oak, up=(0, -1, 0), closed=True, side=1); dl = mat('clock dial', files=dial(), size=1, rough=.5); r_ = .172; n = 40; v = [(r_ * math.cos(math.tau * i / n), L - .042, cz + r_ * math.sin(math.tau * i / n)) for i in range(n)]; obj('dial', v, [tuple(range(n))], dl, uvs=[(.5 + .5 * math.cos(math.tau * i / n), .5 + .5 * math.sin(math.tau * i / n)) for i in range(n)], coll='lm')
     bz = lathe([(.170, 0), (.176, .010), (.168, .014), (.163, .004)], m['brass'], seg=40); bz.matrix_basis = Matrix.Translation((0, L - .044, cz)) @ Matrix.Rotation(rad(90), 4, 'X'); bar((-.088, L - .07, 2.55), (.088, L, 2.72), oak, .008, 2); bar((-.062, L - .073, 2.575), (.062, L - .069, 2.70), felt, 0); pd = lathe([(0, 0), (.026, .001), (.022, .006), (0, .008)], m['brass'], seg=20); pd.matrix_basis = Matrix.Translation((0, L - .074, 2.62)) @ Matrix.Rotation(rad(90), 4, 'X')
     # photograph of a one-room school, over the model
     framed('rural', 'oneRoom', 'B', 2.15, 2.0, oak, mat('mount board', 'white_plaster_02', .8, (1.15, 1.08, .92), 1, nscale=.15), w=1.02, border=.055)
@@ -304,7 +304,7 @@ def build():
     for x, y in ((-1.36 + .30, -1.01), (1.36 - .28, -.14), (-2.72 - .1, .73)): oil_lamp(m, x, y + .06, .765, .92, 13, size=.042, glassfont=True)
     anchor('class', (-1.36, -.6, .8), (1, 0, 0), 1.2, .8, view=(.35, -2.65, 1.5), to=(-1.75, .1, .72), hit=(2.6, 1.0, 4.2))
     # teacher's table and chair
-    tx, ty = -2.05, 3.55; scan('small_wooden_table_01', (tx, ty, 0), 0, 1.436, None, tint=(.72, .56, .44)); solid(tx - .75, ty - .45, tx + .75, ty + .95); return_table(m, tx, ty); scan('painted_wooden_chair_02', (tx + .12, ty + .62, 0), rad(180 - 9), 1, 7000, tint=(.42, .25, .15))
+    tx, ty = -2.05, 3.55; scan('small_wooden_table_01', (tx, ty, 0), 0, 1.436, None, tint=(.72, .56, .44)); solid(tx - .75, ty - .45, tx + .75, ty + .95); return_table(m, tx, ty); scan('painted_wooden_chair_02', (tx - .98, ty + .30, 0), rad(180 + 52), 1, 7000, tint=(.42, .25, .15))
     # model schoolhouse on a table under the photograph
     white = mat('white paint', 'white_planks_clean', .5, (1.15, 1.12, 1.02), .8, nscale=.2); sh = mat('shingles', 'rough_wood', .16, (.62, .52, .42), 1, grain='v'); lit = mat('lit windows', color=(.9, .6, .3), rough=.4, emissive=(5.5, 2.5, .62)); earth = mat('model ground', 'brown_mud_leaves_01', .5, (.75, .72, .55), 1); brick = mat('model brick', 'red_brick_03', .3, (.9, .8, .75), 1)
     mx, my = 2.3, 4.12; tiny_school(m, white, sh, lit, earth, brick, (mx, my, .79), rad(28), .98)
