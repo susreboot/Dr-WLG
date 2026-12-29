@@ -7,7 +7,7 @@ export const photos = {
   "caption": "Painted portrait of Dr. Wil Lou Gray.",
   "alt": "Painted portrait of an older woman with white hair, Dr. Wil Lou Gray",
   "by": "Artist not named; from the school’s website",
-  "license": "All rights reserved. Shown pending the school’s permission",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
  },
  "laurensCourt": {
@@ -127,7 +127,7 @@ export const photos = {
   "caption": "The campus in West Columbia.",
   "alt": "Pale one-storey school buildings with green metal roofs",
   "by": "The school’s website",
-  "license": "All rights reserved. Shown pending the school’s permission",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
  }
 };
