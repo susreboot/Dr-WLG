@@ -7,7 +7,24 @@ import kit
 from denoise import clean
 T0 = time.time()
 FLIP = [0, 2, 1]   # corner order after Blender turns a triangle over
-def say(*a): print(f'[{time.time() - T0:6.1f}s]', *a, flush=True)
+def say(*a, sep=' '): print(f'[{time.time() - T0:6.1f}s]', *a, sep=sep, flush=True)
+
+def face_room(objs, scene):
+    """Turns over every piece whose back, not its front, is what people see: light is only calculated for the front."""
+    from mathutils.bvhtree import BVHTree
+    P, F = [], []
+    for o in scene: k = len(P); P += [v.co.copy() for v in o.data.vertices]; F += [tuple(i + k for i in f.vertices) for f in o.data.polygons]
+    tree = BVHTree.FromPolygons(P, F); w, l, h = kit.room['half'], kit.room['len'] / 2, kit.room['tall']; hubs = [V((x * w, y * l, z)) for x in (-.6, 0, .6) for y in (-.75, -.25, .25, .75) for z in (.35, 1.6, h * .75)]; rnd = np.random.default_rng(1); turned = []
+    def seen(p): return sum(tree.ray_cast(p, d.normalized(), d.length)[0] is None for d in (q - p for q in hubs))
+    for o in objs:
+        f = o.data.polygons
+        if not len(f): continue
+        a = np.empty(len(f)); f.foreach_get('area', a)
+        if a.sum() <= 0: continue
+        s, m = 0, min(40, len(f) * 2)
+        for i in rnd.choice(len(f), m, p=a / a.sum()): c, n = f[int(i)].center, f[int(i)].normal * .003; s += seen(c + n) - seen(c - n)
+        if s < -.04 * m * len(hubs): o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}] at {tuple(round(x, 2) for x in sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices))}")
+    say(f'turned {len(turned)} pieces to face the room', *turned[:60], sep='\n   ') if turned else say('all pieces face the room')
 
 def charts(objs, size, gap=5):
     """Flat charts for the lightmap: one per object and facing, true to scale, packed on shelves as large as they fit."""
@@ -111,14 +128,12 @@ def pano(path, size, samples, exposure=None, world=False, at=(0, 0, 1.5)):
 def bake(samples, size=1536):
     room = kit.room; out = f'{kit.ROOT}/assets/rooms/{room["id"]}'; os.makedirs(out, exist_ok=True); sky = room.pop('_sky', None); kit._tidy(); M = [o for o in bpy.data.objects if o.type == 'MESH']; by = lambda k: [o for o in M if o.get('bake') == k and not o.get('move')]
     lm, vx, gl, mv = by('lm'), by('vx'), by('glass'), [o for o in M if o.get('move')]
+    face_room(lm + vx + mv, lm + vx + mv)
     for o in lm + gl: kit._split_long(o, 1e9)
     scale = charts(lm, size); groups = {}
     for o in mv: groups.setdefault(o['move'], []).append(o)
     pivots = {k: V(g[0]['pivot']) for k, g in groups.items()}
     thin = [o for o in vx if any(m.get('thin') for m in o.data.materials)]; vx = [o for o in vx if o not in thin]
-    mid = V((0, 0, room['tall'] / 2))
-    for o in thin:   # cloth faces the room, so the light it is given first is the light people see
-        if sum(f.area * f.normal.dot(mid - f.center) for f in o.data.polygons) < 0: o.data.flip_normals()
     for o in vx + thin + mv: kit._split_long(o, o.get('fine', .14))
     L = kit._join(lm, 'lm'); X = [(x, None) for x in [kit._join(vx, 'vx'), kit._join(thin, 'vx_thin')] if x] + [(kit._join(g, 'move_' + k), pivots[k]) for k, g in groups.items()]; G = kit._join(gl, 'glass'); bpy.context.view_layer.update()
     if G: G.visible_shadow = True
