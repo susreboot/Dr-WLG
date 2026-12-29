@@ -58,12 +58,30 @@ def charts(objs, size, gap=5):
         for i, q in zip(c[1], c[2]): d[i].uv = ((x + dx + q[0] * lo) / size, (y + dy + q[1] * lo) / size)   # the edge lies between two pixels, so no pixel samples the dark corner itself
     say(f'lightmap: {len(C)} charts at {lo:.0f} px/m'); return lo
 
+CAP = {}
+def covered(o, size):
+    """Which pixels of the light map have their middle on a surface."""
+    me = o.data; uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers['lm'].data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) * size - .5; m = np.zeros((size, size), bool)
+    for f in me.polygons:
+        q = uv[f.loop_start:f.loop_start + f.loop_total]
+        for k in range(1, len(q) - 1):
+            t = q[[0, k, k + 1]]; x0, y0 = np.floor(t.min(0)).astype(int).clip(0); x1, y1 = np.ceil(t.max(0)).astype(int) + 1; yy, xx = np.mgrid[y0:min(y1, size), x0:min(x1, size)]; e = [(t[(i + 1) % 3, 0] - t[i, 0]) * (yy - t[i, 1]) - (t[(i + 1) % 3, 1] - t[i, 1]) * (xx - t[i, 0]) for i in range(3)]; m[yy, xx] |= np.minimum.reduce(e) > 1e-3 if sum(x.sum() for x in e) > 0 else np.maximum.reduce(e) < -1e-3
+    return m
+def refill(a, m, steps=7):
+    """Spreads the cleaned light outwards into the gaps between charts, so that no grain from there bleeds back over an edge."""
+    a = np.where(m[..., None], a, 0); m = m.copy()
+    for _ in range(steps):
+        s, w = np.zeros_like(a), np.zeros(m.shape, np.float32)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)): k = np.roll(m, (dy, dx), (0, 1)); s += np.roll(a, (dy, dx), (0, 1)) * k[..., None]; w += k
+        n = ~m & (w > 0); a[n] = s[n] / w[n, None]; m |= n
+    return a
+
 def bake_map(o, samples, size, layer):
     im = bpy.data.images.new('bake', size, size, alpha=False, float_buffer=True)
     for m in o.data.materials:
         t = m.node_tree; n = t.nodes.get('BAKE') or t.nodes.new('ShaderNodeTexImage'); n.name = 'BAKE'; n.image = im; t.nodes.active = n
     o.data.uv_layers['lm'].active = True; kit._lights(layer); kit._bake(o, samples, False); a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); a = a.reshape(size, size, 4)[..., :3]
-    say('traced', layer, 'map, mean', a.mean()); return clean(np.clip(np.nan_to_num(a), 0, 1e4))
+    a = clean(np.clip(np.nan_to_num(a), 0, 1e4)); say('traced', layer, 'map, mean', a.mean()); a = refill(a, covered(o, size)); CAP[layer] = 2.5 * float(np.percentile(a.max(2), 99.95)); return a
 
 def bake_verts(o, samples, layer):
     """Light at every face corner, averaged over corners that share a point and a normal; points buried in other pieces borrow from their neighbours."""
@@ -72,6 +90,7 @@ def bake_verts(o, samples, layer):
     cnt = np.bincount(inv, minlength=k); q = np.column_stack([np.bincount(inv, c[:, j], k) for j in range(3)]) / cnt[:, None]
     ls = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', ls); lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); nxt = np.arange(n) + 1; nxt[ls + lt - 1] = ls; A, B = np.concatenate([inv, inv[nxt]]), np.concatenate([inv[nxt], inv])
     y = q.mean(1); near = np.zeros(k); np.maximum.at(near, A, y[B]); bad = y < np.maximum(near * .06, 1e-6)
+    bad |= (y > 5 * near) & (y > .5 * np.percentile(y, 99.5)) | (y > CAP.get(layer.removesuffix('back'), 1e9))   # stray sparks: far brighter than anything around, or than full sun
     for _ in range(12):
         if not bad.any(): break
         ok = ~bad[B]; w = np.bincount(A[ok], minlength=k); s = np.column_stack([np.bincount(A[ok], q[B[ok], j], k) for j in range(3)]); f = bad & (w > 0); q[f] = s[f] / w[f, None] * .8; bad &= ~f
