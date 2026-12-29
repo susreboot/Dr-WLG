@@ -1,5 +1,5 @@
 """Bakes the path-traced light of the scene built with kit.py and writes assets/rooms/ID. See README, 'How the rooms are made'."""
-import bpy, json, math, os, struct, subprocess, time
+import bpy, bmesh, json, math, os, struct, subprocess, time
 import numpy as np
 from mathutils import Matrix, Vector as V
 from PIL import Image
@@ -21,6 +21,10 @@ def face_room(objs, scene):
         if not len(f): continue
         a = np.empty(len(f)); f.foreach_get('area', a)
         if a.sum() <= 0: continue
+        bm = bmesh.new(); bm.from_mesh(o.data); shut = all(len(e.link_faces) == 2 for e in bm.edges); vol = bm.calc_volume(signed=True); bm.free()
+        if shut:   # a closed body needs no guessing: its front is its outside
+            if vol < 0: o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}], closed")
+            continue
         s, m = 0, min(40, len(f) * 2)
         for i in rnd.choice(len(f), m, p=a / a.sum()): c, n = f[int(i)].center, f[int(i)].normal * .003; s += seen(c + n) - seen(c - n)
         if s < -.04 * m * len(hubs): o.data.flip_normals(); turned.append(f"{o.name.split('.')[0]} [{o.data.materials[0].name}] at {tuple(round(x, 2) for x in sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices))}")
