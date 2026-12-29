@@ -189,7 +189,7 @@ clock((3.65, L - .002, 2.50), (0, -1, 0), dark, S, 'dial', .155, 8, 20, dark)
 def poster(key, side, u, z, w, h, t=0): n = V(INTO[side]); b = {'B': (u, L - .004, z), 'F': (u, -L + .004, z), 'R': (H - .004, u, z)}[side]; p = printed(S, key, b, n, w, h, t, .003, .012, 5); p['fine'] = .2; return p
 poster('fractions', 'B', -3.55, 1.72, .60, .827, -.008)
 for x, k, f, s in ((-2.44, 'us', usa, 1), (2.46, 'sc', sc, 0)):
-    staff(x, L - .32, brass, oak, 2.42); drape(k, f, (x, L - .32, 2.38), math.pi + .25 if s else -.3, flip=False)
+    staff(x, L - .32, brass, oak, 2.42); drape(k + '2' if k == 'sc' else k, f, (x, L - .32, 2.38), math.pi + .25 if s else -.3, flip=False, **({'spread': .72, 'dip': .24} if k == 'sc' else {}))
 
 # ---------- right wall ----------
 MW, MH = 2.56, 1.44; mc = -1.95
@@ -334,5 +334,5 @@ nt = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p
 for o in bpy.data.objects:
     if o.type == 'MESH': cn[o.name.split('.')[0] + ':' + (o.data.materials[0].name if o.data.materials else '')] += sum(len(p.vertices) - 2 for p in o.data.polygons)
 print('TOP', cn.most_common(24)); print('TRIS', nt, 'MATS', len(MATS), flush=True)
-V0 = {'enter': ((1.05, -4.7, 1.62), (-.35, 2.2, 1.35), 75), 'classroom': ((1.75, -3.95, 1.62), (-1.75, .15, .92), 65), 'board': ((0, 2.45, 1.62), (0, 5.5, 1.6), 72), 'mission': ((1.45, -2.3, 1.62), (4.5, -1.95, 1.72), 62), 'week': ((1.45, 1.32, 1.62), (4.5, 1.62, 1.70), 62), 'back': ((1.6, 4.3, 1.62), (-1.2, -4.5, 1.2), 75), 'desk': ((1.05, -3.9, 1.30), (.2, -2.6, .75), 50), 'flag': ((-.6, 2.6, 1.6), (-3.2, 5.2, 1.4), 65)}
+V0 = {'enter': ((1.05, -4.7, 1.62), (-.35, 2.2, 1.35), 75), 'classroom': ((1.75, -3.95, 1.62), (-1.75, .15, .92), 65), 'board': ((0, 2.45, 1.62), (0, 5.5, 1.6), 72), 'mission': ((1.45, -2.3, 1.62), (4.5, -1.95, 1.72), 62), 'week': ((1.45, 1.32, 1.62), (4.5, 1.62, 1.70), 62), 'back': ((1.6, 4.3, 1.62), (-1.2, -4.5, 1.2), 75), 'sc': ((1.2, 2.9, 1.6), (2.9, 5.2, 1.7), 50), 'desk': ((1.05, -3.9, 1.30), (.2, -2.6, .75), 50), 'flag': ((-.6, 2.6, 1.6), (-3.2, 5.2, 1.4), 65)}
 finish(V0)
