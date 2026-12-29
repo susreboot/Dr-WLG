@@ -50,18 +50,19 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
     if (env) { tame(env, r); env.mapping = THREE.EquirectangularReflectionMapping; r.env = pmrem.fromEquirectangular(env).texture; env.dispose(); }
     await wait();
     const made = new Map(), root = model.scene; root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
-    const day = read(light), night = read(flame), grid = sampler(r, meshes, day, night); r.u.uMean.value = usual(day, r.lightScale) + (night ? usual(night, r.flameScale) : 0); await wait();
+    const day = read(light), night = read(flame), grid = sampler(r, meshes, day, night); r.u.uMean.value.set(usual(day, r.lightScale), night ? usual(night, r.flameScale) : 0); await wait();
     const material = (name, kind) => {
-      const key = name + kind; if (made.has(key)) return made.get(key); const i = names.findIndex(([n]) => n === name), s = names[i]?.[1] || (console.warn(r.id, 'has no material', name), {}), t = maps[i] || {}, floor = s.mirror ?? (/floor|terrazzo|marble|vinyl/i.test(name) ? 1 : 0);
+      const key = name + kind; if (made.has(key)) return made.get(key); const i = names.findIndex(([n]) => n === name), s = names[i]?.[1] || (console.warn(r.id, 'has no material', name), {}), t = maps[i] || {}, floor = s.mirror ?? (/floor|terrazzo|marble|vinyl|tile|lino/i.test(name) && !/oak|wood|pine|plank|board|hearth|ceiling/i.test(name) ? 1 : 0); // worn boards are too rough to mirror anything
+     
       const m = new THREE.MeshStandardMaterial({ map: t.d, normalMap: t.n, roughnessMap: t.r, metalnessMap: s.metal && !s.glass ? t.r : null, roughness: s.rough ?? 1, metalness: s.glass ? 0 : s.metal ?? 0, alphaTest: s.alphaTest || 0, side: s.double ? THREE.DoubleSide : THREE.FrontSide, envMap: r.env || null });
-      if (s.color) m.color.setRGB(...s.color); if (s.emissive) m.emissive.setRGB(...s.emissive); if (s.normalScale) m.normalScale.setScalar(s.normalScale); if (s.glass) m.color.setRGB(0, 0, 0);
-      bake(m, kind, r.u, {}, { flame: !!r.flame, mirrored: !small && floor > 0 && kind === 'LM', cubic: !small, glass: !!s.glass }); if (floor && !s.glass) r.shiny = true; made.set(key, m); m.name = name; return m;
+      if (s.color) m.color.setRGB(...s.color); if (s.emissive) m.emissive.setRGB(...s.emissive); m.normalScale.set(s.normalScale ?? 1, -(s.normalScale ?? 1)); /* v runs downwards here, green in a normal map means up */ if (s.glass) m.color.setRGB(0, 0, 0);
+      bake(m, kind, r.u, {}, { flame: !!r.flame, mirrored: !small && floor > 0 && kind === 'LM', cubic: !small, glass: s.glass ? s.double ? 'round' : 'flat' : false }); m.userData.floor = floor > 0 && !s.glass; made.set(key, m); m.name = name; return m;
     };
     for (const o of meshes) {
       const g = o.geometry, at = g.attributes, named = up(o, /^(lm|vx)/)?.[1], kind = named === 'lm' || !at.color && at.uv1 ? 'LM' : 'VX'; o.userData.kind = kind;
       for (const [from, to] of [['uv1', 'bakeUv'], ['color', 'bake0'], ['color_1', 'bake1']]) if (at[from]) { g.setAttribute(to, at[from]); g.deleteAttribute(from); }
       if (kind === 'VX') for (const k of r.flame ? ['bake0', 'bake1'] : ['bake0']) if (!g.attributes[k]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(k === 'bake0' ? .7 : 0), 3));
-      const name = o.material.name; o.material.dispose(); o.material = material(name, kind); o.renderOrder = o.material.transparent ? 2 : 0; if (o.material.transparent) r.glazed ||= !/lamp|chimney|globe|vitrine|bottle|frame/i.test(name);
+      const name = o.material.name; if (kind === 'VX' && g.index && /_nor_gl/.test(r.materials[name]?.n)) g.computeTangents(); /* scanned furniture has its rounded edges in the normal map, which needs smooth tangents */ o.material.dispose(); o.material = material(name, kind); if (kind === 'LM' && o.material.userData.floor && !r.shiny) { const p = at.position, n = at.normal; for (let i = 0; i < p.count; i += 3) if (n.getY(i) > .9 && Math.abs(p.getY(i)) < .03) { r.shiny = true; break; } } o.renderOrder = o.material.transparent ? 2 : 0; if (o.material.transparent) r.glazed ||= !/lamp|chimney|globe|vitrine|bottle|frame/i.test(name);
     }
     root.traverse(o => { const m = /^move_([a-z]+)/i.exec(o.name); if (m) movers.push(mover(r, o, m[1].toLowerCase())); });
     root.position.z = r.zc; r.group.add(root);
@@ -104,7 +105,7 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
         at2.set(0, 0); got.id.forEach((k, n) => { const x = bc.getComponent(n); at2.x += uv.getX(k) * x; at2.y += uv.getY(k) * x; }); return [decode(day, at2.x, at2.y, r.lightScale), decode(night, at2.x, at2.y, r.flameScale)];
       };
       // Under the picture itself the bake is dark, so the light is taken from the mount around it and drawn across
-      const W = a.w / 2, H = a.h / 2, o = .025, m = r.u.uMean.value, or = c => c && lum(c) > 1e-5 ? c : null;
+      const W = a.w / 2, H = a.h / 2, o = .025, m = r.u.uMean.value.x + r.u.uMean.value.y, or = c => c && lum(c) > 1e-5 ? c : null;
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
         const x = ((i + .5) / nx - .5) * a.w, y = ((j + .5) / ny - .5) * a.h, rim = [[-W - o, y, x + W], [W + o, y, W - x], [x, H + o, H - y], [x, -H - o, y + H]].map(([u, v, d]) => [or(look(u, v)), 1 / (d + .05)]).filter(q => q[0]), sum = rim.reduce((s, q) => s + q[1], 0), here = or(look(x, y));
         let c = sum ? [0, 1].map(n => [0, 1, 2].map(k => rim.reduce((s, q) => s + q[0][n][k] * q[1], 0) / sum)) : here || [[m, m, m], [0, 0, 0]]; if (here && lum(here) > lum(c) * .4) c = here;
@@ -131,13 +132,15 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
 
   /* ----- what is outside: the picture is pinned to a far sphere, so it shifts as the visitor walks ----- */
   function windows(r, view) {
-    const pos = [], day = !!r.sun, c = V(), n = V(), u = V(); for (const w of r.windows) { n.set(...w.n); u.set(n.z, 0, -n.x); c.set(...w.p).addScaledVector(n, -.42); const a = w.w / 2 + 1.1, b = w.h / 2 + 1.1; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) pos.push(...c.clone().addScaledVector(u, i * a).setY(Math.max(-.3, c.y + j * b)).toArray()); }
+    const pos = [], day = !!r.sun, c = V(), n = V(), u = V(); for (const w of r.windows) { n.set(...w.n); u.set(n.z, 0, -n.x); c.set(...w.p).addScaledVector(n, -.42); const a = w.w / 2 + 1.1, b = w.h / 2 + 1.1; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) pos.push(...c.clone().addScaledVector(u, i * a).setY(Math.max(Math.min(.3, w.p[1] - w.h / 2), c.y + j * b)).toArray()); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-    const m = new THREE.ShaderMaterial({ uniforms: { map: { value: view }, gain: { value: (r.viewGain ?? (day ? 1.9 : .55)) / r.exposure }, zc: { value: r.zc }, day: { value: day ? 1 : 0 } }, vertexShader: 'varying vec3 w; void main() { vec4 p = modelMatrix * vec4( position, 1. ); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
-      fragmentShader: `uniform sampler2D map; uniform float gain, zc, day; varying vec3 w;
-        void main() { vec3 o = cameraPosition - vec3( 0., 1.5, zc ), d = normalize( w - cameraPosition ); float b = dot( o, d ), t = - b + sqrt( b * b - dot( o, o ) + 1600. ); vec3 q = normalize( o + d * t );
+    const m = new THREE.ShaderMaterial({ uniforms: { hole: { value: r.windows.map(w => new THREE.Vector4(w.p[0], w.p[1], w.p[2] + r.zc, w.w / 2 + .05)) }, wall: { value: r.windows.map(w => V(w.n[0], w.h / 2 + .05, w.n[2])) }, map: { value: view }, gain: { value: (r.viewGain ?? (day ? 1.9 : .55)) / r.exposure }, zc: { value: r.zc }, top: r.u.uTop, day: { value: day ? 1 : 0 } }, vertexShader: 'varying vec3 w; void main() { vec4 p = modelMatrix * vec4( position, 1. ); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+      fragmentShader: `uniform sampler2D map; uniform float gain, zc, day, top; uniform vec4 hole[${r.windows.length}]; uniform vec3 wall[${r.windows.length}]; varying vec3 w;
+        // seen through a window, or through a hairline gap between two logs?
+        bool open( vec3 e, vec3 d ) { for ( int i = 0; i < ${r.windows.length}; i ++ ) { vec3 n = vec3( wall[i].x, 0., wall[i].z ), a = hole[i].xyz - e; float k = dot( d, n ); if ( k > -1e-4 ) continue; a = d * dot( a, n ) / k - a; if ( abs( a.y ) < wall[i].y && abs( dot( a, vec3( n.z, 0., - n.x ) ) ) < hole[i].w ) return true; } return false; }
+        void main() { if ( ! open( cameraPosition, w - cameraPosition ) ) discard; vec3 o = cameraPosition - vec3( 0., 1.5, zc ), d = normalize( w - cameraPosition ); float b = dot( o, d ), t = - b + sqrt( b * b - dot( o, o ) + 1600. ); vec3 q = normalize( o + d * t );
           vec3 c = textureLod( map, vec2( atan( q.z, q.x ) * .15915494 + .5, .5 - asin( clamp( q.y, -1., 1. ) ) * .31830989 ), 0. ).rgb;
-          c /= mix( vec3( 1. ), 1.12 - c, day ); gl_FragColor = vec4( c * gain, 1. ); }` }); // the picture was printed for paper; give the sky its brilliance back
+          c /= mix( vec3( 1. ), 1.12 - c, day ); gl_FragColor = vec4( min( c * gain, vec3( top ) ), 1. ); }` }); // the picture was printed for paper; give the sky its brilliance back
     const o = new THREE.Mesh(g, m); o.position.z = r.zc; r.group.add(o);
     if (!r.glazed) for (const w of r.windows) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w.w, w.h), pane(r)); p.position.set(w.p[0] - w.n[0] * .1, w.p[1], w.p[2] - w.n[2] * .1 + r.zc); p.rotation.y = Math.atan2(w.n[0], w.n[2]); p.renderOrder = 2; r.group.add(p); }
   }
@@ -159,18 +162,29 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   let target = null, camera = null; const jobs = new Map();
   async function warm(r) { // shaders and pictures go to the graphics card before the room is shown
     const old = renderer.getRenderTarget(); if (target) renderer.setRenderTarget(target); r.group.visible = true; const p = renderer.compileAsync(r.group, camera, scene).catch(() => { }); r.group.visible = false; renderer.setRenderTarget(old); await p;
-    const seen = new Set(); r.group.traverse(o => { const m = o.material; if (m) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) seen.add(m[k]); }); for (const t of [...r.textures, ...seen]) { renderer.initTexture(t); await wait(); }
+    const seen = new Set(); r.group.traverse(o => { const m = o.material; if (m) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) seen.add(m[k]); }); r.all = new Set([...r.textures, ...seen]); await upload(r);
+  }
+  async function upload(r) { for (const t of r.all) { renderer.initTexture(t); await wait(); } }
+  // All rooms together need some 2 GB on the graphics card. Rooms out of sight give theirs back and fetch it again, behind a dark doorway, before anyone gets there.
+  const wake = r => r.waking ||= upload(r).then(() => { r.asleep = false; r.seen = performance.now(); r.waking = null; });
+  function doze(here) {
+    const now = performance.now();
+    rooms.forEach((r, i) => {
+      if (!r.all || !r.ready) return; if (Math.abs(i - here) < 2 || r.group.visible || !r.seen) r.seen = now;
+      if (r.asleep) { if (Math.abs(i - here) < 2 || r.wanted) wake(r); } else if (now - r.seen > 5000) { r.asleep = true; const used = new Set(rooms.flatMap(q => q !== r && q.all && (!q.asleep || q.waking) ? [...q.all] : [])); for (const t of r.all) if (!used.has(t)) t.dispose(); }
+      r.wanted = false;
+    });
   }
   const load = r => { if (!jobs.has(r)) jobs.set(r, build(r).catch(e => { console.error(r.id, e); r.failed = true; })); return jobs.get(r); };
   const dark = (z, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(DOOR * 2 + .1, DOORH + .1), mat); m.position.set(0, DOORH / 2, z); m.renderOrder = 3; scene.add(m); return m; }, ink = () => new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide, transparent: true });
   const veils = rooms.slice(0, -1).map(r => dark(r.z1 - WALL / 2, ink())); // between rooms, until the next one is there
-  if (rooms.length) { dark(rooms[0].z0 + .12, new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide })); dark(rooms.at(-1).z1 - .12, new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide })); }
+  for (const [r, z, s] of rooms.length ? [[rooms[0], rooms[0].z0, 1], [rooms.at(-1), rooms.at(-1).z1, -1]] : []) if (!r.windows?.some(w => Math.abs(w.p[0]) < 1 && Math.abs(w.p[2] + r.zc - z) < .4)) dark(z + s * .12, new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide })); // nothing beyond the first and the last door, unless they are glazed
 
   /* ----- which rooms can be seen through the doorways ----- */
-  const c4 = new THREE.Vector4(), vp = new THREE.Matrix4(), frame = (z, cam) => { let x0 = 1, x1 = -1, y0 = 1, y1 = -1; for (const x of [-DOOR, DOOR]) for (const y of [0, DOORH]) { c4.set(x, y, z, 1).applyMatrix4(vp); if (c4.w < .05) return [-1, 1, -1, 1]; const a = c4.x / c4.w, b = c4.y / c4.w; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } return [x0, x1, y0, y1]; };
+  const c4 = new THREE.Vector4(), vp = new THREE.Matrix4(), frame = (z, cam) => { let x0 = 1, x1 = -1, y0 = 1, y1 = -1, back = 0; for (const x of [-DOOR, DOOR]) for (const y of [0, DOORH]) { c4.set(x, y, z, 1).applyMatrix4(vp); if (c4.w < .05) { back++; continue; } const a = c4.x / c4.w, b = c4.y / c4.w; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } return back === 4 ? [1, -1, 1, -1] : back ? [-1, 1, -1, 1] : [x0, x1, y0, y1]; }; // wholly behind the camera: nothing to see; partly: anything
   function cull(cam, here) {
     vp.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const show = new Set([here]);
-    for (const s of [1, -1]) { let w = [-1, 1, -1, 1]; for (let i = here; rooms[i + s]; i += s) { const zs = s > 0 ? [rooms[i].z1, rooms[i].z1 - WALL] : [rooms[i].z0, rooms[i].z0 + WALL]; for (const z of zs) { const f = frame(z, cam); w = [Math.max(w[0], f[0]), Math.min(w[1], f[1]), Math.max(w[2], f[2]), Math.min(w[3], f[3])]; } if (w[0] >= w[1] || w[2] >= w[3]) break; const v = veils[Math.min(i, i + s)]; if (!rooms[i + s].ready || v.visible && v.material.opacity >= 1) break; show.add(i + s); } }
+    for (const s of [1, -1]) { let w = [-1, 1, -1, 1]; for (let i = here; rooms[i + s]; i += s) { const zs = s > 0 ? [rooms[i].z1, rooms[i].z1 - WALL] : [rooms[i].z0, rooms[i].z0 + WALL]; for (const z of zs) { const f = frame(z, cam); w = [Math.max(w[0], f[0]), Math.min(w[1], f[1]), Math.max(w[2], f[2]), Math.min(w[3], f[3])]; } if (w[0] >= w[1] || w[2] >= w[3]) break; const v = veils[Math.min(i, i + s)]; if (rooms[i + s].asleep) rooms[i + s].wanted = true; if (!rooms[i + s].ready || rooms[i + s].asleep || v.visible && v.material.opacity >= 1) break; show.add(i + s); } }
     rooms.forEach((r, i) => { r.group.visible = !!r.ready && show.has(i); }); return show;
   }
 
@@ -179,16 +193,16 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   if (glassFloor) { glassFloor.rotation.x = -Math.PI / 2; glassFloor.updateMatrixWorld(true); inv.copy(glassFloor.matrixWorld).invert(); const t = glassFloor.getRenderTarget().texture; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; mirror.map.value = t; }
 
   return {
-    rooms, pick, pictures, load, start: first => { const n = rooms.length, order = [...rooms.keys()].sort((a, b) => (Math.abs(a - first) - Math.abs(b - first)) || b - a); return order.slice(0, Math.min(2, n)).map(i => rooms[i]); },
+    rooms, pick, pictures, load: r => load(r).then(() => r.asleep ? wake(r) : null), start: first => { const n = rooms.length, order = [...rooms.keys()].sort((a, b) => (Math.abs(a - first) - Math.abs(b - first)) || b - a); return order.slice(0, Math.min(2, n)).map(i => rooms[i]); },
     async rest(from) { while (rooms.some(r => !jobs.has(r))) { const at = from(), next = rooms.map((r, i) => [r, i > at ? i - at : (at - i) * 2 + 1]).filter(([r]) => !jobs.has(r)).sort((a, b) => a[1] - b[1])[0]; await load(next[0]); await new Promise(q => setTimeout(q, small ? 400 : 120)); } },
     get progress() { return total ? done / total : 0; }, setup(rt, cam) { target = rt; camera = cam; },
-    cull, reflect(cam, r, on) { mirror.on.value = 0; if (!glassFloor || !on || !r.shiny) return; mirror.map.value = null; glassFloor.onBeforeRender(renderer, scene, cam); mirror.map.value = glassFloor.getRenderTarget().texture; mirror.matrix.value.copy(glassFloor.material.uniforms.textureMatrix.value).multiply(inv); mirror.on.value = 1; },
+    cull, reflect(cam, r, on) { mirror.on.value = 0; if (!glassFloor || !on || !r.shiny) return; mirror.map.value = null; const seen = rooms.filter(q => q !== r && q.group.visible); for (const q of seen) q.group.visible = false; glassFloor.onBeforeRender(renderer, scene, cam); for (const q of seen) q.group.visible = true; mirror.map.value = glassFloor.getRenderTarget().texture; mirror.matrix.value.copy(glassFloor.material.uniforms.textureMatrix.value).multiply(inv); mirror.on.value = 1; },
     mirrorSize(w, h) { glassFloor?.getRenderTarget().setSize(w, h); },
     update(t, dt, calm, here, beat) {
       for (const m of movers) if (m.r.group.visible) m.update(t, dt, calm, m.r === rooms[here] ? beat : null); for (const r of rooms) r.u.uFlick.value = r.flick;
       const u = rooms[here].exhibits.find(e => e.id === 'bell')?.object?.userData; if (u?.swing) { u.phase = (u.phase || 0) + dt * 9; u.swing = Math.max(0, u.swing - dt * .28); if (!u.swing) u.phase = 0; }
-      veils.forEach((v, i) => { const open = rooms[i].ready && rooms[i + 1].ready; if (open) v.material.opacity = Math.max(0, v.material.opacity - dt / .9); v.visible = v.material.opacity > 0; });
-      if (small) rooms.forEach((r, i) => { if (Math.abs(i - here) > 2 && r.ready && !r.asleep) { r.asleep = true; r.textures.forEach(t => t.dispose()); } else if (Math.abs(i - here) <= 1) r.asleep = false; }); // phones have little memory; three.js uploads again when needed
+      veils.forEach((v, i) => { const open = rooms[i].ready && rooms[i + 1].ready && !rooms[i].asleep && !rooms[i + 1].asleep; if (!open) v.material.opacity = 1; else v.material.opacity = Math.max(0, v.material.opacity - dt / .9); v.visible = v.material.opacity > 0; });
+      doze(here);
     },
     /** Can a visitor stand here? */
     free(x, z, gap = .3) {

@@ -91,7 +91,7 @@ async function start() {
   function advance(dt) {
     walking += (0 - walking) * Math.min(1, dt * 5);
     if (jump) {
-      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (r.failed) { jump = null; return; } if (!r.ready) { $('state2').hidden = jump.t < 1.2; return; }
+      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (r.failed) { jump = null; return; } if (!r.ready || r.asleep) { $('state2').hidden = jump.t < 1.2; return; }
       $('state2').hidden = true; me.pos.copy(jump.to.pos); me.yaw = jump.to.yaw; me.pitch = jump.to.pitch; jump = null; film.reset(); return;
     }
     film.fade.value = Math.max(0, film.fade.value - dt / .8);
@@ -118,7 +118,7 @@ async function start() {
   function open(e, { quiet } = {}) {
     if (e.room !== rooms[roomIx]) { roomIx = rooms.indexOf(e.room); sound.bed(e.room.ambience); } openEx = e; held = quiet !== true; hush(); $('p-title').textContent = e.title; $('p-date').textContent = e.date || ''; $('p-text').replaceChildren(...e.text.map(t => el('p', { textContent: t }))); $('p-credit').replaceChildren(...[e.then, e.now].filter(k => k && photos[k]).map(credit));
     $('morph').hidden = !e.mix; if (e.mix) { e.touch = 0; e.clock = 0; e.mix.value = 0; dial.value = 0; const y = k => photos[k].date; $('m-then').textContent = y(e.then); $('m-now').textContent = y(e.now); }
-    $('p-act').replaceChildren(...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
+    $('p-act').replaceChildren(...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; if (e.board) $('name').value = e.typed || ''; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
   }
   function close(back = true) { if (!openEx) return; openEx = null; panel.hidden = true; body.remove('open'); shiftGoal = 0; if (back) fly(poseRoom(roomIx)); marks(); }
   $('p-close').onclick = () => { close(); };
@@ -168,7 +168,7 @@ async function start() {
   view.addEventListener('wheel', ev => { ev.preventDefault(); if (body.contains('lobby') || flight || jump) return; held = true; if (openEx) close(false); const v = -clamp(ev.deltaY, -90, 90) * .008; walk(me.pos.x - Math.sin(me.yaw) * v, me.pos.z - Math.cos(me.yaw) * v); }, { passive: false });
   addEventListener('keydown', ev => { if (/INPUT|TEXTAREA/.test(ev.target.tagName) || $('catalogue').open || ev.metaKey || ev.ctrlKey || body.contains('lobby')) return; const k = ev.key.toLowerCase(); if (k === 'escape') return close(); if (/^(w|a|s|d|arrow\w+)$/.test(k)) { if (openEx) close(false); flight = null; held = true; keys[k] = 1; ev.preventDefault(); } });
   addEventListener('keyup', ev => { delete keys[ev.key.toLowerCase()]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
-  $('write').onsubmit = ev => { ev.preventDefault(); const t = $('name').value.trim(); if (t) openEx?.object.userData.write(t); }; $('erase').onclick = () => openEx?.object.userData.erase();
+  $('write').onsubmit = ev => { ev.preventDefault(); const t = $('name').value.trim(); if (t && openEx) { openEx.typed = t; openEx.object.userData.write(t); } }; $('erase').onclick = () => { if (openEx) { $('name').value = openEx.typed = ''; openEx.object.userData.erase(); } };
 
   /* ----- entry ----- */
   const enter = tour => { sound.wake(); body.remove('lobby'); $('lobby').hidden = true; for (const n of document.querySelectorAll('[inert]')) n.inert = false; touring = tour; playing(); arrive(0); fly(poseRoom(0), 1.4); if (tour) narrate(0); };
@@ -197,6 +197,6 @@ async function start() {
   if (wanted > 0) { enter(false); goRoom(wanted); }
   window.museum = { // handy for testing
     rooms, me, goRoom, open, close, fly, renderer, camera, film: film.film, frame, world, ready: id => world.load(rooms.find(r => r.id === id)), quality(n) { level = n; locked = true; fit(); },
-    settle() { shift = shiftGoal; if (jump && rooms[jump.i].ready) film.fade.value = 1; if (flight) flight.t = 1; frame(); film.fade.value = 0; if (flight) flight.t = 1; frame(); exposure = 0; film.reset(); air.settle(roomAt(me.pos.z)); frame(); frame(); },
+    settle() { shift = shiftGoal; if (jump && rooms[jump.i].ready && !rooms[jump.i].asleep) film.fade.value = 1; if (flight) flight.t = 1; frame(); film.fade.value = 0; if (flight) flight.t = 1; frame(); exposure = 0; film.reset(); air.settle(roomAt(me.pos.z)); frame(); frame(); },
   };
 }
