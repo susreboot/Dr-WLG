@@ -54,7 +54,8 @@ def bake_verts(o, samples, layer):
     for _ in range(12):
         if not bad.any(): break
         ok = ~bad[B]; w = np.bincount(A[ok], minlength=k); s = np.column_stack([np.bincount(A[ok], q[B[ok], j], k) for j in range(3)]); f = bad & (w > 0); q[f] = s[f] / w[f, None] * .8; bad &= ~f
-    w = np.bincount(A, minlength=k); q = q * .6 + .4 * np.column_stack([np.bincount(A, q[B, j], k) for j in range(3)]) / np.maximum(w, 1)[:, None]
+    w = np.maximum(np.bincount(A, minlength=k), 1)[:, None]
+    for _ in range(3): q = q * .5 + .5 * np.column_stack([np.bincount(A, q[B, j], k) for j in range(3)]) / w   # neighbours on the same smooth surface even out the grain
     say('traced', layer, 'on', k, 'points of', o.name, 'mean', q.mean()); return q[inv]
 
 def gltf(parts, path):
@@ -115,6 +116,9 @@ def bake(samples, size=1536):
     for o in mv: groups.setdefault(o['move'], []).append(o)
     pivots = {k: V(g[0]['pivot']) for k, g in groups.items()}
     thin = [o for o in vx if any(m.get('thin') for m in o.data.materials)]; vx = [o for o in vx if o not in thin]
+    mid = V((0, 0, room['tall'] / 2))
+    for o in thin:   # cloth faces the room, so the light it is given first is the light people see
+        if sum(f.area * f.normal.dot(mid - f.center) for f in o.data.polygons) < 0: o.data.flip_normals()
     for o in vx + thin + mv: kit._split_long(o, o.get('fine', .14))
     L = kit._join(lm, 'lm'); X = [(x, None) for x in [kit._join(vx, 'vx'), kit._join(thin, 'vx_thin')] if x] + [(kit._join(g, 'move_' + k), pivots[k]) for k, g in groups.items()]; G = kit._join(gl, 'glass'); bpy.context.view_layer.update()
     if G: G.visible_shadow = True
