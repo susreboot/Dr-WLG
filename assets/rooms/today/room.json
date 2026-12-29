@@ -1,0 +1,807 @@
+{
+ "id": "today",
+ "half": 4.5,
+ "tall": 3,
+ "len": 11,
+ "flame": false,
+ "exposure": 1.55,
+ "ceiling": "flat",
+ "flames": [],
+ "windows": [
+  {
+   "p": [
+    -4.5,
+    1.79,
+    2.45
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 4.05,
+   "h": 1.7400000000000002,
+   "cols": 4,
+   "rows": 2
+  },
+  {
+   "p": [
+    -4.5,
+    1.79,
+    -2.15
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 4.05,
+   "h": 1.7400000000000002,
+   "cols": 4,
+   "rows": 2
+  }
+ ],
+ "sun": {
+  "dir": [
+   0.8969,
+   -0.3363,
+   -0.287
+  ],
+  "color": [
+   1,
+   0.86,
+   0.67
+  ],
+  "strength": 1.0
+ },
+ "anchors": {
+  "board": {
+   "p": [
+    0.0,
+    1.55,
+    -5.487
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 4.04,
+   "h": 1.22,
+   "view": {
+    "from": [
+     0,
+     1.62,
+     -2.45
+    ],
+    "to": [
+     0,
+     1.6,
+     -5.5
+    ]
+   }
+  },
+  "mission": {
+   "p": [
+    4.487,
+    1.9,
+    1.95
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 2.56,
+   "h": 1.44,
+   "view": {
+    "from": [
+     1.45,
+     1.62,
+     2.3
+    ],
+    "to": [
+     4.5,
+     1.72,
+     1.95
+    ]
+   },
+   "hit": [
+    0.2,
+    1.44,
+    2.56
+   ]
+  },
+  "week": {
+   "p": [
+    4.486,
+    1.72,
+    -1.62
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 2.7,
+   "h": 1.34,
+   "view": {
+    "from": [
+     1.45,
+     1.62,
+     -1.32
+    ],
+    "to": [
+     4.5,
+     1.7,
+     -1.62
+    ]
+   },
+   "hit": [
+    0.2,
+    1.34,
+    2.7
+   ]
+  },
+  "classroom": {
+   "p": [
+    -1.4,
+    0.8,
+    1.1
+   ],
+   "n": [
+    0.5,
+    0.0,
+    0.86
+   ],
+   "w": 3.4,
+   "h": 1.2,
+   "view": {
+    "from": [
+     1.75,
+     1.62,
+     3.95
+    ],
+    "to": [
+     -1.75,
+     0.92,
+     -0.15
+    ]
+   },
+   "hit": [
+    4.2,
+    1.1,
+    4.0
+   ]
+  }
+ },
+ "solids": [
+  [
+   -4.5,
+   -3.64,
+   -4.16,
+   4.55
+  ],
+  [
+   4.18,
+   3.995,
+   4.5,
+   5.245
+  ],
+  [
+   4.16,
+   0.58,
+   4.5,
+   3.33
+  ],
+  [
+   4.02,
+   -4.69,
+   4.5,
+   -3.41
+  ],
+  [
+   -3.611,
+   2.466,
+   -2.891,
+   3.356
+  ],
+  [
+   -2.27,
+   2.446,
+   -1.55,
+   3.336
+  ],
+  [
+   -0.997,
+   2.429,
+   -0.277,
+   3.319
+  ],
+  [
+   0.237,
+   2.501,
+   0.957,
+   3.391
+  ],
+  [
+   -3.488,
+   0.83,
+   -2.768,
+   1.72
+  ],
+  [
+   -2.296,
+   0.909,
+   -1.576,
+   1.799
+  ],
+  [
+   -1.024,
+   0.898,
+   -0.304,
+   1.788
+  ],
+  [
+   0.273,
+   0.938,
+   0.993,
+   1.828
+  ],
+  [
+   -3.509,
+   -0.707,
+   -2.789,
+   0.183
+  ],
+  [
+   -2.305,
+   -0.725,
+   -1.585,
+   0.165
+  ],
+  [
+   -0.956,
+   -0.74,
+   -0.236,
+   0.15
+  ],
+  [
+   0.265,
+   -0.724,
+   0.985,
+   0.166
+  ],
+  [
+   -3.75,
+   -4.4,
+   -2.15,
+   -3.11
+  ],
+  [
+   0.84,
+   5.08,
+   1.2,
+   5.5
+  ],
+  [
+   -4.401,
+   -5.347,
+   -3.559,
+   -4.493
+  ],
+  [
+   -2.75,
+   -5.5,
+   -2.1,
+   -5.0
+  ],
+  [
+   2.2,
+   -5.5,
+   2.8,
+   -5.0
+  ]
+ ],
+ "stand": {
+  "p": [
+   1.05,
+   4.35
+  ],
+  "yaw": 0.12
+ },
+ "ambience": "classroom",
+ "materials": {
+  "wall cream": {
+   "d": "today-wall-cream_d.webp",
+   "n": "today-wall-cream_n.webp",
+   "r": "today-wall-cream_r.webp",
+   "color": [
+    0.9131,
+    0.8796,
+    0.7913
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "wall green": {
+   "d": "today-wall-cream_d.webp",
+   "n": "today-wall-cream_n.webp",
+   "r": "today-wall-cream_r.webp",
+   "color": [
+    0.2122,
+    0.4233,
+    0.314
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "vinyl tile floor": {
+   "d": "today-vinyl-tile-floor_d.webp",
+   "n": "today-vinyl-tile-floor_n.webp",
+   "r": "today-vinyl-tile-floor_r.webp",
+   "color": [
+    1.13,
+    1.12,
+    1.08
+   ],
+   "rough": 0.62,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "acoustic tile": {
+   "d": "today-acoustic-tile_d.webp",
+   "n": "today-acoustic-tile_n.webp",
+   "r": "today-acoustic-tile_r.webp",
+   "color": [
+    1.22,
+    1.24,
+    1.27
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "aluminium": {
+   "color": [
+    0.6,
+    0.6,
+    0.59
+   ],
+   "rough": 0.34,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "chrome": {
+   "color": [
+    0.74,
+    0.74,
+    0.74
+   ],
+   "rough": 0.13,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "dark rubber": {
+   "color": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "white enamel": {
+   "color": [
+    0.8,
+    0.8,
+    0.77
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "grey enamel": {
+   "color": [
+    0.2,
+    0.212,
+    0.218
+   ],
+   "rough": 0.42,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "green paint": {
+   "color": [
+    0.0284,
+    0.1022,
+    0.0723
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "window glass": {
+   "color": [
+    0.965,
+    0.985,
+    0.975
+   ],
+   "rough": 0.02,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "oak": {
+   "d": "oak_veneer_01_1k_d.webp",
+   "n": "oak_veneer_01_1k_n.webp",
+   "r": "oak_veneer_01_1k_r.webp",
+   "color": [
+    0.98,
+    0.86,
+    0.7
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 0.5
+  },
+  "cork": {
+   "d": "today-cork_d.webp",
+   "n": "today-cork_n.webp",
+   "r": "today-cork_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "paper": {
+   "color": [
+    0.8,
+    0.78,
+    0.71
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "roller shade": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    1.0,
+    0.92,
+    0.76
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "light panel on": {
+   "color": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    4.6,
+    4.5,
+    4.2
+   ]
+  },
+  "light panel off": {
+   "color": [
+    0.78,
+    0.79,
+    0.78
+   ],
+   "rough": 0.3,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "brass": {
+   "color": [
+    0.78,
+    0.52,
+    0.2
+   ],
+   "rough": 0.28,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "navy cloth": {
+   "d": "denim_fabric_1k_d.webp",
+   "n": "denim_fabric_1k_n.webp",
+   "r": "denim_fabric_1k_r.webp",
+   "color": [
+    0.42,
+    0.55,
+    0.95
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "olive cloth": {
+   "d": "denim_fabric_1k_d.webp",
+   "n": "denim_fabric_1k_n.webp",
+   "r": "denim_fabric_1k_r.webp",
+   "color": [
+    0.95,
+    0.95,
+    0.5
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "wine cloth": {
+   "d": "denim_fabric_1k_d.webp",
+   "n": "denim_fabric_1k_n.webp",
+   "r": "denim_fabric_1k_r.webp",
+   "color": [
+    1.6,
+    0.42,
+    0.42
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "strap": {
+   "color": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "safety yellow": {
+   "color": [
+    0.8,
+    0.47,
+    0.035
+   ],
+   "rough": 0.32,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "red": {
+   "color": [
+    0.48,
+    0.035,
+    0.025
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "blue": {
+   "color": [
+    0.05,
+    0.13,
+    0.3
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "flag us": {
+   "d": "today-flag-us_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "flag sc": {
+   "d": "today-flag-sc_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "today prints": {
+   "d": "today-today-prints_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mission panel": {
+   "d": "today-mission-panel_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "whiteboard": {
+   "d": "today-whiteboard_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.22,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "chalkboard": {
+   "d": "today-chalkboard_d.webp",
+   "r": "today-chalkboard_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "potted_plant_02_leaves": {
+   "d": "potted_plant_02_leaves_diff.webp",
+   "r": "potted_plant_02_leaves_rough.webp",
+   "n": "potted_plant_02_leaves_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "potted_plant_02_pot": {
+   "d": "potted_plant_02_pot_diff.webp",
+   "r": "potted_plant_02_pot_rough.webp",
+   "n": "potted_plant_02_pot_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "potted_plant_04": {
+   "d": "potted_plant_04_diff.webp",
+   "r": "potted_plant_04_arm.webp",
+   "n": "potted_plant_04_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "soil": {
+   "color": [
+    0.045,
+    0.028,
+    0.018
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "seedling": {
+   "color": [
+    0.13,
+    0.3,
+    0.06
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "SchoolChair_01": {
+   "d": "SchoolChair_01_diff.webp",
+   "r": "SchoolChair_01_arm.webp",
+   "n": "SchoolChair_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "laptop shell": {
+   "color": [
+    0.42,
+    0.43,
+    0.45
+   ],
+   "rough": 0.38,
+   "metal": 0.6,
+   "normalScale": 1.0
+  },
+  "black plastic": {
+   "color": [
+    0.022,
+    0.022,
+    0.024
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "stationery_supplies": {
+   "d": "stationery_supplies_diff.webp",
+   "r": "stationery_supplies_arm.webp",
+   "n": "stationery_supplies_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "potted_plant_01_leaves": {
+   "d": "potted_plant_01_leaves_diff.webp",
+   "r": "potted_plant_01_leaves_rough.webp",
+   "n": "potted_plant_01_leaves_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "potted_plant_01_pot": {
+   "d": "potted_plant_01_pot_diff.webp",
+   "r": "potted_plant_01_pot_rough.webp",
+   "n": "potted_plant_01_pot_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  }
+ },
+ "last": true,
+ "lightScale": 13.93471,
+ "flameScale": 1
+}
