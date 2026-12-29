@@ -168,8 +168,8 @@ def cot(x, y, turn, made=True, seed=0, extra=None):
         for k in (-1, 1): o.append(lathe([(.021, 0), (.020, .014), (.013, .022)], rubber, (k * w, yy, 0), 8))
     for k in (-1, 1): e = k * (w - .018); o += [box((e - .002, -l, z - .036), (e + .002, l, z), steel, 0, 1), box((min(e, e - k * .03), -l, z - .004), (max(e, e - k * .03), l, z), steel, 0, 1)]
     if made:
-        o += bedding(0, .70, .77, .48, z + .125, .10, linen, .35, folds=.005, nu=14, nv=4, seed=seed, foot=False, ragged=.004, thick=.045)
-        o += bedding(0, -.19, .785, 1.50, z + .137, .185, wool, .42, folds=.0095, nu=18, nv=17, seed=seed + 1, ragged=.012, thick=.05); o += bedding(0, .60, .806, .18, z + .150, .16, linen, .35, folds=.004, nu=16, nv=3, seed=seed + 2, foot=False, ragged=.01, thick=.05)
+        o += bedding(0, .75, .77, .38, z + .125, .10, linen, .35, folds=.005, nu=14, nv=4, seed=seed, foot=False, ragged=.004, thick=.045)
+        o += bedding(0, -.19, .785, 1.50, z + .137, .185, wool, .42, folds=.0095, nu=18, nv=17, seed=seed + 1, ragged=.012, thick=.05); o += bedding(0, .615, .842, .17, z + .152, .16, linen, .35, folds=.003, nu=20, nv=3, seed=seed + 2, foot=False, ragged=.01, thick=.05)
         o += pillow(q.uniform(-.02, .02), .775, z + .128, .60, .36, .12, linen, q.uniform(-.05, .05), rad(4), seed)
         t = q.uniform(-.05, .05); zz = z + .142
         for i in range(3): b = box((-.27 + q.uniform(-.006, .006), -.17 + q.uniform(-.006, .006), 0), (.27 + q.uniform(-.006, .006), .17 + q.uniform(-.006, .006), .026), wool if seed % 2 else wool2, .0125, 0); b['fine'] = .3; o += [move(b, (0, -.68, zz + i * .025), t)]
