@@ -24,7 +24,7 @@ Drag to look, click the floor or use the arrow keys (or W A S D) to walk, click 
 |---|---|
 | `js/content.js` | Every word on screen: rooms, exhibits, timeline, sources |
 | `js/main.js`, `js/world.js`, `js/atmosphere.js` | Walking, tour, loading of rooms, light, flames, dust |
-| `js/photos.js`, `assets/photos` | Photographs and their credits (generated, see below) |
+| `js/photos.js`, `js/photos`, `assets/photos` | Photographs and their credits (generated, see below) |
 | `js/cues.js`, `assets/audio` | Narration with captions, and the sound of each room (generated) |
 | `assets/rooms`, `assets/textures` | The rooms with their calculated light, and shared surfaces (generated) |
 | `tools` | Scripts that make the generated files |

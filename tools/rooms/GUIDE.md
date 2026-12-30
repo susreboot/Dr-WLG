@@ -16,7 +16,7 @@ What makes it look real (learned on the parlor):
 Baking rules
 - walls, floors, ceilings, large flat blocks: coll='lm' (wall() and slab() do that). Everything else is 'vx' (light per vertex, split to 14 cm; set o['fine']=.06 on pieces that catch sharp shadows, such as a table top under a lamp).
   A long flat table top or big flat board near a light may be 'lm' too.
-- Budget per room: under 160k triangles in total (thin scans with tris=), under ~45 materials, no single texture over 1k except the floor or one hero surface (res=2048). Reuse the same scan several times rather than many different ones. Share material textures between rooms.
+- Budget per room: under 280k triangles and 4 MB for room.glb with its light files (thin scans with tris=), under ~70 materials, no single texture over 1k except the floor or one hero surface (res=2048). Reuse the same scan several times rather than many different ones. Share material textures between rooms.
 - Cloth, shades, leaves: material thin=.3-.8. Glass: glass=True, single-sided panes from window(). Mirrors: rough .03, metal 1.
 - lamp(..., flame='lamp'|'candle'|'fire'|'stove', size=flame height) for anything that flickers; electric light: plain lamp()/panel_light() plus an emissive material on the bulb or tube (emissive= about 4-12).
 - Moving parts: o['move']='bell'; o['pivot']=(x,y,z).
