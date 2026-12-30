@@ -71,6 +71,110 @@
   "strength": 1.0
  },
  "anchors": {
+  "site": {
+   "p": [
+    4.49,
+    1.62,
+    4.17
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.96,
+   "h": 0.7331,
+   "view": {
+    "from": [
+     2.844,
+     1.62,
+     4.17
+    ],
+    "to": [
+     4.49,
+     1.62,
+     4.17
+    ]
+   }
+  },
+  "art": {
+   "p": [
+    4.49,
+    1.74,
+    1.25
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.52,
+   "h": 0.39,
+   "view": {
+    "from": [
+     3.438,
+     1.74,
+     1.25
+    ],
+    "to": [
+     4.49,
+     1.74,
+     1.25
+    ]
+   }
+  },
+  "ropes": {
+   "p": [
+    4.49,
+    1.74,
+    0.48
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.52,
+   "h": 0.39,
+   "view": {
+    "from": [
+     3.438,
+     1.74,
+     0.48
+    ],
+    "to": [
+     4.49,
+     1.74,
+     0.48
+    ]
+   }
+  },
+  "parade": {
+   "p": [
+    1.42,
+    1.66,
+    4.99
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 0.7,
+   "h": 0.525,
+   "view": {
+    "from": [
+     1.42,
+     1.66,
+     3.695
+    ],
+    "to": [
+     1.42,
+     1.66,
+     4.99
+    ]
+   }
+  },
   "building": {
    "p": [
     4.49,
@@ -112,12 +216,12 @@
    "h": 1.74,
    "view": {
     "from": [
-     -2.55,
+     -1.38,
      1.66,
-     -2.0
+     -2.3
     ],
     "to": [
-     -2.67,
+     -2.62,
      1.82,
      -5
     ]
@@ -126,6 +230,68 @@
     2.95,
     1.8,
     0.2
+   ]
+  },
+  "dorm": {
+   "p": [
+    -2.95,
+    0.7,
+    3.9
+   ],
+   "n": [
+    0.45,
+    0.0,
+    -0.9
+   ],
+   "w": 2.4,
+   "h": 1.3,
+   "view": {
+    "from": [
+     -1.38,
+     1.58,
+     2.12
+    ],
+    "to": [
+     -3.02,
+     0.74,
+     4.32
+    ]
+   },
+   "hit": [
+    2.3,
+    1.3,
+    2.2
+   ]
+  },
+  "hands": {
+   "p": [
+    2.08,
+    0.92,
+    -0.5
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.6,
+   "h": 0.56,
+   "view": {
+    "from": [
+     0.7,
+     1.8,
+     -0.34
+    ],
+    "to": [
+     2.05,
+     0.84,
+     -0.5
+    ]
+   },
+   "hit": [
+    0.62,
+    0.5,
+    1.66
    ]
   },
   "map": {
@@ -143,14 +309,14 @@
    "h": 2.14,
    "view": {
     "from": [
-     -0.62,
-     1.92,
-     0.62
+     -0.55,
+     1.9,
+     0.42
     ],
     "to": [
-     -2.02,
-     0.82,
-     -0.46
+     -2.1,
+     0.8,
+     -0.5
     ]
    },
    "hit": [
@@ -220,6 +386,30 @@
    -4.72,
    2.98,
    -4.2
+  ],
+  [
+   -4.25,
+   2.6,
+   -1.7,
+   5
+  ],
+  [
+   3.72,
+   4.22,
+   4.5,
+   5
+  ],
+  [
+   3.32,
+   4.22,
+   3.7,
+   4.62
+  ],
+  [
+   1.78,
+   -1.32,
+   2.38,
+   0.32
   ],
   [
    -3.29,
@@ -523,6 +713,19 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
+  "vinyl tile green": {
+   "d": "campus-vinyl-tile-floor_d.webp",
+   "n": "campus-vinyl-tile-floor_n.webp",
+   "r": "campus-vinyl-tile-floor_r.webp",
+   "color": [
+    0.26,
+    0.43,
+    0.35
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "door mat": {
    "d": "dirty_carpet_1k_d.webp",
    "n": "dirty_carpet_1k_n.webp",
@@ -531,6 +734,19 @@
     0.55,
     0.55,
     0.5
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "locker door": {
+   "d": "campus-locker-door_d.webp",
+   "n": "campus-locker-door_n.webp",
+   "r": "campus-locker-door_r.webp",
+   "color": [
+    0.1399,
+    0.2653,
+    0.2265
    ],
    "rough": 1.0,
    "metal": 0.0,
@@ -576,6 +792,19 @@
     0.02
    ],
    "rough": 0.22,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "grille cloth": {
+   "d": "hessian_230_1k_d.webp",
+   "n": "hessian_230_1k_n.webp",
+   "r": "hessian_230_1k_r.webp",
+   "color": [
+    0.62,
+    0.52,
+    0.38
+   ],
+   "rough": 1,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -655,6 +884,263 @@
    "metal": 1.0,
    "normalScale": 1.0
   },
+  "jacket cloth": {
+   "d": "denim_fabric_1k_d.webp",
+   "n": "denim_fabric_1k_n.webp",
+   "r": "denim_fabric_1k_r.webp",
+   "color": [
+    0.95,
+    0.86,
+    0.52
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "rubber_boots": {
+   "d": "rubber_boots_diff.webp",
+   "r": "rubber_boots_arm.webp",
+   "n": "rubber_boots_nor_gl.webp",
+   "color": [
+    0.75,
+    0.62,
+    0.55
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "bed enamel": {
+   "color": [
+    0.2664,
+    0.2384,
+    0.1683
+   ],
+   "rough": 0.42,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "bed sheet": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    2.5,
+    1.7,
+    1.04
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.35
+  },
+  "wool blanket": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.55,
+    0.72,
+    0.62
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "towel": {
+   "n": "terry_cloth_1k_n.webp",
+   "r": "terry_cloth_1k_r.webp",
+   "color": [
+    0.42,
+    0.2,
+    0.055
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "towel pale": {
+   "n": "terry_cloth_1k_n.webp",
+   "r": "terry_cloth_1k_r.webp",
+   "color": [
+    0.66,
+    0.62,
+    0.52
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "Television_01": {
+   "d": "Television_01_diff.webp",
+   "r": "Television_01_arm.webp",
+   "n": "Television_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "desk_lamp_arm_01": {
+   "r": "desk_lamp_arm_01_arm.webp",
+   "n": "desk_lamp_arm_01_nor_gl.webp",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "desk_lamp_arm_01_light": {
+   "r": "desk_lamp_arm_01_arm.webp",
+   "n": "desk_lamp_arm_01_nor_gl.webp",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "SchoolChair_01": {
+   "d": "SchoolChair_01_diff.webp",
+   "r": "SchoolChair_01_arm.webp",
+   "n": "SchoolChair_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "bucket yellow": {
+   "color": [
+    0.62,
+    0.37,
+    0.03
+   ],
+   "rough": 0.38,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mop cotton": {
+   "color": [
+    0.5,
+    0.47,
+    0.4
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "model window": {
+   "color": [
+    0.03,
+    0.04,
+    0.045
+   ],
+   "rough": 0.15,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "WetFloorSign_01": {
+   "d": "WetFloorSign_01_diff.webp",
+   "r": "WetFloorSign_01_arm.webp",
+   "n": "WetFloorSign_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "garden_gloves_01": {
+   "d": "garden_gloves_01_diff.webp",
+   "r": "garden_gloves_01_arm.webp",
+   "n": "garden_gloves_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "trowel_01": {
+   "d": "trowel_01_diff.webp",
+   "r": "trowel_01_arm.webp",
+   "n": "trowel_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "seeding_tray_01": {
+   "d": "seeding_tray_01_diff.webp",
+   "r": "seeding_tray_01_arm.webp",
+   "n": "seeding_tray_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "hand_plane_no4": {
+   "d": "hand_plane_no4_diff.webp",
+   "r": "hand_plane_no4_arm.webp",
+   "n": "hand_plane_no4_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "combination_wrench": {
+   "d": "combination_wrench_diff.webp",
+   "r": "combination_wrench_arm.webp",
+   "n": "combination_wrench_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "climbing rope": {
+   "d": "cotton_jersey_1k_d.webp",
+   "n": "cotton_jersey_1k_n.webp",
+   "r": "cotton_jersey_1k_r.webp",
+   "color": [
+    1.0,
+    0.36,
+    0.12
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "basswood": {
    "d": "cherry_veneer_1k_d.webp",
    "n": "cherry_veneer_1k_n.webp",
@@ -668,119 +1154,90 @@
    "metal": 0.0,
    "normalScale": 0.4
   },
-  "model lawn": {
-   "d": "campus-model-lawn_d.webp",
-   "n": "campus-model-lawn_n.webp",
-   "r": "campus-model-lawn_r.webp",
-   "color": [
-    1.28,
-    1.27,
-    1.12
-   ],
-   "rough": 1.0,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
   "model foliage": {
-   "d": "campus-model-lawn_d.webp",
-   "n": "campus-model-lawn_n.webp",
-   "r": "campus-model-lawn_r.webp",
+   "d": "campus-model-foliage_d.webp",
+   "n": "campus-model-foliage_n.webp",
+   "r": "campus-model-foliage_r.webp",
    "color": [
-    1.0,
-    1.35,
-    0.72
+    0.62,
+    0.92,
+    0.42
    ],
    "rough": 1.0,
    "metal": 0.0,
    "normalScale": 1.8
-  },
-  "model pine foliage": {
-   "d": "campus-model-lawn_d.webp",
-   "n": "campus-model-lawn_n.webp",
-   "r": "campus-model-lawn_r.webp",
-   "color": [
-    0.55,
-    0.85,
-    0.52
-   ],
-   "rough": 1.0,
-   "metal": 0.0,
-   "normalScale": 1.8
-  },
-  "model road": {
-   "color": [
-    0.115,
-    0.115,
-    0.11
-   ],
-   "rough": 0.85,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "model lot": {
-   "color": [
-    0.2,
-    0.195,
-    0.185
-   ],
-   "rough": 0.9,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "model walk": {
-   "color": [
-    0.52,
-    0.49,
-    0.43
-   ],
-   "rough": 0.9,
-   "metal": 0.0,
-   "normalScale": 1.0
   },
   "model walls": {
    "d": "brick_wall_13_1k_d.webp",
    "n": "brick_wall_13_1k_n.webp",
    "r": "brick_wall_13_1k_r.webp",
    "color": [
-    2.9,
-    2.75,
-    2.45
+    3.0,
+    2.78,
+    2.5
    ],
    "rough": 1,
    "metal": 0.0,
-   "normalScale": 0.6
+   "normalScale": 0.5
   },
   "model roof": {
    "color": [
-    0.045,
-    0.215,
-    0.14
+    0.0467,
+    0.159,
+    0.107
    ],
-   "rough": 0.36,
+   "rough": 0.45,
    "metal": 0.15,
    "normalScale": 1.0
   },
-  "model window": {
+  "bark dark": {
    "color": [
-    0.03,
-    0.04,
-    0.045
+    0.12,
+    0.078,
+    0.052
    ],
-   "rough": 0.15,
+   "rough": 1,
    "metal": 0.0,
    "normalScale": 1.0
   },
-  "model soil": {
+  "model pine foliage": {
+   "d": "campus-model-foliage_d.webp",
+   "n": "campus-model-foliage_n.webp",
+   "r": "campus-model-foliage_r.webp",
    "color": [
-    0.13,
-    0.075,
-    0.045
+    0.36,
+    0.6,
+    0.3
    ],
-   "rough": 1,
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.8
+  },
+  "model blossom": {
+   "d": "campus-model-foliage_d.webp",
+   "n": "campus-model-foliage_n.webp",
+   "r": "campus-model-foliage_r.webp",
+   "color": [
+    1.25,
+    0.52,
+    0.62
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.8
+  },
+  "model ground": {
+   "d": "campus-model-ground_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.93,
    "metal": 0.0,
    "normalScale": 1.0
   }
  },
- "lightScale": 6.43924,
+ "lightScale": 6.38854,
  "flameScale": 1
 }
