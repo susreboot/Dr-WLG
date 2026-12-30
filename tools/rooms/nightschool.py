@@ -274,10 +274,10 @@ def build():
     sweep(ring8(cr, L), [(0, 0), (0, .075), (-.012, .085), (-.045, .08), (-.052, .065), (-.054, .04)], oak, up=(0, -1, 0), closed=True, side=1); dl = mat('clock dial', files=dial(), size=1, rough=.5); r_ = .172; n = 40; v = [(r_ * math.cos(math.tau * i / n), L - .042, cz + r_ * math.sin(math.tau * i / n)) for i in range(n)]; obj('dial', v, [tuple(range(n))], dl, uvs=[(.5 + .5 * math.cos(math.tau * i / n), .5 + .5 * math.sin(math.tau * i / n)) for i in range(n)], coll='lm')
     bz = lathe([(.170, 0), (.176, .010), (.168, .014), (.163, .004)], m['brass'], seg=40); bz.matrix_basis = Matrix.Translation((0, L - .044, cz)) @ Matrix.Rotation(rad(90), 4, 'X'); bar((-.088, L - .07, 2.55), (.088, L, 2.72), oak, .008, 2); bar((-.062, L - .073, 2.575), (.062, L - .069, 2.70), felt, 0); pd = lathe([(0, 0), (.026, .001), (.022, .006), (0, .008)], m['brass'], seg=20); pd.matrix_basis = Matrix.Translation((0, L - .074, 2.62)) @ Matrix.Rotation(rad(90), 4, 'X')
     # photograph of a one-room school, over the model
-    board_ = mat('mount board', 'white_plaster_02', .8, (1.15, 1.08, .92), 1, nscale=.15); framed('rural', 'nightschoolRural', 'B', 2.15, 2.0, oak, board_, w=1.06, border=.055)
+    board_ = mat('mount board', 'white_plaster_02', .8, (1.15, 1.08, .92), 1, nscale=.15); framed('rural', 'nightschoolPupils', 'B', 2.15, 2.0, oak, board_, w=1.06, border=.055)
     # who came, and where: photographs between the windows, the county map behind the teacher, the newspaper that carried the news
     framed('quitting', 'nightschoolHome', 'L', -1.64, 1.82, oak, board_, w=.94, border=.055); framed('millhands', 'nightschoolMill', 'L', 1.64, 1.82, oak, board_, w=.96, border=.055)
-    framed('report', 'nightschoolPaper', 'R', -1.66, 1.80, oak, board_, h=1.0, border=.04); T_.wall_map('county', 'nightschoolMap', 'L', 4.12, 1.90, .98, m)
+    framed('farmwork', 'nightschoolField', 'R', 4.16, 1.96, oak, board_, w=.86, border=.05); framed('report', 'nightschoolPaper', 'R', -1.66, 1.80, oak, board_, h=1.0, border=.04); T_.wall_map('county', 'nightschoolMap', 'L', 4.12, 1.90, .98, m)
     # wall lamps between the windows
     for s, y in (('L', -.80), ('L', .80), ('R', -.82)): bracket_lamp(m, s, y, 1.72, 15)
     bracket_lamp(m, 'F', -1.05, 1.75, 14); bracket_lamp(m, 'F', 1.02, 1.75, 13)

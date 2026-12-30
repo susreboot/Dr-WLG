@@ -1,14 +1,14 @@
 // Written by tools/make_photos.py
 export default {
- "nightschoolRural": {
-  "file": "assets/photos/nightschoolRural.jpg",
+ "nightschoolPupils": {
+  "file": "assets/photos/nightschoolPupils.jpg",
   "kind": "then",
-  "date": "March 1915",
-  "caption": "“Mt. Pleasant school near Valdosta. Typical of the country schools of many parts of Georgia.” National Child Labor Committee Collection.",
-  "alt": "A small unpainted wooden schoolhouse with three open windows, a straw hat hanging on its wall and bare trees behind",
+  "date": "August 15, 1916",
+  "caption": "“Red Bud School. County Supervisor in doorway. Teacher thought 20 absent on account of work, etc.” Rockcastle County, Kentucky. National Child Labor Committee Collection.",
+  "alt": "About forty country children stand in a row before a white wooden schoolhouse; an adult stands in the open door",
   "by": "Lewis Wickes Hine, Library of Congress",
   "license": "No known restrictions on publication",
-  "url": "https://www.loc.gov/item/2018673962/"
+  "url": "https://www.loc.gov/item/2018678359/"
  },
  "nightschoolHome": {
   "file": "assets/photos/nightschoolHome.jpg",
@@ -49,5 +49,15 @@ export default {
   "by": "The Laurens Advertiser; University of South Carolina and Library of Congress, Chronicling America",
   "license": "Published 1915, public domain in the United States",
   "url": "https://www.loc.gov/resource/sn93067760/1915-03-31/ed-1/?sp=1"
+ },
+ "nightschoolField": {
+  "file": "assets/photos/nightschoolField.jpg",
+  "kind": "then",
+  "date": "August 16, 1916",
+  "caption": "“Plowing for wheat. Children are kept out of school for this work.” Near Long Grove, Hardin County, Kentucky. National Child Labor Committee Collection.",
+  "alt": "Two teams of horses and mules pull plows across a rough field under a wide sky",
+  "by": "Lewis Wickes Hine, Library of Congress",
+  "license": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2018678369/"
  }
 };
