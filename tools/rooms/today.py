@@ -241,7 +241,7 @@ f, z = Q.folded(camo, n=4, seed=3); move(f, (H - .24, cy - .33, 1.02), -math.pi 
 f, z = Q.folded(camo, n=3, seed=8, h=.015); move(f, (H - .23, cy + .03, 1.02), -math.pi / 2 - .05); move(Q.beret(wool, keys), (H - .27, cy + .03, 1.02 + z - .003), 2.2)
 move(Q.trophy(gold, dark, .285), (H - .16, cy + .30, 1.02), -math.pi / 2 + .2); move(Q.trophy(gold, oak, .245, False), (H - .13, cy + .47, 1.02), -math.pi / 2 - .1); move(Q.trophy(gold, dark, .215), (H - .27, cy + .44, 1.02), -math.pi / 2 + .5)
 [move(Q.boot(black, dark, strap, s), (H - .62, cy - .36 + s * .062, 0), math.pi / 2 + .10 + s * .04) for s in (-1, 1)]; solid(H - .86, cy - .50, H - .40, cy - .22)
-# trades bench under the board: building, cars, safety
+# trades bench under the board: building and cars
 by = 1.75; bx = H - .30; move(Q.workbench(bench, grey, pine, 2.36, .56, .88), (bx, by, 0), -math.pi / 2); solid(H - .60, by - 1.2, H, by + 1.2); BZ = .8805
 def onb(o, u, v, t=0, z=BZ): return move(o, (bx - v, by - u, z), -math.pi / 2 + t)   # u: to the right as you face it, v: towards you
 onb(Q.hardhat(yellow, dark, keys), .92, .06, -1.2); onb(Q.hardhat(enamel, dark, keys), .56, -.08, -2.1); onb(Q.glasses(lens, keys), .67, .19, .25)

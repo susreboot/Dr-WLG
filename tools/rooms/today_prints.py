@@ -23,13 +23,15 @@ def ic_tools(d, x, y, s, c, paper):
     k = Image.new('L', (int(s * 1.6), int(s * 1.1)), 0); q = ImageDraw.Draw(k); q.rounded_rectangle((s * .70, s * .30, s * .80, s * 1.02), s * .04, fill=255); q.polygon([(s * .52, s * .10), (s * .95, s * .10), (s * 1.02, s * .20), (s * .95, s * .30), (s * .60, s * .30), (s * .48, s * .22)], fill=255); a = k.rotate(-38, center=(s * .75, s * .55)); k = Image.new('L', k.size, 0); q = ImageDraw.Draw(k); q.rounded_rectangle((s * .69, s * .25, s * .81, s * .90), s * .03, fill=255)
     for yy, o in ((.20, -1), (.92, 1)): q.ellipse((s * .59, s * (yy - .12), s * .91, s * (yy + .16)), fill=255); q.rectangle((s * .69, s * (yy + (.02 if o > 0 else -.14)), s * .81, s * (yy + (.18 if o > 0 else .02))), fill=0)
     b = k.rotate(38, center=(s * .75, s * .55)); im = d._image; ox, oy = int(x), int(y); im.paste(c, (ox, oy), b); im.paste(paper, (ox, oy), a.filter(ImageFilter.MaxFilter(9))); im.paste(C('#8a3328'), (ox, oy), a)
-def ic_forklift(d, x, y, s, c, paper):
-    w = max(3, int(s * .05)); d.polygon([(x + s * .10, y + s * .45), (x + s * .42, y + s * .45), (x + s * .55, y + s * .60), (x + s * .92, y + s * .60), (x + s * .92, y + s * .82), (x + s * .10, y + s * .82)], fill=c); d.line([(x + s * .16, y + s * .46), (x + s * .24, y + s * .08), (x + s * .72, y + s * .08), (x + s * .86, y + s * .62)], fill=c, width=w, joint='curve'); d.rectangle((x + s * .97, y + s * .02, x + s * 1.03, y + s * .90), fill=c); d.rectangle((x + s * 1.03, y + s * .84, x + s * 1.48, y + s * .89), fill=c); d.rectangle((x + s * 1.08, y + s * .44, x + s * 1.44, y + s * .82), outline=c, width=w); d.line((x + s * 1.26, y + s * .44, x + s * 1.26, y + s * .58), fill=c, width=w)
-    for q, r in ((.28, .13), (.78, .13)): d.ellipse((x + s * (q - r), y + s * (.86 - r), x + s * (q + r), y + s * (.86 + r)), fill=c, outline=paper, width=max(3, int(s * .03))); d.ellipse((x + s * (q - .04), y + s * .82, x + s * (q + .04), y + s * .90), fill=paper)
+def ic_list(d, x, y, s, c, paper):
+    d.rounded_rectangle((x + s * .10, y + s * .10, x + s * .92, y + s), s * .05, outline=c, fill=paper, width=max(3, int(s * .035))); d.rounded_rectangle((x + s * .34, y + s * .02, x + s * .68, y + s * .18), s * .04, fill=c)
+    for i in range(3):
+        b = y + s * (.32 + i * .21); d.rectangle((x + s * .20, b, x + s * .32, b + s * .12), outline=c, width=3); d.line((x + s * .42, b + s * .06, x + s * (.82 - .08 * (i % 2)), b + s * .06), fill=c, width=max(3, int(s * .025)))
+        if i < 2: d.line([(x + s * .21, b + s * .05), (x + s * .26, b + s * .11), (x + s * .37, b - s * .04)], fill=C('#b8372b'), width=max(4, int(s * .03)))
 def ic_steps(d, x, y, s, c, paper):
     for i in range(3): d.rectangle((x + s * i * .36, y + s * (.74 - i * .20), x + s * (i * .36 + .36), y + s * .94), fill=c)
     d.line([(x + s * .10, y + s * .56), (x + s * 1.08, y + s * .06)], fill=C('#b8372b'), width=max(5, int(s * .05))); d.polygon([(x + s * 1.20, y), (x + s * 1.04, y + s * .16), (x + s * .97, y + s * .02)], fill=C('#b8372b'))
-CARDS = [('14 weeks', 'on campus, each session', '#fdf8ea', '#2f5a4c', ic_calendar), ('GED', 'the goal for the classroom', '#f7e3a4', '#5b4310', ic_book), ('Army JROTC', 'uniforms and leadership', '#e6efe9', '#24302a', ic_cap), ('Building and automotive', 'hands-on trades', '#fbf6e8', '#35597f', ic_tools), ('Forklift and OSHA 10', 'safety courses', '#f6d3b0', '#33302c', ic_forklift), ('Next step', 'technical college links', '#dfe8f4', '#35597f', ic_steps)]
+CARDS = [('14 weeks', 'on campus, each session', '#fdf8ea', '#2f5a4c', ic_calendar), ('GED', 'the goal for the classroom', '#f7e3a4', '#5b4310', ic_book), ('Army JROTC', 'uniforms and leadership', '#e6efe9', '#24302a', ic_cap), ('Building and automotive', 'hands-on trades', '#fbf6e8', '#35597f', ic_tools), ('Personal skills', 'part of life on campus', '#f6d3b0', '#33302c', ic_list), ('Next step', 'technical college links', '#dfe8f4', '#35597f', ic_steps)]
 def card(a, b, bg, ink, icon):
     def go(d, w, h, im):
         p = C(bg); im.paste(p, (0, 0, w, h)); d._image = im; s = h * .40; f = font('besley', h * .145); L = wrap(d, a, f, w * .90); y = h * .955 - h * .130 - len(L) * h * .150 - h * .030; icon(d, w * .07, h * .055, s if len(L) < 2 else h * .33, C(ink), p)
@@ -109,7 +111,7 @@ def flyer(head, bg, ink, body, big=.095):
     return go
 FLY = [('Garden', '#d3e6c8', '#1f4a2c', ('Water early, before the sun is high.', 'Label every row.', 'Put the tools back clean.')),
        ('Army JROTC', '#f3d2c2', '#4a1f17', ('The mission: “to motivate young people to become better citizens.”',)),
-       ('Forklift safety', '#f6de96', '#3c2a08', ('Walk around the truck first.', 'Wear the seat belt.', 'Look before you back up.', 'Keep the load low.')),
+       ('Leadership', '#f6de96', '#3c2a08', ('Be early.', 'Listen first.', 'Do what you said you would do.', 'Help the next person.')),
        ('GED', '#fbf8ee', '#1c1a19', ('Four tests:', 'Language arts', 'Mathematics', 'Science', 'Social studies')),
        ('Building construction', '#dbe4f1', '#1d2c44', ('Board feet =', 'inches thick × inches wide × feet long ÷ 12',)),
        ('Automotive', '#f6f2e6', '#7a2a1e', ('Before you lift a car:', 'chock the wheels,', 'find the lift points,', 'keep everyone clear.'))]
