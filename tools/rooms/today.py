@@ -167,14 +167,14 @@ letters('Why stop learning?', 'R', mc, 2.255, .245, cutout, .0025, .0165)
 for i, (u, z, h, t) in enumerate(((.79, 1.665, .527, .018), (0, 1.70, .527, -.012), (-.79, 1.655, .527, .010))): sheetup(B_, f'mission{i}', (H - .012, mc + u, z), WR, .74, h, t, gilded if i == 1 else buff); [pin((H - .021, mc + u + s * .33, z + h / 2 - .025), WR) for s in (-1, 1)]
 anchor('mission', (H - .013, mc, 1.18 + MH / 2), (-1, 0, 0), MW, MH, view=(1.45, mc - .35, 1.62), to=(H, mc, 1.78), hit=(.2, MH, MW))
 CW, CH, cc = 2.70, 1.34, 1.75; cz = 1.75; rimmed('R', cc - CW / 2, cc + CW / 2, cz - CH / 2, cz + CH / 2, oak, WOOD, corkm)
-sl = kit.obj('strip', [(H - .0135, cc + a * .98, cz + CH / 2 - .125 + b * .083 + a * .004) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0)], felt, coll='vx'); boxuv(sl); sl.data.polygons[0].normal.x > 0 and sl.data.flip_normals(); letters('What students do here', 'R', cc, cz + CH / 2 - .175, .150, cutout, .0025, .0155)
+sl = kit.obj('strip', [(H - .0135, cc + a * .98, cz + CH / 2 - .125 + b * .083 + a * .004) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0)], felt, coll='vx'); boxuv(sl); sl.data.polygons[0].normal.x > 0 and sl.data.flip_normals(); letters('What students do here', 'R', cc, cz + CH / 2 - .175, .150, cutout, .0025, .0190)
 for i in range(6):
     u, z = cc - (i % 3 - 1) * .86, cz + (.20 if i < 3 else -.355) + (.006, -.008, .010, -.006, .008, -.008)[i]; t = (.012, -.02, .015, -.014, .02, -.01)[i]; sheetup(B_, f'card{i}', (H - .013, u, z), WR, .655, .480, t, (gilded, buff, wine, buff, forest, gilded)[i])
     [pin((H - .021, u + s * .29, z + .215), WR) for s in ((-1, 1) if i % 2 else (0,))]
 anchor('week', (H - .014, cc, cz), (-1, 0, 0), CW, CH, view=(1.45, cc - .3, 1.62), to=(H, cc, 1.70), hit=(.2, CH, CW))
 # photographs from the school's own website, in plain black frames
 THIN = [(0, 0), (0, .020), (.002, .023), (.013, .023), (.015, .021), (.015, 0)]; mount = mat('photo mount', color=(.83, .82, .79), rough=.9); pf = dict(profile=THIN, border=.045, wire=False)
-framed('shop', 'todayShop', 'R', -.25, 2.05, keys, mount, w=.80, **pf); framed('auto', 'todayAuto', 'R', -.25, 1.345, keys, mount, w=.80, **pf); framed('jrotc', 'todayJrotc', 'R', 3.72, 1.80, keys, mount, w=.98, **pf); framed('colleges', 'todayMidlands', 'F', -1.62, 1.74, keys, mount, w=1.16, **pf)
+framed('shop', 'todayShop', 'R', -.25, 2.05, keys, mount, w=.80, **pf); framed('auto', 'todayAuto', 'R', -.25, 1.345, keys, mount, w=.80, **pf); framed('jrotc', 'todayJrotc', 'R', 3.72, 1.80, keys, mount, w=.98, **pf); framed('colleges', 'todayMidlands', 'F', -1.40, 1.74, keys, mount, w=1.10, **pf); framed('front', 'todaySchool', 'F', -2.70, 1.74, keys, mount, w=.90, **pf)
 # ---------- shelves, cabinets and what is on them ----------
 COL = [forest, blue, red, enamel, oak, dark, grey]
 def books(x0, x1, z, seed, side, at, **k): return move(bookrow(x0, x1, z, COL, page, seed=seed, **k), at, side)
@@ -325,10 +325,10 @@ B(navy, 3, .47, -.30, 1.2, -13, 1); B(blue, 6, -.46, -.12, -1.9, -9, 2, .95); B(
 rimmed('F', 1.35, 3.40, 1.12, 2.30, oak, WOOD, corkm); WF = (0, 1, 0)
 for k, (i, x, z, t, m) in enumerate(((0, 1.62, 1.95, .03, forest), (3, 2.03, 1.90, -.02, blue), (1, 2.44, 1.97, .015, wine), (5, 2.86, 1.91, -.03, None), (4, 1.70, 1.47, -.02, None), (2, 2.14, 1.44, .03, None), (0, 3.18, 1.62, .02, None), (3, 2.72, 1.45, -.012, gilded))): sheetup(P, f'fly{i}', (x, -L + .013, z), WF, .25, .325, t, m, .010, .003, .028); pin((x, -L + .021, z + .148), WF)
 for x, z, t in ((3.10, 2.08, .1), (3.20, 1.99, -.15), (2.40, 1.62, .06)): strip((x, -L + .0142, z), WF, .076, .076, t, gilded if z > 2 else cutout)
-box((-4.10, -L, 1.56), (-2.55, -L + .02, 1.66), oak, .004, 0); hooks = [-3.95 + i * .255 for i in range(6)]
+box((-4.36, -L, 1.56), (-3.32, -L + .02, 1.66), oak, .004, 0); hooks = [-4.22 + i * .255 for i in range(4)]
 for x in hooks: tube([(x, -L + .02, 1.615), (x, -L + .06, 1.605), (x, -L + .075, 1.635)], .0055, chrome, 6); tube([(x, -L + .02, 1.585), (x, -L + .045, 1.575), (x, -L + .055, 1.592)], .0055, chrome, 6)
-for k, i in enumerate((2, 3, 4, 5)): h = Q.headphones(keys if k % 3 else grey, dark, chrome); [q.__setitem__('fine', .2) for q in h]; move(h, (hooks[i], -L + .064, 1.613), (.06, -.08, .03, .10)[k])
-backpack(olive, strap, chrome, (-3.88, -L + .155, 1.12), math.pi, 4, 7, .95)
+for k, i in enumerate((1, 2, 3)): h = Q.headphones(keys if k % 3 else grey, dark, chrome); [q.__setitem__('fine', .2) for q in h]; move(h, (hooks[i], -L + .064, 1.613), (.06, -.08, .03, .10)[k])
+backpack(olive, strap, chrome, (-4.20, -L + .155, 1.12), math.pi, 4, 7, .95)
 move(Q.vest(P, 'vest', keys, w=.27, h=.60), (H - .012, -3.70, 2.02), -math.pi / 2); q = lathe([(0, 0), (.016, 0), (.016, .004), (.005, .006), (.005, .022), (.009, .026), (0, .028)], chrome, seg=12); q.matrix_basis = Matrix.Translation((H, -3.70, 2.012)) @ Matrix.Rotation(-math.pi / 2, 4, 'Y')
 box((.80, -L, 1.02), (.875, -L + .006, 1.135), enamel, .002, 2); box((.832, -L + .004, 1.065), (.843, -L + .014, 1.09), enamel, .002)
 move(Q.extinguisher(red, keys, chrome, P, 'ext'), (1.09, -L, .78), math.pi); G('fire_alarm', (.98, -L + .0135, 1.36), math.pi, 1, 1300)
@@ -336,11 +336,11 @@ box((-.165, -L, 2.44), (.165, -L + .045, 2.63), enamel, .006, 1); printed(P, 'ex
 lathe([(0, 0), (.14, 0), (.145, .008), (.165, .34), (.170, .345), (.165, .352), (.158, .345), (.138, .02), (0, .018)], grey, (1.02, -L + .24, 0), 32); solid(.84, -L, 1.2, -L + .42)
 for k in range(3): dup(spare, (2.25 + k * .012, -L + .36 + k * .045, k * .075), (.03, -.02, .04)[k])
 solid(1.98, -L, 2.52, -L + .72); drop(spare)
-lathe([(0, 0), (.165, 0), (.175, .012), (.205, .50), (.216, .505), (.216, .522), (.206, .525), (.198, .505), (.166, .02), (0, .02)], blue, (3.0, -L + .27, 0), 32); solid(2.76, -L, 3.24, -L + .52); backpack(navy, strap, chrome, (-3.15, -L + .17, 0), math.pi + .2, -9, 12)
+lathe([(0, 0), (.165, 0), (.175, .012), (.205, .50), (.216, .505), (.216, .522), (.206, .525), (.198, .505), (.166, .02), (0, .02)], blue, (3.0, -L + .27, 0), 32); solid(2.76, -L, 3.24, -L + .52); backpack(navy, strap, chrome, (-3.62, -L + .17, 0), math.pi + .2, -9, 12)
 # filing cabinet with the printer; tape that marks where tables belong, and tape that stayed when a poster went
 move(Q.file_cabinet(grey, chrome, dark, P, 'flabel'), (-3.40, L - .29, 0), .02); move(Q.printer(enamel, keys, page, blue), (-3.41, L - .27, .721), -.03); solid(-3.62, L - .60, -3.18, L)
 for i, (x, y, t) in enumerate(((-3.30, .78, 0), (-3.36, .72, 1.57), (-1.80, .79, .05), (-.76, .78, 0), (.76, .77, -.04), (.82, .71, 1.6), (3.05, .55, 1.57), (3.05, 2.95, 1.55), (3.09, .52, 0), (3.09, 2.98, .03))): box((-.055, -.024, 0), (.055, .024, .0012), tape, 0).matrix_basis = Matrix.Translation((x, y, i % 2 * .0013)) @ Matrix.Rotation(t, 4, 'Z')
-for x, z, t in ((-2.42, 2.36, .5), (-.88, 2.33, -.6), (3.62, 1.36, .2)): strip((x, -L + .001, z), WF, .045, .018, t, cutout)
+for x, z, t in ((-3.30, 2.36, .5), (-2.08, 2.38, -.6), (3.62, 1.36, .2)): strip((x, -L + .001, z), WF, .045, .018, t, cutout)
 # outlets, a cable, the plant by the board
 for s, u in (('R', -3.45), ('R', .43), ('B', -2.95)): b = {'R': (H, u), 'B': (u, L)}[s]; box((b[0] - (.006 if s == 'R' else .035), b[1] - (.035 if s == 'R' else .006), .38), (b[0] + (0 if s == 'R' else .035), b[1] + (.035 if s == 'R' else 0), .50), enamel, .002, 2)
 on('potted_plant_01', (-4.08, 4.90, 0), .6, 1.0, 6500, block=True)
@@ -355,5 +355,5 @@ for o in bpy.data.objects:
     if o.type == 'MESH': cn[o.name.split('.')[0] + ':' + (o.data.materials[0].name if o.data.materials else '')] += sum(len(p.vertices) - 2 for p in o.data.polygons)
 print('TOP', cn.most_common(24)); print('TRIS', nt, 'MATS', len(MATS), flush=True)
 V0 = {'enter': ((1.05, -4.7, 1.62), (-.35, 2.2, 1.35), 75), 'classroom': ((1.75, -3.95, 1.62), (-1.75, .15, .92), 65), 'board': ((0, 2.45, 1.62), (0, 5.5, 1.6), 72), 'mission': ((1.45, -2.5, 1.62), (4.5, -2.15, 1.78), 62), 'week': ((1.45, 1.45, 1.62), (4.5, 1.75, 1.70), 62), 'back': ((1.6, 4.3, 1.62), (-1.2, -4.5, 1.2), 75), 'sc': ((1.2, 2.9, 1.6), (3.9, 4.6, 1.4), 62), 'desk': ((1.05, -3.9, 1.35), (.35, -2.75, .75), 50), 'flag': ((-.6, 2.6, 1.6), (-3.2, 5.2, 1.2), 65),
-      'right': ((.9, -1.2, 1.62), (4.5, .9, 1.2), 78), 'trades': ((2.55, 1.63, 1.62), (4.22, 1.73, .90), 62), 'cadets': ((2.6, 3.4, 1.62), (4.4, 3.72, 1.25), 60), 'rail': ((-1.9, -3.2, 1.6), (-2.7, -5.5, 1.5), 70), 'sill': ((-3.0, -.6, 1.55), (-4.4, -.7, .8), 65), 'entry': ((1.6, -2.7, 1.62), (1.6, -5.5, 1.45), 75), 'tables': ((.9, -.6, 1.6), (-1.0, .5, .75), 62), 'photos': ((2.4, -.25, 1.6), (4.5, -.25, 1.35), 65), 'printer': ((-1.8, 3.2, 1.6), (-3.5, 5.3, 1.0), 55)}
+      'right': ((.9, -1.2, 1.62), (4.5, .9, 1.2), 78), 'trades': ((2.55, 1.63, 1.62), (4.22, 1.73, .90), 62), 'cadets': ((2.6, 3.4, 1.62), (4.4, 3.72, 1.25), 60), 'rail': ((-1.6, -2.9, 1.6), (-2.5, -5.5, 1.5), 75), 'sill': ((-3.0, -.6, 1.55), (-4.4, -.7, .8), 65), 'entry': ((1.6, -2.7, 1.62), (1.6, -5.5, 1.45), 75), 'tables': ((.9, -.6, 1.6), (-1.0, .5, .75), 62), 'photos': ((2.4, -.25, 1.6), (4.5, -.25, 1.35), 65), 'printer': ((-1.8, 3.2, 1.6), (-3.5, 5.3, 1.0), 55)}
 finish(V0)

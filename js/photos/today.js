@@ -1,5 +1,15 @@
 // Written by tools/make_photos.py
 export default {
+ "todaySchool": {
+  "file": "assets/photos/todaySchool.jpg",
+  "kind": "now",
+  "date": "Published 2019",
+  "caption": "A building on the school’s campus in West Columbia.",
+  "alt": "A pale brick school building with green metal roofs and a covered walk, seen across a wide path and clipped shrubs",
+  "by": "The school’s website",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://willougray.org/?p=855"
+ },
  "todayShop": {
   "file": "assets/photos/todayShop.jpg",
   "kind": "now",
