@@ -153,8 +153,13 @@ def paced(x, line, words):
         near = [k for k, w in enumerate(heard) if w == last] or range(len(heard))
         k = min(near, key=lambda k: abs((k + 1) / len(heard) - share))
         ask[words[k][2]] = secs
+    for k, (word, _, end) in enumerate(words[:-1]):     # a breath after every sentence, not all alike
+        if word[-1] in '.?!' and end not in ask and plain(word) not in ('dr', 'ms', 'mr'): ask[end] = (.42, .5, .45, .54)[k % 4]
     runs, out, at = quiet_runs(x), [], 0
-    put = {min(range(len(runs)), key=lambda r: abs(sum(runs[r]) / 2 / SR - t)): s for t, s in ask.items()} if runs else {}
+    put = {}
+    for t, s in ask.items():
+        r = min(range(len(runs)), key=lambda r: abs(sum(runs[r]) / 2 / SR - t), default=None)
+        if r is not None and abs(sum(runs[r]) / 2 / SR - t) < .45: put[r] = max(s, put.get(r, 0))
     for r, (a, b) in enumerate(runs):
         if a < SR * .05 or b >= len(x) - 1: continue
         length = put.get(r, min((b - a) / SR, .42))
