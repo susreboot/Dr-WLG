@@ -248,9 +248,13 @@ OGEE = [(0, 0), (0, .017), (.006, .023), (.016, .022), (.022, .030), (.040, .046
 FLAT = [(0, 0), (0, .018), (.004, .022), (.010, .023), (.013, .030), (.052, .034), (.058, .031), (.062, .024), (.062, 0)]
 SLIP = [(0, .017), (.003, .0235), (.009, .025), (.013, .0235)]   # a thin gilt line inside an oak frame
 def hung(id_, key, side, u, z, m, b, profile, slip=True, **size):
+    old = set(bpy.data.objects)
     if not framed(id_, key, side, u, z, m, card, border=b, profile=profile, **size): return None
     q = aspect(key); h = size.get('h') or size['w'] / q; w = h * q; e = profile[-1][0]
     if slip: moulding(side, u - w / 2 - b, u + w / 2 + b, z - h / 2 - b, z + h / 2 + b, [(x - .001, d) for x, d in SLIP], aged, outside=True)
+    for o in set(bpy.data.objects) - old:   # looked at from close by: the pool of light under the lamp needs more points
+        if o.name.startswith('mount'): o['bake'] = 'vx'; o['fine'] = .05
+        elif o.get('bake') == 'vx': o['fine'] = .11
     return z + h / 2 + b + e, z - h / 2 - b - e / 2
 top = hung('lesson', 'lesson', 'B', -2.53, 2.12, oak, .085, OGEE, w=1.34)
 if top: picture_light('B', -2.53, top[0] + .004, .60, 5)
