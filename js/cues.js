@@ -1,227 +1,558 @@
-// Written by tools/make_audio.py: [start second, sentence]
+// When each line of the narration starts, in seconds, with its caption. The recordings are supplied by the school.
 export default {
  "entrance": {
-  "length": 45.96,
   "lines": [
    [
-    4.19,
-    "Well, howdy, folks, and welcome! Come on in, and make yourselves at home."
+    0.0,
+    "Ah, there you are. Welcome. Come on in—there’s quite a story waiting for you. Take a moment to look around."
    ],
    [
-    8.96,
-    "Now, a school bell like that one used to call the children in from the yard. The lady you're about to meet figured school ought to call their mothers and daddies, too."
+    8.27,
+    "Notice the bell. A bell like this once called children in from the schoolyard."
    ],
    [
-    18.42,
-    "That's her, right there. Miss Wil Lou Gray, of Laurens, South Carolina. And the school she started has a motto that's really a question: why stop learning?"
+    13.44,
+    "But one woman had a different idea. What if that bell could call in their parents, too?"
    ],
    [
-    28.11,
-    "So we're going to take a little trip together, you and I. From a small-town parlor, to a schoolhouse lit by oil lamps, and all the way to a campus that's busy this very day."
+    19.31,
+    "What if the mothers and fathers had a chance to learn? And so they came."
    ],
    [
-    38.88,
-    "Watch your step now, and follow me. We're headed back to 1883!"
+    24.22,
+    "Here they are, gathered around school desks—men and women, young and old, sitting together in a classroom."
+   ],
+   [
+    31.53,
+    "Look at the board: it recommends drinking milk. A small detail, perhaps, but one that tells us something about the times."
+   ],
+   [
+    39.71,
+    "And here, two young men are writing their names in chalk."
+   ],
+   [
+    43.55,
+    "We don’t know the exact date this photograph was taken, but we know what it represents."
+   ],
+   [
+    48.78,
+    "For an adult learning to read and write, practicing a name at the chalkboard was no ordinary exercise. It was a beginning."
+   ],
+   [
+    56.79,
+    "And this is the woman who helped make those beginnings possible: Dr. Wil Lou Gray, born in Laurens, South Carolina, in 1883."
+   ],
+   [
+    66.19,
+    "Her life’s work began with a simple belief—that education should never have an expiration date."
+   ],
+   [
+    72.52,
+    "The school that bears her name carries a question rather than a statement: Why stop learning?"
+   ],
+   [
+    78.73,
+    "Our journey begins in a family home in Laurens."
+   ],
+   [
+    81.95,
+    "It takes us through rural schoolhouses, summer classrooms in the mountains, and a campus built on part of a former military air base."
+   ],
+   [
+    90.11,
+    "And it brings us right here, to a school that still offers young people another opportunity. So—shall we begin?"
    ]
   ]
  },
  "laurens": {
-  "length": 58.68,
   "lines": [
    [
-    4.41,
-    "Here we are in the town of Laurens, up in the Carolina Piedmont. Wil Lou was born here on August 29, 1883. William was her daddy, and Sarah Louise was her mother. Put 'em together, and there you have it: Wil Lou!"
+    0.0,
+    "Laurens, South Carolina. August 29, 1883."
    ],
    [
-    18.8,
-    "The Grays were comfortable people. Her uncle would one day go clear to the United States Senate. But comfort couldn't spare a little girl from sorrow. She was nine years old when tuberculosis took her mother."
+    5.61,
+    "A daughter is born to William Lafayette Gray and Sarah Louise Gray."
    ],
    [
-    31.52,
-    "She grew up, went off to Columbia College, and graduated in 1903."
+    10.38,
+    "Her name is Wil Lou—the first part from her father, William, and the second from her mother, Louise."
    ],
    [
-    36.6,
-    "Then she took a job in a one-room school, out in the country in Greenwood County. And my, what she saw there. Hard times, and a good many folks who'd never had the chance to learn to read."
+    17.52,
+    "The Gray family is well established in the community."
    ],
    [
-    48.53,
-    "She went on to study at Vanderbilt, and at Columbia University, way up in New York. And then, folks, she came on home."
+    20.76,
+    "Her mother’s brother is Nathaniel B. Dial, who will eventually serve South Carolina in the United States Senate."
+   ],
+   [
+    27.71,
+    "But comfort does not mean a life without hardship."
+   ],
+   [
+    31.14,
+    "When Wil Lou is just nine years old, her mother dies of tuberculosis—a loss that stays with her for life."
+   ],
+   [
+    39.04,
+    "She grows up in Laurens and attends Columbia College, graduating in 1903."
+   ],
+   [
+    44.39,
+    "That same year, she takes a post in a small, one-room schoolhouse in Greenwood County."
+   ],
+   [
+    49.92,
+    "It is there that her perspective begins to change."
+   ],
+   [
+    53.34,
+    "She encounters children growing up in poverty, families with limited access to schooling, and adults who have never learned to read or write."
+   ],
+   [
+    62.03,
+    "She sees a truth that will shape the rest of her career: the need for education doesn’t end when childhood does."
+   ],
+   [
+    69.98,
+    "Determined to do more, she continues her studies at Vanderbilt University and later at Columbia University in New York, earning a master’s degree in political science."
+   ],
+   [
+    80.27,
+    "It was an impressive achievement for a woman of her era—but Dr. Gray had no intention of keeping that education to herself."
+   ],
+   [
+    88.02,
+    "She returns to South Carolina, turning her attention to the people who have been left behind."
+   ],
+   [
+    93.81,
+    "On our next stop, let’s step into a schoolhouse after the children have gone home."
    ]
   ]
  },
  "nightschool": {
-  "length": 55.94,
   "lines": [
    [
-    3.69,
-    "Careful, now. It's dark in here, and that's just how it was. The year is 1915, and Miss Gray is supervisor of the country schools in Laurens County."
+    0.0,
+    "Step closer—the lamps are lit, and the school day is far from over."
    ],
    [
-    13.9,
-    "She'd noticed something. The children weren't the only ones who couldn't read. So in Youngs Township, she took a schoolhouse that sat empty every evening, and she had the lamps lit."
+    5.44,
+    "It is 1915. Dr. Gray is serving as supervisor of rural schools in Laurens County."
    ],
    [
-    24.74,
-    "In they came, grown men and women, after the day's work was done. And they sat themselves down at desks made for children. Now that takes a little courage, don't you think?"
+    12.24,
+    "During the day, these schoolhouses belong to the children. But when evening comes, the rooms sit empty."
    ],
    [
-    34.88,
-    "Before long, the state put her to work on it. From 1921 to 1946, she was South Carolina's supervisor of adult education."
+    18.93,
+    "Meanwhile, across the surrounding communities, there are adults who never had the chance to learn the basics."
    ],
    [
-    44.8,
-    "She tried night schools. She tried lay-by schools, in August, when the crops could look after themselves. And then, she had herself a bigger idea."
+    25.25,
+    "Dr. Gray sees an opportunity. Why should a schoolhouse stand empty when there are still people who need an education?"
+   ],
+   [
+    32.62,
+    "In Laurens County, Dr. Gray begins an ambitious effort to bring adult education into rural communities, opening seven night schools that year."
+   ],
+   [
+    41.7,
+    "One of those early efforts takes place right here in Youngs Township, as schoolhouses open their doors after dark for adults who want to learn to read, write, and do arithmetic."
+   ],
+   [
+    52.18,
+    "Imagine that for a moment."
+   ],
+   [
+    54.05,
+    "A long day’s work behind you, and then another journey begins—not to earn a wage, but to gain something no one can ever take away."
+   ],
+   [
+    63.03,
+    "The idea catches on. Over the next several years, Dr. Gray expands her work statewide."
+   ],
+   [
+    69.46,
+    "In 1918, she joins South Carolina’s Illiteracy Commission—and from 1921 to 1946, she serves as the state’s supervisor of adult education."
+   ],
+   [
+    80.31,
+    "She experiments with night schools and summer classes held during the agricultural \"lay by\" season, when farm work temporarily slows."
+   ],
+   [
+    88.19,
+    "But soon, she begins to imagine something even more ambitious."
+   ],
+   [
+    92.49,
+    "What if adults didn’t have to squeeze school into a few tired hours after work?"
+   ],
+   [
+    97.51,
+    "What if they could pack a bag, spend several weeks living and learning together?"
+   ],
+   [
+    102.45,
+    "That idea would become known as the Opportunity School. And it all begins in the mountains."
    ]
   ]
  },
  "tamassee": {
-  "length": 58.97,
   "lines": [
    [
-    4.05,
-    "Ahh, just smell that mountain air! It's August, 1921, and this is Tamassee, up in Oconee County, where the Daughters of the American Revolution lent their mountain school."
+    0.0,
+    "Take a deep breath—we’re in the mountains of Oconee County. It is August 2, 1921."
    ],
    [
-    15.89,
-    "Seventeen women came to stay. There was just one paid teacher. Everybody else pitched in for free."
+    7.65,
+    "Our destination is Tamassee, where the Daughters of the American Revolution operate a mountain school."
    ],
    [
-    22.55,
-    "They had reading, writing, and arithmetic, of course. But they had health, and civics, and good manners, and home economics, too."
+    13.82,
+    "Here, Dr. Gray opens South Carolina’s first Opportunity School."
    ],
    [
-    30.22,
-    "You see, Miss Gray believed grown folks learn best when they live together, sharing the meals, and the chores, and the long summer evenings."
+    18.67,
+    "The original program is designed for undereducated white women and girls."
    ],
    [
-    38.81,
-    "She borrowed a name from out in Denver, and called it an opportunity school. And it worked! Pretty soon the colleges were lending their campuses in the summertime. Lander, Anderson, Erskine, and Clemson, where in 1931, men and women learned side by side for the first time."
+    23.12,
+    "Seventeen girls and women take part in the four-week residential program, while nineteen men also attend evening classes."
+   ],
+   [
+    30.72,
+    "For the first time, the classroom isn’t just a room with desks and a blackboard—it’s an entire community."
+   ],
+   [
+    37.72,
+    "Students study reading, writing, and arithmetic, alongside health, citizenship, household management, and practical life skills."
+   ],
+   [
+    46.15,
+    "There are lessons in cooperation, responsibility, and living together."
+   ],
+   [
+    50.56,
+    "And unlike traditional classrooms, the emphasis isn’t on grades or exams—it’s on learning, confidence, and personal growth."
+   ],
+   [
+    59.43,
+    "Take a look at the sleeping quarters. These beds are part of the story, too."
+   ],
+   [
+    63.91,
+    "For the first time, many of these students can step away from their everyday responsibilities and devote themselves entirely to learning."
+   ],
+   [
+    72.11,
+    "Dr. Gray believes education happens all day long, not just during a formal lesson."
+   ],
+   [
+    77.98,
+    "Over the years, the Opportunity School moves between college campuses during the summer months, including Anderson, Erskine, and Lander."
+   ],
+   [
+    86.37,
+    "By 1931, the programs for white men and women are consolidated at Clemson College, bringing them together in a coeducational setting."
+   ],
+   [
+    95.06,
+    "But the schools remain segregated by race, and a separate educational effort for Black adults is developing elsewhere in the state."
    ]
   ]
  },
  "denmark": {
-  "length": 57.22,
   "lines": [
    [
-    3.87,
-    "Now, this part of the story isn't an easy one, and it wouldn't be right to hurry past it. That first school was for white women only. Segregation was the law in South Carolina."
+    0.0,
+    "There is something important we need to understand about South Carolina during this era. Segregation was the law."
    ],
    [
-    15.66,
-    "Black South Carolinians had been building schools of their own for years. This is Voorhees, in the town of Denmark. It was founded in 1897 by a remarkable young woman named Elizabeth Evelyn Wright, and it's Voorhees University today."
+    7.73,
+    "Educational opportunities were divided by race, and the Opportunity School was no exception."
    ],
    [
-    32.49,
-    "And it was here, in 1936, that the state's opportunity school for Black men and women opened its doors."
+    14.16,
+    "While the original program at Tamassee served white women and girls, Black South Carolinians faced a separate and deeply unequal educational system."
    ],
    [
-    40.19,
-    "It was separate, the way most everything was. Miss Gray worked inside that system, and she spoke up for equal education, too."
+    23.79,
+    "Yet Black communities were never waiting for someone else to provide an education."
    ],
    [
-    49.04,
-    "Both of those things are true. And both of them belong in this museum."
+    28.57,
+    "They had been building schools, supporting teachers, and creating opportunities for generations."
+   ],
+   [
+    34.76,
+    "One important example stands right here in Denmark, South Carolina: Voorhees."
+   ],
+   [
+    40.6,
+    "Its history begins with Elizabeth Evelyn Wright, a young Black educator who founded the Denmark Industrial School in 1897."
+   ],
+   [
+    49.2,
+    "Inspired by her time at Tuskegee Institute, Wright built the school in the face of extraordinary opposition."
+   ],
+   [
+    55.99,
+    "Today, we know it as Voorhees University."
+   ],
+   [
+    59.51,
+    "Beginning in 1934, Voorhees became one of the locations for South Carolina’s Opportunity School programs for Black adults."
+   ],
+   [
+    67.79,
+    "These programs continued there through 1937. They followed an earlier program established at Seneca Institute in 1931."
+   ],
+   [
+    76.69,
+    "Dr. Gray worked within the segregated system of her time, while also advocating for broader educational opportunities, including for Black South Carolinians."
+   ],
+   [
+    86.59,
+    "We should recognize both the work she accomplished and the limitations of the system in which she worked."
+   ],
+   [
+    92.65,
+    "History isn’t always comfortable—but it deserves to be told honestly."
+   ],
+   [
+    97.92,
+    "Now, let’s return to the story of the school that would eventually find a permanent home."
    ]
   ]
  },
  "airbase": {
-  "length": 45.88,
   "lines": [
    [
-    3.93,
-    "Look up there! That's a B-25 Mitchell. During the war, the Army trained crews to fly 'em, right here outside of Columbia."
+    0.0,
+    "Look around, and imagine this place as it once was."
    ],
    [
-    12.03,
-    "Then the war was won, and the boys went home. There stood the barracks, row after row, and nobody in 'em. And Miss Gray? Why, she saw a school."
+    4.29,
+    "During the Second World War, the Columbia Army Air Base was a bustling military installation, spread across acres of land outside Columbia."
    ],
    [
-    20.68,
-    "In 1947, the legislature put up sixty-five thousand dollars, and a piece of that old air base became the school's very own home, in West Columbia."
+    13.54,
+    "Then the war ended. Operations moved on, leaving behind a vast property and empty buildings."
    ],
    [
-    31.38,
-    "No more borrowed campuses. No more packing up at the end of the summer. Now the doors were open all the year round."
+    21.19,
+    "And Dr. Gray saw something familiar: an opportunity where others saw empty space."
    ],
    [
-    38.77,
-    "She was going on sixty-four, and she'd run the place for another ten years."
+    27.65,
+    "She had spent decades turning unused schoolhouses into classrooms; now she had the chance to do it on a much larger scale."
+   ],
+   [
+    36.13,
+    "In 1946, the General Assembly appropriated sixty-five thousand dollars to establish a permanent, year-round Opportunity School."
+   ],
+   [
+    45.01,
+    "The first session at the new location began on January 2, 1947, and later that year, in September, the state received the Columbia Air Base property for joint use by the Opportunity School and the South Carolina Trade School."
+   ],
+   [
+    59.4,
+    "No more moving from one borrowed college campus to another."
+   ],
+   [
+    63.16,
+    "The Opportunity School finally had a home of its own."
+   ],
+   [
+    66.94,
+    "Dr. Gray was now in her sixties, with decades of work already behind her."
+   ],
+   [
+    71.77,
+    "Yet she continued directing the school for another ten years."
+   ],
+   [
+    75.96,
+    "The campus around us today grew directly from that decision to turn part of the former Columbia Army Air Base into a place of learning."
    ]
   ]
  },
  "century": {
-  "length": 46.23,
   "lines": [
    [
-    4.56,
-    "She retired in 1957. Well, that's what they called it, anyhow."
+    0.0,
+    "In 1957, Dr. Gray retired from the Opportunity School—though retirement, it seems, wasn’t something she was particularly interested in."
    ],
    [
-    9.49,
-    "Next thing you know, she was organizing the South Carolina Federation on Aging, so that older folks would have a voice, too."
+    10.31,
+    "She kept serving her community and advocating for people who needed a voice, including organizing the South Carolina Federation on Aging to improve the lives and representation of older South Carolinians."
    ],
    [
-    17.48,
-    "In 1974, she took her place in the South Carolina Hall of Fame. And today, her portrait hangs in the State House."
+    23.08,
+    "Her commitment to public service never really ended."
    ],
    [
-    25.47,
-    "Dr. Wil Lou Gray lived to be one hundred years old. She passed away in Columbia, on March 10, 1984."
+    26.53,
+    "In 1974, she was inducted into the South Carolina Hall of Fame, and her portrait now hangs in the South Carolina State House."
    ],
    [
-    33.29,
-    "By then, more than twenty-six thousand students had come through her school. You can count the pencils, if you like. There's one for every year of her life, right up to one hundred."
+    35.0,
+    "Two years later, in 1976, the school she built was officially renamed the Wil Lou Gray Opportunity School—a fitting tribute to the woman whose vision started it all."
+   ],
+   [
+    46.7,
+    "Now, look at the pencils. One for every year of her life. One hundred years."
+   ],
+   [
+    53.45,
+    "Wil Lou Gray was born on August 29, 1883, and died on March 10, 1984, in Columbia."
+   ],
+   [
+    61.63,
+    "By the time of her passing, historical accounts note that more than 26,000 students had come through the Opportunity School."
+   ],
+   [
+    69.37,
+    "Think about that."
+   ],
+   [
+    70.67,
+    "It began with a small group of students in the mountains of Oconee County, and it grew into an institution that touched the lives of thousands."
+   ],
+   [
+    79.35,
+    "But the story wasn’t finished. The school continued to change as South Carolina changed. Let’s take a look at the campus."
    ]
   ]
  },
  "campus": {
-  "length": 46.19,
   "lines": [
    [
-    4.12,
-    "Now here's the campus itself, in West Columbia, laid out like a toy train set. It sits on a part of that same old air base."
+    0.0,
+    "Here we are—the Wil Lou Gray Opportunity School campus in West Columbia."
    ],
    [
-    12.55,
-    "Times changed, and so did the folks who needed a second chance. In the late 1960s, the doors opened wider: to veterans, to people training for a job, and to young folks the regular schools had lost."
+    5.31,
+    "What began as a small summer program has grown into a permanent residential institution."
    ],
    [
-    25.54,
-    "And in the 1970s, the school took the name of the lady who started it. It's been the Wil Lou Gray Opportunity School ever since."
+    11.1,
+    "Some of the original military buildings from the Columbia Army Air Base were adapted for educational use, and over time, the school built new facilities of its own."
    ],
    [
-    33.9,
-    "There's a gymnasium, and an auditorium, shops and classrooms, and dormitories, where the lights still go out at night. Now let's go and see who's living there today."
+    21.34,
+    "As the decades passed, the school’s mission continued to evolve."
+   ],
+   [
+    25.62,
+    "Its work gradually shifted toward helping young people who needed an alternative path to completing their education and preparing for adult life."
+   ],
+   [
+    33.96,
+    "In 1998, the school adopted a quasi-military model through a partnership with the South Carolina National Guard Youth ChalleNGe program."
+   ],
+   [
+    42.86,
+    "Take a look around the grounds. There are classrooms, dormitories, recreational spaces, and shops for hands-on learning."
+   ],
+   [
+    50.61,
+    "Notice the one thing that hasn’t changed: students still come here to live and learn together."
+   ],
+   [
+    57.2,
+    "The residential spirit that began at Tamassee remains at the heart of the school’s identity. The buildings may be different."
+   ],
+   [
+    64.33,
+    "The students may be different."
+   ],
+   [
+    66.11,
+    "But the idea behind it all feels remarkably familiar: sometimes, people just need a different environment, steady support, and another chance."
+   ],
+   [
+    76.11,
+    "And that brings us to the school today."
    ]
   ]
  },
  "today": {
-  "length": 73.1,
   "lines": [
    [
-    4.19,
-    "And here we are, folks, right up to the present day. The Wil Lou Gray Opportunity School is still going strong, at 3300 West Campus Road, in West Columbia, and it's still asking that same old question."
+    0.0,
+    "Welcome to the present day—3300 West Campus Road, West Columbia, South Carolina."
    ],
    [
-    18.23,
-    "The students are younger now, sixteen to nineteen. They come and live on campus for about fourteen weeks, in a program with a good bit of the military in it, and they work toward their GED."
+    7.57,
+    "More than a century has passed since Dr. Gray opened her first Opportunity School."
    ],
    [
-    30.22,
-    "They can learn a trade, too, like fixing automobiles, and there's Army Junior ROTC. And the tuition, the room, the board, and the books? Those are free, though there are a few fees to ask about."
+    12.88,
+    "The mission has evolved, but the belief behind it remains the same: a person’s educational journey shouldn’t end just because the traditional path didn’t work."
    ],
    [
-    42.4,
-    "In 2026, the school teamed up with two technical colleges, to help students along to whatever comes next. And one of them is in Denmark, the very same town as Voorhees."
+    23.08,
+    "Today, the school serves young people—generally ages sixteen to nineteen—in a structured, 14-week residential program."
    ],
    [
-    54.15,
-    "Now, before you go, there's one thing left. You see that blackboard? For a person who's only ever signed with an X, the first lesson is the one that matters most. So go on, pick up the chalk, and write your name."
+    31.5,
+    "Students live on campus, work toward their GED, and build academic, leadership, and personal skills, including participation in Army Junior ROTC and pre-vocational programs."
    ],
    [
-    67.01,
-    "And folks? Why stop learning?"
+    43.58,
+    "And the school keeps building bridges beyond its own campus."
+   ],
+   [
+    47.33,
+    "In 2026, Wil Lou Gray launched a new transitional program in partnership with Denmark Technical College and Midlands Technical College."
+   ],
+   [
+    56.1,
+    "Designed for students who complete the initial 14-week residential program, this additional six-to-eight-week experience provides career certification opportunities, job readiness training, and preparation for independent living."
+   ],
+   [
+    70.07,
+    "Crucially, the core residential program provides tuition, room, board, and books at no cost to students, with only certain administrative and personal expenses applying."
+   ],
+   [
+    81.49,
+    "So, after more than a hundred years, what does the name Opportunity School really mean?"
+   ],
+   [
+    87.91,
+    "Perhaps it means that a difficult beginning doesn’t have to decide the ending."
+   ],
+   [
+    92.94,
+    "Perhaps it means education isn’t reserved for a single age or background."
+   ],
+   [
+    97.86,
+    "Or perhaps it’s simply the lesson Dr. Wil Lou Gray wanted everyone to carry with them: there is always something more to learn."
+   ],
+   [
+    107.12,
+    "Before you leave, think back to that photograph of the two young men at the start of our tour—two students, a piece of chalk, and the chance to write their names."
+   ],
+   [
+    117.47,
+    "For someone who had never had that opportunity, something so simple was an extraordinary achievement."
+   ],
+   [
+    124.0,
+    "Take a moment with the chalkboard here. Imagine picking up a piece of chalk, and writing your own name. There’s no hurry."
+   ],
+   [
+    132.42,
+    "Because this story isn’t only about the people who came before us—it’s about everyone who steps forward, ready to begin again."
+   ],
+   [
+    141.07,
+    "And so, we leave you with the question that has guided this school for generations: Why stop learning?"
    ]
   ]
  }

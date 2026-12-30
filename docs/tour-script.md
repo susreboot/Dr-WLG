@@ -1,13 +1,16 @@
 # Tour script and page texts
 
-Supplied by the school, December 2026. The script is spoken word for word; respelled names (Lawrens, oh-COH-nee, tuh-MASS-ee, Er-skin, Vor-heez, too-ber-kyoo-LOW-sis) are for the voice only, captions use the real spelling.
+Supplied by the school, December 2026, as recorded. Respelled names (Lawrens, oh-COH-nee ...) are for the voice only; captions use the real spelling.
 
 ## Script
 
 Wil Lou Gray Opportunity School
-Virtual Museum Audio Tour (Final Production Script with Pronunciation Swaps)
+
+Virtual Museum Audio Tour (Verified Final Production Script)
+
 1. Entrance: Why Stop Learning?
-[SFX: A single, soft brass school bell chimes once and fades out.]
+
+[SFX: A single, resonant school bell chime fading out.]
 
 Ah, there you are. Welcome. Come on in—there’s quite a story waiting for you.
 
@@ -19,17 +22,18 @@ And so they came.
 
 Here they are, gathered around school desks—men and women, young and old, sitting together in a classroom. Look at the board: it recommends drinking milk. A small detail, perhaps, but one that tells us something about the times.
 
-And here, two young men are writing their names in chalk. We don’t know the exact date this photograph was taken, but we know what it represents. For someone who had never learned to write their own name, this was no ordinary exercise. It was a beginning.
+And here, two young men are writing their names in chalk. We don’t know the exact date this photograph was taken, but we know what it represents. For an adult learning to read and write, practicing a name at the chalkboard was no ordinary exercise. It was a beginning.
 
-And this is the woman who helped make those beginnings possible: Miss Wil Lou Gray, born in Lawrens, South Carolina, in 1883.
+And this is the woman who helped make those beginnings possible: Dr. Wil Lou Gray, born in Lawrens, South Carolina, in 1883.
 
 Her life’s work began with a simple belief—that education should never have an expiration date. The school that bears her name carries a question rather than a statement: Why stop learning?
 
-Our journey begins in a family home in Lawrens. It takes us through rural schoolhouses, summer classrooms in the mountains, and a campus built from the remains of a military air base. And it brings us right here, to a school that still offers young people another opportunity.
+Our journey begins in a family home in Lawrens. It takes us through rural schoolhouses, summer classrooms in the mountains, and a campus built on part of a former military air base. And it brings us right here, to a school that still offers young people another opportunity.
 
 So—shall we begin?
 
 2. 1883: A Daughter of Lawrens
+
 Lawrens, South Carolina. August 29, 1883.
 
 A daughter is born to William Lafayette Gray and Sarah Louise Gray. Her name is Wil Lou—the first part from her father, William, and the second from her mother, Louise.
@@ -42,24 +46,25 @@ She grows up in Lawrens and attends Columbia College, graduating in 1903. That s
 
 It is there that her perspective begins to change. She encounters children growing up in poverty, families with limited access to schooling, and adults who have never learned to read or write. She sees a truth that will shape the rest of her career: the need for education doesn’t end when childhood does.
 
-Determined to do more, she continues her studies at Vanderbilt University and later at Columbia University in New York, earning a master’s degree in political science in 1911. It was an impressive achievement for a woman of her era—but Miss Gray had no intention of keeping that education to herself.
+Determined to do more, she continues her studies at Vanderbilt University and later at Columbia University in New York, earning a master’s degree in political science. It was an impressive achievement for a woman of her era—but Dr. Gray had no intention of keeping that education to herself.
 
 She returns to South Carolina, turning her attention to the people who have been left behind. On our next stop, let’s step into a schoolhouse after the children have gone home.
 
 3. 1915: The Schoolhouse After Dark
+
 [SFX: Very faint evening crickets, fading out quickly.]
 
 Step closer—the lamps are lit, and the school day is far from over.
 
-It is 1915. Miss Gray is serving as supervisor of rural schools in Lawrens County. During the day, these schoolhouses belong to the children. But when evening comes, the rooms sit empty. Meanwhile, across the surrounding communities, there are adults who never had the chance to learn the basics.
+It is 1915. Dr. Gray is serving as supervisor of rural schools in Lawrens County. During the day, these schoolhouses belong to the children. But when evening comes, the rooms sit empty. Meanwhile, across the surrounding communities, there are adults who never had the chance to learn the basics.
 
-Miss Gray sees an opportunity. Why should a schoolhouse stand empty when there are still people who need an education?
+Dr. Gray sees an opportunity. Why should a schoolhouse stand empty when there are still people who need an education?
 
-In Lawrens County, she establishes her first adult night school—with one of the earliest efforts right here in Youngs Township. After a full day of labor, men and women walk through the doors, take their seats at desks built for children, and begin learning to read, write, and do arithmetic.
+In Lawrens County, Dr. Gray begins an ambitious effort to bring adult education into rural communities, opening seven night schools that year. One of those early efforts takes place right here in Youngs Township, as schoolhouses open their doors after dark for adults who want to learn to read, write, and do arithmetic.
 
 Imagine that for a moment. A long day’s work behind you, and then another journey begins—not to earn a wage, but to gain something no one can ever take away.
 
-The idea catches on. Over the next several years, Miss Gray expands her work statewide. In 1918, she joins South Carolina’s Illiteracy Commission, and by 1919, she is leading the state’s adult education program.
+The idea catches on. Over the next several years, Dr. Gray expands her work statewide. In 1918, she joins South Carolina’s Illiteracy Commission—and from 1921 to 1946, she serves as the state’s supervisor of adult education.
 
 She experiments with night schools and summer classes held during the agricultural "lay by" season, when farm work temporarily slows. But soon, she begins to imagine something even more ambitious.
 
@@ -68,52 +73,54 @@ What if adults didn’t have to squeeze school into a few tired hours after work
 That idea would become known as the Opportunity School. And it all begins in the mountains.
 
 4. 1921: A Month in the Mountains
+
 Take a deep breath—we’re in the mountains of oh-COH-nee County.
 
-It is August 2, 1921. Our destination is tuh-MASS-ee, where the Daughters of the American Revolution operate a mountain school. Here, Miss Gray opens South Carolina’s first Opportunity School.
+It is August 2, 1921. Our destination is tuh-MASS-ee, where the Daughters of the American Revolution operate a mountain school. Here, Dr. Gray opens South Carolina’s first Opportunity School.
 
-The original program is designed for undereducated white women and girls. Seventeen women come together for a four-week residential experience. For the first time, the classroom isn’t just a room with desks and a blackboard—it’s an entire community.
+The original program is designed for undereducated white women and girls. Seventeen girls and women take part in the four-week residential program, while nineteen men also attend evening classes. For the first time, the classroom isn’t just a room with desks and a blackboard—it’s an entire community.
 
 Students study reading, writing, and arithmetic, alongside health, citizenship, household management, and practical life skills. There are lessons in cooperation, responsibility, and living together. And unlike traditional classrooms, the emphasis isn’t on grades or exams—it’s on learning, confidence, and personal growth.
 
 [PAUSE: 1.5 seconds]
 
-Take a look at the sleeping quarters. These beds are part of the story, too. For the first time, many of these women can step away from their everyday responsibilities and devote themselves entirely to learning. Miss Gray believes education happens all day long, not just during a formal lesson.
+Take a look at the sleeping quarters. These beds are part of the story, too. For the first time, many of these students can step away from their everyday responsibilities and devote themselves entirely to learning. Dr. Gray believes education happens all day long, not just during a formal lesson.
 
-The experiment succeeds, and the Opportunity School begins moving between college campuses during the summer—Anderson, Er-skin, and Lander all become part of its history. In 1931, the program moves to Clemson College and becomes coeducational, welcoming men and women together.
-
-But this story has another chapter—one we must not overlook. Because the opportunity to attend these schools was not extended equally to everyone. Click ahead to step into the next room.
+Over the years, the Opportunity School moves between college campuses during the summer months, including Anderson, Er-skin, and Lander. By 1931, the programs for white men and women are consolidated at Clemson College, bringing them together in a coeducational setting. But the schools remain segregated by race, and a separate educational effort for Black adults is developing elsewhere in the state.
 
 5. 1936: A Door That Opened Separately
+
 There is something important we need to understand about South Carolina during this era.
 
 Segregation was the law. Educational opportunities were divided by race, and the Opportunity School was no exception. While the original program at tuh-MASS-ee served white women and girls, Black South Carolinians faced a separate and deeply unequal educational system.
 
 Yet Black communities were never waiting for someone else to provide an education. They had been building schools, supporting teachers, and creating opportunities for generations.
 
-One important example stands right here in Denmark, South Carolina: Vor-heez. Its history begins with Elizabeth Evelyn Wright, a young Black educator who founded the Denmark Industrial School in 1897. Inspired by her time at Tuskegee Institute, Wright built the school in the face of extraordinary opposition. Today, we know it as Vor-heez University.
+One important example stands right here in Denmark, South Carolina: Vor-heez. Its history begins with Elizabeth Evelyn Wright, a young Black educator who founded the Denmark Industrial School in 1897. Inspired by her time at tuss-KEE-gee Institute, Wright built the school in the face of extraordinary opposition. Today, we know it as Vor-heez University.
 
-And in 1936, Vor-heez became the home of South Carolina’s Opportunity School for Black men and women—fifteen years after the first school opened at tuh-MASS-ee.
+Beginning in 1934, Vor-heez became one of the locations for South Carolina’s Opportunity School programs for Black adults. These programs continued there through 1937. They followed an earlier program established at Seneca Institute in 1931.
 
-Miss Gray worked within the segregated system of her time, while also advocating for broader educational opportunities, including for Black South Carolinians. We should recognize both the work she accomplished and the limitations of the system in which she worked. History isn’t always comfortable—but it deserves to be told honestly.
+Dr. Gray worked within the segregated system of her time, while also advocating for broader educational opportunities, including for Black South Carolinians. We should recognize both the work she accomplished and the limitations of the system in which she worked. History isn’t always comfortable—but it deserves to be told honestly.
 
 Now, let’s return to the story of the school that would eventually find a permanent home.
 
 6. 1947: From Barracks to Classrooms
+
 Look around, and imagine this place as it once was.
 
-During the Second World War, the Columbia Army Air Base was a bustling military installation, spread across acres of land outside Columbia. Then the war ended. Operations moved on, leaving behind a vast property and hundreds of empty buildings.
+During the Second World War, the Columbia Army Air Base was a bustling military installation, spread across acres of land outside Columbia. Then the war ended. Operations moved on, leaving behind a vast property and empty buildings.
 
-And Miss Gray saw something familiar: an opportunity where others saw empty space. She had spent decades turning unused schoolhouses into classrooms; now she had the chance to do it on a much larger scale.
+And Dr. Gray saw something familiar: an opportunity where others saw empty space. She had spent decades turning unused schoolhouses into classrooms; now she had the chance to do it on a much larger scale.
 
-With state support, arrangements were made to establish a permanent, year-round Opportunity School on a slice of the former air base. The state acquired the property, and the first session at the new location began on January 2, 1947.
+In 1946, the General Assembly appropriated sixty-five thousand dollars to establish a permanent, year-round Opportunity School. The first session at the new location began on January 2, 1947, and later that year, in September, the state received the Columbia Air Base property for joint use by the Opportunity School and the South Carolina Trade School.
 
 No more moving from one borrowed college campus to another. The Opportunity School finally had a home of its own.
 
-Miss Gray was now in her sixties, with decades of work already behind her. Yet she continued directing the school for another ten years. The campus around us today grew directly from that decision to turn a former military base into a place of learning.
+Dr. Gray was now in her sixties, with decades of work already behind her. Yet she continued directing the school for another ten years. The campus around us today grew directly from that decision to turn part of the former Columbia Army Air Base into a place of learning.
 
 7. 1957–1984: A Lifetime of Service
-In 1957, Miss Gray retired from the Opportunity School—though retirement, it seems, wasn’t something she was particularly interested in.
+
+In 1957, Dr. Gray retired from the Opportunity School—though retirement, it seems, wasn’t something she was particularly interested in.
 
 She kept serving her community and advocating for people who needed a voice, including organizing the South Carolina Federation on Aging to improve the lives and representation of older South Carolinians. Her commitment to public service never really ended.
 
@@ -125,16 +132,17 @@ Now, look at the pencils. One for every year of her life. One hundred years.
 
 Wil Lou Gray was born on August 29, 1883, and died on March 10, 1984, in Columbia. By the time of her passing, historical accounts note that more than 26,000 students had come through the Opportunity School.
 
-Think about that. It began with seventeen women in the mountains of oh-COH-nee County, and it grew into an institution that touched the lives of thousands.
+Think about that. It began with a small group of students in the mountains of oh-COH-nee County, and it grew into an institution that touched the lives of thousands.
 
 But the story wasn’t finished. The school continued to change as South Carolina changed. Let’s take a look at the campus.
 
 8. The Campus: A Place for Second Chances
+
 Here we are—the Wil Lou Gray Opportunity School campus in West Columbia.
 
-What began as a small summer program has grown into a permanent residential institution. Some of the original military buildings from the Columbia Army Air Base were adapted for classrooms, and over time, the school built new facilities of its own.
+What began as a small summer program has grown into a permanent residential institution. Some of the original military buildings from the Columbia Army Air Base were adapted for educational use, and over time, the school built new facilities of its own.
 
-As the decades passed, the mission evolved, too. Beginning in the late 1960s, the school increasingly focused on young people who needed an alternative path to finishing their education and preparing for adult life.
+As the decades passed, the school’s mission continued to evolve. Its work gradually shifted toward helping young people who needed an alternative path to completing their education and preparing for adult life. In 1998, the school adopted a quasi-military model through a partnership with the South Carolina National Guard Youth ChalleNGe program.
 
 Take a look around the grounds. There are classrooms, dormitories, recreational spaces, and shops for hands-on learning. Notice the one thing that hasn’t changed: students still come here to live and learn together. The residential spirit that began at tuh-MASS-ee remains at the heart of the school’s identity.
 
@@ -143,19 +151,20 @@ The buildings may be different. The students may be different. But the idea behi
 And that brings us to the school today.
 
 9. Today: The Mission Goes On
+
 Welcome to the present day—3300 West Campus Road, West Columbia, South Carolina.
 
-More than a century has passed since Miss Gray opened her first Opportunity School. The mission has evolved, but the belief behind it remains the same: a person’s educational journey shouldn’t end just because the traditional path didn’t work.
+More than a century has passed since Dr. Gray opened her first Opportunity School. The mission has evolved, but the belief behind it remains the same: a person’s educational journey shouldn’t end just because the traditional path didn’t work.
 
-Today, the school serves young people—generally ages sixteen to nineteen—in a structured residential program lasting about twelve to fourteen weeks. Students live on campus, work toward their G. E. D., and build academic, leadership, and personal skills, including participation in Army Junior R. O. T. C. and pre-vocational programs.
+Today, the school serves young people—generally ages sixteen to nineteen—in a structured, 14-week residential program. Students live on campus, work toward their G. E. D., and build academic, leadership, and personal skills, including participation in Army Junior R. O. T. C. and pre-vocational programs.
 
-And the school keeps building bridges beyond its own campus. In 2026, Wil Lou Gray launched a transitional program in partnership with Denmark Technical College and Midlands Technical College—giving graduates access to career certifications, job readiness training, and preparation for independent living.
+And the school keeps building bridges beyond its own campus. In 2026, Wil Lou Gray launched a new transitional program in partnership with Denmark Technical College and Midlands Technical College. Designed for students who complete the initial 14-week residential program, this additional six-to-eight-week experience provides career certification opportunities, job readiness training, and preparation for independent living.
 
 Crucially, the core residential program provides tuition, room, board, and books at no cost to students, with only certain administrative and personal expenses applying.
 
 So, after more than a hundred years, what does the name Opportunity School really mean?
 
-Perhaps it means that a difficult beginning doesn’t have to decide the ending. Perhaps it means education isn’t reserved for a single age or background. Or perhaps it’s simply the lesson Miss Wil Lou Gray wanted everyone to carry with them: there is always something more to learn.
+Perhaps it means that a difficult beginning doesn’t have to decide the ending. Perhaps it means education isn’t reserved for a single age or background. Or perhaps it’s simply the lesson Dr. Wil Lou Gray wanted everyone to carry with them: there is always something more to learn.
 
 [PAUSE: 1.5 seconds]
 

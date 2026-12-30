@@ -165,6 +165,7 @@ card = mat('pencil cards', files=cards(), size=1, rough=.6)
 for i, (a, t, y) in enumerate(MARKS):   # cards lean in brass slides along the front edge
     u = {0: Y(1) - .055, 32: Y(32) + .035, 37: Y(37) - .045, 100: Y(100) + .055}.get(a, Y(a)); hw, hh = .080, .064; x0, z = rx - .115, th + .006; lean = .022; q = [(x0, u + hw, z), (x0, u - hw, z), (x0 + lean, u - hw, z + hh), (x0 + lean, u + hw, z + hh)]; U0, V0_ = i % 2 * .5, 1 - (i // 2) * 204 / 1024; dv = 204 / 1024
     obj('card', q, [(0, 1, 2, 3)], card, uvs=[(U0, V0_ - dv), (U0 + .5, V0_ - dv), (U0 + .5, V0_), (U0, V0_)], coll='vx'); box((x0 - .006, u - hw - .004, th), (x0 + .010, u + hw + .004, th + .010), brass, .002, 1)
+for a, *_ in MARKS: u = {0: Y(1) - .055, 32: Y(32) + .035, 37: Y(37) - .045, 100: Y(100) + .055}.get(a, Y(a)); anchor(f'age{a}', (rx - .104, u, th + .038), (-1, 0, 0), .16, .13, view=(rx - .56, u, 1.12), to=(rx - .10, u, .815), hit=(.12, .17, .17))   # every card can be opened
 solid(cx - .28, cy - tl / 2 - .03, H, cy + tl / 2 + .03); anchor('pencils', (rx, cy, th + .14), (-1, 0, 0), 3.7, .3, view=(rx - 2.25, cy + .4, 1.45), to=(rx, cy, .84), hit=(.6, .6, 3.9))
 framed('statehouse', 'stateThen', 'R', cy, 1.92, black, leafm, w=1.38, border=.11, profile=[(0, 0), (0, .022), (.004, .026), (.022, .026), (.026, .022), (.026, 0)])
 

@@ -59,7 +59,7 @@ def card(a, b, bg, i):   # words from js/content.js
         y += .06 * k
         for l in wrap(d, b, font('sans', .105 * k), w - .18 * k): d.text((.10 * k, y), l, font=font('sans', .105 * k), fill=C('#3a3632')); y += .135 * k
     return go
-CARDS = [('12 to 14 weeks', 'on campus, each session', '#fbf6e8'), ('GED', 'the goal for the classroom', '#f4d98a'), ('Army JROTC', 'uniforms and leadership', '#d7e6df'), ('Building and automotive', 'hands-on trades', '#fbf6e8'), ('Forklift and OSHA 10', 'safety courses', '#f0c9b8'), ('Next step', 'technical college links', '#d9e2f0')]
+CARDS = [('14 weeks', 'on campus, each session', '#fbf6e8'), ('GED', 'the goal for the classroom', '#f4d98a'), ('Army JROTC', 'uniforms and leadership', '#d7e6df'), ('Building and automotive', 'hands-on trades', '#fbf6e8'), ('Forklift and OSHA 10', 'safety courses', '#f0c9b8'), ('Next step', 'technical college links', '#d9e2f0')]
 for i, (a, b, c) in enumerate(CARDS): S.add(f'card{i}', 480, 356, card(a, b, c, i))
 def poster_order(d, w, h, im):
     im.paste(C('#f6f1e2'), (0, 0, w, h)); d.rectangle((0, 0, w, h * .16), fill=C('#2f5a4c')); d.text((w / 2, h * .082), 'Order of operations', font=font('besley', h * .062), fill=C('#fbf6e8'), anchor='mm')

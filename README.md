@@ -2,7 +2,7 @@
 
 A walk-through museum in the browser about Dr. Wil Lou Gray (1883–1984) and the school she founded, the Wil Lou Gray
 Opportunity School in West Columbia, South Carolina. Nine period rooms follow the story from her childhood parlor in Laurens
-to a classroom today. A narrator in the style of a 1940s broadcast guides the tour, and old photographs dissolve into present ones.
+to a classroom today. A narrator guides the tour, and old photographs dissolve into present ones.
 
 This is an independent tribute. It is not an official site of the school.
 
@@ -61,15 +61,16 @@ roughly 10 to 20 minutes on four processor cores. Materials, skies and furniture
 
 ## Narration and sound
 
-The script is `tools/narration.json`. `tools/make_audio.py` speaks it with a computer voice, adds original music and radio-style
-sound, and writes the captions to `js/cues.js`. `tools/make_ambience.py` makes the background sound of each room from scratch.
-No recording of a real performer is used or imitated.
+The narration was written and recorded for the school: `docs/tour-script.md` is the script, `assets/audio/ROOM.mp3` are the recordings,
+evened out in loudness. `js/cues.js` holds the second at which each caption starts; the `shots` of each room in `js/content.js` name the
+exhibit the camera turns to with each caption. `tools/make_ambience.py` makes the background sound of each room from scratch. The music
+between the rooms comes from records issued between 1905 and 1920, listed in `assets/audio/music/credits.json`.
 
 ## Credits and rights
 
 - Photographs: credited one by one in the museum and in `js/photos.js`. The portrait and campus picture from the school's website
   are used with the school's permission.
 - Room materials, skies and scanned furniture: [Poly Haven](https://polyhaven.com), CC0.
-- Voice: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0. 3D: [three.js](https://threejs.org), MIT.
+- 3D: [three.js](https://threejs.org), MIT.
 - The rooms are reconstructions of typical places of their time. They don't copy documented interiors.
 - Sources for the history are listed in the museum and in `js/content.js`.
