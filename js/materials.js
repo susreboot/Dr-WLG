@@ -94,7 +94,7 @@ if ( uLamp.w > 0. ) { // a gallery lamp turned up over the open photograph: full
 irradiance += baked * PI;
 #ifndef BK_GLASS
 if ( uSun.w > 0. ) { // the glint of the sun. Only sunlit spots are this much brighter than the rest of the room, so the bake tells where it falls.
-  float nl = saturate( dot( wN, uSun.xyz ) ), nv = saturate( dot( wN, wV ) ) + 1e-4, al = max( material.roughness * material.roughness, .02 ); vec3 h = normalize( uSun.xyz + wV ), direct = max( day - uMean.x * 6., 0. );
+  float nl = saturate( dot( wN, uSun.xyz ) ), nv = saturate( dot( wN, wV ) ) + 1e-4, al = max( material.roughness * material.roughness, .02 ); vec3 h = normalize( uSun.xyz + wV ), direct = day * max( 1. - uMean.x * 6. / max( max( day.r, max( day.g, day.b ) ), 1e-4 ), 0. ) * ( 1. - .85 * smoothstep( .6, .95, material.roughness ) ); // scaled, not subtracted, or warm light would lose its blue; wool and plaster hardly glint
   reflectedLight.directSpecular += min( direct * PI * D_GGX( al, saturate( dot( wN, h ) ) ) * V_GGX_SmithCorrelated( al, nl, nv ) * F_Schlick( material.specularColorBlended, material.specularF90, saturate( dot( wV, h ) ) ), vec3( 30. ) ) * smoothstep( 0., .1, nl ) * uGloss;
 }
 #endif
@@ -125,6 +125,9 @@ if ( uSun.w > 0. ) { // the glint of the sun. Only sunlit spots are this much br
       vec3 m = textureLod( uMirror, u, lod ).rgb * 2. + textureLod( uMirror, u + e, lod ).rgb + textureLod( uMirror, u - e, lod ).rgb + textureLod( uMirror, u + vec2( e.x, - e.y ), lod ).rgb + textureLod( uMirror, u + vec2( - e.x, e.y ), lod ).rgb;
       env = mix( env, min( m / 6., vec3( 40. ) ), uMirrorOn * ( 1. - smoothstep( .16, .42, ro ) ) );
     }
+  #endif
+  #ifdef BK_PICTURE
+    float graze = 1. - saturate( dot( wN, wV ) ); env *= .1 + 2.6 * smoothstep( .45, .95, graze ); // from in front good picture glass is not seen, only from the side
   #endif
   radiance += env * uGloss;
 }
@@ -171,11 +174,12 @@ export function bake(m, kind, room, own = {}, { flame = false, mirrored = false,
 }
 
 /** Dissolve between a historic and a present-day photograph, spreading from the centre in soft grains. */
-export function dissolve(m, a, b, frame) {
-  const aspect = t => t.image.width / t.image.height, u = { pB: { value: b || a }, mixv: { value: 0 }, ra: { value: aspect(a) / frame }, rb: { value: aspect(b || a) / frame } }, before = m.onBeforeCompile;
-  m.map = a; m.customProgramCacheKey = () => 'picture'; m.onBeforeCompile = s => {
+export function dissolve(m, a, b, w, h) {
+  const frame = w / h;
+  const aspect = t => t.image.width / t.image.height, u = { pB: { value: b || a }, mixv: { value: 0 }, ra: { value: aspect(a) / frame }, rb: { value: aspect(b || a) / frame }, size: { value: new THREE.Vector2(w, h) } }, before = m.onBeforeCompile;
+  m.map = a; m.defines.BK_PICTURE = ''; m.customProgramCacheKey = () => 'picture'; m.onBeforeCompile = s => {
     before(s); Object.assign(s.uniforms, u);
-    s.fragmentShader = `uniform sampler2D pB; uniform float mixv, ra, rb;
+    s.fragmentShader = `uniform sampler2D pB; uniform float mixv, ra, rb; uniform vec2 size;
       float hs( vec2 p ) { return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); }
       float ns( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3. - 2. * f ); return mix( mix( hs( i ), hs( i + vec2( 1, 0 ) ), f.x ), mix( hs( i + vec2( 0, 1 ) ), hs( i + vec2( 1, 1 ) ), f.x ), f.y ); }
       vec2 cover( vec2 u, float r ) { vec2 c = u - .5; if ( r > 1. ) c.x /= r; else c.y *= r; return c + .5; }
@@ -184,7 +188,9 @@ export function dissolve(m, a, b, frame) {
         float l = dot( baked, vec3( .2126, .7152, .0722 ) ) + 1e-5, least = uLampLight.y * .42; baked = mix( baked / l, uLampLight / uLampLight.y, .62 ) * ( l < least ? least * pow( l / least, .3 ) : l ); }
       irradiance += baked * PI;`).replace('#include <map_fragment>', `
       { vec2 u = vMapUv; float g = ns( u * 5. ) * .5 + ns( u * 17. ) * .3 + ns( u * 60. ) * .2, e = distance( u, vec2( .5 ) ) * .55 + g * .5, k = smoothstep( e - .09, e + .09, mixv * 1.15 - .09 );
-        vec3 c = mix( texture2D( map, cover( u, ra ) ).rgb, texture2D( pB, cover( u, rb ) ).rgb, k ); c += vec3( 1., .72, .38 ) * k * ( 1. - k ) * step( .001, mixv ) * step( mixv, .999 ); diffuseColor.rgb = c; }`);
+        vec3 c = mix( texture2D( map, cover( u, ra ), -.45 ).rgb, texture2D( pB, cover( u, rb ), -.45 ).rgb, k ); c += vec3( 1., .72, .38 ) * k * ( 1. - k ) * step( .001, mixv ) * step( mixv, .999 );
+        vec4 rim = vec4( u.x, 1. - u.x, 1. - u.y, u.y ) * size.xxyy, sh = exp( - rim * rim / 1.8e-5 ) * vec4( .3, .3, .48, .16 ); // the mount stands a few millimetres in front and throws a fine shadow, most of it from above
+        diffuseColor.rgb = c * ( 1. - sh.x ) * ( 1. - sh.y ) * ( 1. - sh.z ) * ( 1. - sh.w ); }`);
   };
   return u.mixv;
 }
