@@ -107,6 +107,7 @@ def bake_verts(o, samples, layer):
     for _ in range(12):
         if not bad.any(): break
         ok = ~bad[B]; w = np.bincount(A[ok], minlength=k); s = np.column_stack([np.bincount(A[ok], q[B[ok], j], k) for j in range(3)]); f = bad & (w > 0); q[f] = s[f] / w[f, None] * .8; bad &= ~f
+    if (bad & hid).any(): q[bad & hid] = np.percentile(q[~hid], 25, axis=0)   # whole faces out of doors, such as the ends of logs in a corner: nobody to borrow from, so plain indoor shade
     w = np.maximum(np.bincount(A, minlength=k), 1)[:, None]
     for _ in range(3): q = q * .5 + .5 * np.column_stack([np.bincount(A, q[B, j], k) for j in range(3)]) / w   # neighbours on the same smooth surface even out the grain
     say('traced', layer, 'on', k, 'points of', o.name, 'mean', q.mean()); return q[inv]
