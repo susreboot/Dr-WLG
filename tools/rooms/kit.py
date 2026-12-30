@@ -127,7 +127,7 @@ def sweep(path, profile, material, up=(0, 0, 1), closed=False, side=1, coll='vx'
         for j in range(k - 1):
             q = [i * k + j, j2 * k + j, j2 * k + j + 1, i * k + j + 1]; t = [(run, lens[j]), (run + ln, lens[j]), (run + ln, lens[j + 1]), (run, lens[j + 1])]
             if side < 0: q.reverse(); t.reverse()
-            faces.append(q); uv += [((o0 + c) / size, r / size) if grain == 'u' else ((o0 + c) / size, r / size)[::-1] for r, c in t]
+            faces.append(q); uv += [((o0 + c) / size, r / size) if grain == 'v' else ((o0 + c) / size, r / size)[::-1] for r, c in t]   # the grain runs along the moulding
         run += ln + .37
     # turn the surface outwards: away from the wall if the profile climbs it, otherwise away from what it lies on
     ds, du = profile[-1][0] - profile[0][0], profile[-1][1] - profile[0][1]; tot = V((0, 0, 0))
@@ -314,7 +314,7 @@ def framed(id_, key, side, u, z, frame, matboard, h=None, w=None, border=.06, of
         k = .0045; p = [V(q) + n * .0165 for e, d in ((b, 1), (k, 1)) for q in rect(side, u - w / 2 - e, u + w / 2 + e, z - h / 2 - e, z + h / 2 + e, off)]; o = obj('mount', p, [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)], matboard)
         moulding(side, u - w / 2, u + w / 2, z - h / 2, z + h / 2, [(0, .0118), (k, .0165)], mat('mount core', color=(.84, .82, .76), rough=.9), off=off, outside=True)
     if o.data.polygons[0].normal.dot(n) < 0: o.data.flip_normals()
-    boxuv(o); photo(key, [V(q) + n * .0105 for q in rect(side, u - w / 2, u + w / 2, z - h / 2, z + h / 2, off)], n); c = V({'L': (-H + off, u, z), 'R': (H - off, u, z), 'B': (u, L - off, z), 'F': (u, -L + off, z)}[side]) + n * .01; anchor(id_, c, n, w, h); return True
+    boxuv(o); o['bake'] = 'vx'; o['fine'] = .05; photo(key, [V(q) + n * .0105 for q in rect(side, u - w / 2, u + w / 2, z - h / 2, z + h / 2, off)], n); c = V({'L': (-H + off, u, z), 'R': (H - off, u, z), 'B': (u, L - off, z), 'F': (u, -L + off, z)}[side]) + n * .01; anchor(id_, c, n, w, h); return True
 
 # ---------- finishing ----------
 def _tidy():

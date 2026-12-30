@@ -238,6 +238,8 @@ scan('potted_plant_01', (-H - .06, 2.52, z0 + .002), .4, .42, 3500)
 framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'wright', 'B', pcx, 1.99, ebony, leafm, h=.92, border=.07)   # the founder's place: over the piano, facing the room
 
 for o in bpy.data.objects:
+    if o.name.startswith('mount'): o['bake'] = 'vx'; o['fine'] = .05   # a mount this narrow comes out blotchy in the light map
+for o in bpy.data.objects:
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'dark trim': .28, 'radiator paint': .26, 'ebony': .22, 'table oak': .20, 'painted_wooden_chair_02': .34, 'book cloth': .2, 'book cloth red': .2, 'book cloth green': .2, 'book cloth blue': .2}.get(o.data.materials[0].name, .14)
 room['stand'] = {'p': [.05, 3.75], 'yaw': 0}
 V0 = {'enter': ((.0, -4.35, 1.62), (-.1, 1, 1.42), 76), 'table': ((tx + 2.15, ty - 1.35, 1.62), (tx + .05, ty + .02, .82), 52), 'piano': ((-.9, 2.2, 1.55), (-2.7, 4.8, 1.0), 58), 'board': ((-.2, .6, 1.6), (3.0, 4.8, 1.45), 62), 'back': ((-.5, 4.2, 1.62), (.4, -4.8, 1.4), 74), 'photo': ((1.6, 1.25, 1.75), (4.2, 1.25, 1.9), 50)}
