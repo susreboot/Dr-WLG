@@ -50,10 +50,10 @@ def chalkboard():
     return sheet('chalkboard3', 1024, 520, draw)
 def letters():
     def draw(im, d):
-        W, H = im.size; im.paste((30, 33, 31), (0, 0, W, H)); f = ImageFont.truetype(SCRIPT, int(H * .40)); n = 26
+        W, H = im.size; im.paste((30, 33, 31), (0, 0, W, H)); f = ImageFont.truetype(SCRIPT, int(H * .30)); n = 26
         for i in range(n): x = W * (i + .5) / n; s = chr(65 + i) + chr(97 + i); d.text((x, H * .50), s, font=f, fill=(240, 233, 210), anchor='mm'); d.line([(W * i / n, 0), (W * i / n, H)], fill=(62, 62, 56), width=2)
         for y in (.27, .73): d.line([(0, H * y), (W, H * y)], fill=(120, 116, 100), width=1)
-    return sheet('letters3', 2048, 128, draw)
+    return sheet('letters4', 2048, 128, draw)
 def dial():
     def draw(im, d):
         S = im.size[0]; g = np.random.default_rng(2); a = np.array((226, 214, 184), np.float32) * (1 + ornament.noise(S, S, 4, g, 5)[..., None] * .22); im.paste(Image.fromarray(a.clip(0, 255).astype(np.uint8))); c = S / 2; k = (28, 24, 20)
@@ -250,7 +250,8 @@ def build():
     sky('kloppenheim_02', .22, turn=rad(180), view_exposure=.55, tint=(.42, .60, 1)); sun((.78, -.48, -.52), .6, (.42, .60, 1), .6, .5)
     wallm = mat('painted boards', files=painted_boards("painted boards2"), size=3.6, res=2048, nscale=1.2); dado = wallm; ceil = mat('ceiling pine', 'wooden_planks', 1.7, (.80, .62, .42), 1, grain='u', nscale=1.2)
     trimm = mat('trim paint', 'white_planks_clean', 1.1, (.36, .385, .30), .8, nscale=.25); floor = mat('pine floor', 'wood_floor_worn', 1.75, (.44, .41, .38), .95, grain='u', res=2048, nscale=1.3); pine = mat('old pine', 'wood_table_worn', 1.3, (.95, .85, .72), .85, grain='u', nscale=.8); desk = mat('school desk wood', 'wood_table_worn', .9, (1.05, .92, .80), .72, grain='u', nscale=.7); oak = mat('dark oak', 'lacquered_cherry_wood', 1.2, (2.0, 1.55, 1.2), .7, grain='u', nscale=.6)
-    glass = mat('window glass', color=(.95, .97, .96), rough=.02, glass=True); m['pipe'] = mat('stove pipe', 'rusty_metal_02', .9, (.055, .05, .048), .75, metal=0, nscale=.4); ember = mat('ember', color=(.05, .02, .01), rough=.9, emissive=(1.7, .27, .03)); stone = mat('slate', color=(.030, .032, .034), rough=.55); wool = mat('dark wool', 'poly_wool_herringbone', .30, (.16, .15, .15), 1); brown = mat('brown wool', 'poly_wool_herringbone', .30, (.36, .22, .13), 1); shawl = mat('plaid shawl', 'fabric_pattern_07', .34, (.62, .34, .28), 1, thin=.05); felt = mat('felt', color=(.045, .036, .03), rough=.95); straw = mat('straw', 'hessian_230', .16, (1.25, 1.1, .72), 1, nscale=.8); bark = mat('bark', 'pine_bark', .4, (.6, .52, .46), 1); cleft = mat('split wood', 'raw_plank_wall', .8, (.72, .58, .42), 1, grain='u'); enamel = mat('enamel', color=(.70, .70, .66), rough=.18)
+    import nightschool_things as T_; glass = mat('window glass', color=(.95, .97, .96), rough=.02, glass=True); m['pipe'] = mat('stove pipe', 'rusty_metal_02', .9, (.055, .05, .048), .75, metal=0, nscale=.4); ember = mat('ember', color=(.05, .02, .01), rough=.9, emissive=(1.7, .27, .03)); stone = mat('slate', color=(.030, .032, .034), rough=.55); m['felthat'] = mat('grey felt', 'poly_wool_herringbone', .2, (.30, .25, .20), 1, nscale=.3); wool = mat('dark wool', 'poly_wool_herringbone', .30, (.16, .15, .15), 1, thin=.01); brown = mat('brown wool', 'poly_wool_herringbone', .30, (.36, .22, .13), 1, thin=.01); m['shawl2'] = shawl = mat('shawl', files=T_.plaid(), size=.30, rough=1, thin=.05, res=512); m['band'] = felt = mat('felt', color=(.045, .036, .03), rough=.95); m['straw'] = straw = mat('straw', 'hessian_230', .16, (1.25, 1.1, .72), 1, nscale=.8); bark = mat('bark', 'pine_bark', .4, (.6, .52, .46), 1); m['cleft'] = cleft = mat('split wood', 'raw_plank_wall', .8, (.72, .58, .42), 1, grain='u'); enamel = mat('enamel', color=(.70, .70, .66), rough=.18)
+    m.update(pine=pine, oak=oak, stone=stone); T_.stuff(m)
     # shell: matchboarded walls over a darker dado, one plank ceiling
     ww, z0, z1 = .98, .92, 2.98; wy = (-2.95, .0, 2.95); WH = .86; door = (-DOOR_W / 2, DOOR_W / 2, 0, DOOR_H); holes = {s: [window(s, y, ww, z0, z1, trimm, glass, cols=3, rows=2, deep=.17) for y in wy] for s in 'LR'}
     slab(0, floor, along=1); slab(T, ceil, up=False, along=0)
@@ -273,10 +274,13 @@ def build():
     sweep(ring8(cr, L), [(0, 0), (0, .075), (-.012, .085), (-.045, .08), (-.052, .065), (-.054, .04)], oak, up=(0, -1, 0), closed=True, side=1); dl = mat('clock dial', files=dial(), size=1, rough=.5); r_ = .172; n = 40; v = [(r_ * math.cos(math.tau * i / n), L - .042, cz + r_ * math.sin(math.tau * i / n)) for i in range(n)]; obj('dial', v, [tuple(range(n))], dl, uvs=[(.5 + .5 * math.cos(math.tau * i / n), .5 + .5 * math.sin(math.tau * i / n)) for i in range(n)], coll='lm')
     bz = lathe([(.170, 0), (.176, .010), (.168, .014), (.163, .004)], m['brass'], seg=40); bz.matrix_basis = Matrix.Translation((0, L - .044, cz)) @ Matrix.Rotation(rad(90), 4, 'X'); bar((-.088, L - .07, 2.55), (.088, L, 2.72), oak, .008, 2); bar((-.062, L - .073, 2.575), (.062, L - .069, 2.70), felt, 0); pd = lathe([(0, 0), (.026, .001), (.022, .006), (0, .008)], m['brass'], seg=20); pd.matrix_basis = Matrix.Translation((0, L - .074, 2.62)) @ Matrix.Rotation(rad(90), 4, 'X')
     # photograph of a one-room school, over the model
-    framed('rural', 'oneRoom', 'B', 2.15, 2.0, oak, mat('mount board', 'white_plaster_02', .8, (1.15, 1.08, .92), 1, nscale=.15), w=1.02, border=.055)
+    board_ = mat('mount board', 'white_plaster_02', .8, (1.15, 1.08, .92), 1, nscale=.15); framed('rural', 'nightschoolPupils', 'B', 2.15, 2.0, oak, board_, w=1.06, border=.055)
+    # who came, and where: photographs between the windows, the county map behind the teacher, the newspaper that carried the news
+    framed('quitting', 'nightschoolHome', 'L', -1.64, 1.82, oak, board_, w=.94, border=.055); framed('millhands', 'nightschoolMill', 'L', 1.64, 1.82, oak, board_, w=.96, border=.055)
+    framed('farmwork', 'nightschoolField', 'R', 4.16, 1.96, oak, board_, w=.86, border=.05); framed('report', 'nightschoolPaper', 'R', -1.66, 1.80, oak, board_, h=1.0, border=.04); T_.wall_map('county', 'nightschoolMap', 'L', 4.12, 1.90, .98, m)
     # wall lamps between the windows
-    for s, y in (('L', -1.48), ('L', 1.48), ('R', -1.48)): bracket_lamp(m, s, y, 1.72, 15)
-    bracket_lamp(m, 'F', -1.05, 1.75, 12)
+    for s, y in (('L', -.80), ('L', .80), ('R', -.82)): bracket_lamp(m, s, y, 1.72, 15)
+    bracket_lamp(m, 'F', -1.05, 1.75, 14); bracket_lamp(m, 'F', 1.02, 1.75, 13)
     # stove on its zinc
     sx, sy = 2.42, 1.48; bar((sx - .62, sy - .52, .0), (sx + .5, sy + .52, .006), m['pipe'], .002); potbelly(m, ember, (sx, sy, .006), math.pi, 2.86, H - sx, 1, 17); solid(sx - .45, sy - .4, H, sy + .4)
     # split wood in a box by the wall
@@ -291,33 +295,38 @@ def build():
     for ci, (cx, rr) in enumerate(((-1.36, rows), (-2.72, rows), (1.36, rows[:5]), (2.72, rows[:3]))):
         for ri, ry in enumerate(rr):
             jx, jy = R.uniform(-.015, .015), R.uniform(-.02, .02); desk_copy(m, desk, cx + jx, ry + jy, (ci, ri) in ((0, 4), (2, 0), (3, 1), (1, 4)), R.uniform(-.012, .012)); top = lambda dx, dy: (cx + jx + dx, ry + jy + dy, .757 + dy * .0998)
-            for dx in (-.25, .25):
-                q = R.random()
-                if (ci, ri, dx) in lampheld: continue
-                if q < .42: s = top(dx, -.03); slate(*s, R.uniform(-.25, .25), pine, stone); w = lathe([(0, 0), (.0025, .006), (.0025, .11), (0, .11)], stone, seg=6); w.matrix_basis = Matrix.Translation((s[0] + .03, s[1] - .02, s[2] + .009)) @ Matrix.Rotation(rad(5.7), 4, 'X') @ Matrix.Rotation(R.random() * 3, 4, 'Z') @ Matrix.Rotation(rad(90), 4, 'Y')
-                elif q < .62:
-                    b = open_book(m, 0, 0, 0, 0, .8, 13, R.randrange(4)); s = top(dx, -.02); M = Matrix.Translation(s) @ Matrix.Rotation(rad(5.7), 4, 'X') @ Matrix.Rotation(R.uniform(-.2, .2), 4, 'Z')
-                    for z_ in b: z_.matrix_basis = M @ z_.matrix_basis
-                elif q < .80: s = top(dx, .0); [setattr(z_, 'matrix_basis', Matrix.Translation(s) @ Matrix.Rotation(rad(5.7), 4, 'X') @ Matrix.Rotation(R.uniform(-.4, .4), 4, 'Z') @ z_.matrix_basis) for z_ in shut_book(m, 0, 0, 0, .125, .18, .022, 0, R.randrange(4))]
+            on_desk(T_, m, ci, ri, lambda dx, dy, t=0: Matrix.Translation(top(dx, dy)) @ T_.TILT @ Matrix.Rotation(t, 4, 'Z'), k); k += 1
             for i in range(R.randrange(3)): shut_book(m, cx + R.uniform(-.3, .3), ry + .02, .589, .13, .18, R.uniform(.016, .03), R.uniform(-.2, .2) + rad(90), R.randrange(4))
     for x0, x1, y1 in ((-3.25, -.84, 1.32), (.84, 1.90, 1.32), (1.9, 3.25, -.40)): solid(x0, -2.98, x1, y1)
-    for x, y in ((-1.36 + .30, -1.01), (1.36 - .28, -.14), (-2.72 - .1, .73)): oil_lamp(m, x, y + .06, .765, .92, 13, size=.042, glassfont=True)
+    for x, y in ((-1.36 + .30, -1.01), (1.36 - .28, -.14), (-2.72 - .1, .73), (1.36 - .02, -2.75)): oil_lamp(m, x, y + .06, .765, .92, 13, size=.042, glassfont=True)
     anchor('class', (-1.36, -.6, .8), (1, 0, 0), 1.2, .8, view=(.35, -2.65, 1.5), to=(-1.75, .1, .72), hit=(2.6, 1.0, 4.2))
     # teacher's table and chair
-    tx, ty = -2.05, 3.55; scan('small_wooden_table_01', (tx, ty, 0), 0, 1.436, None, tint=(.72, .56, .44)); solid(tx - .75, ty - .45, tx + .75, ty + .95); return_table(m, tx, ty); scan('painted_wooden_chair_02', (tx - .98, ty + .30, 0), rad(180 + 52), 1, 7000, tint=(.42, .25, .15))
+    tx, ty = -2.05, 3.55; scan('small_wooden_table_01', (tx, ty, 0), 0, 1.436, None, tint=(.72, .56, .44)); solid(tx - .75, ty - .45, tx + .75, ty + .95); return_table(m, tx, ty); scan('painted_wooden_chair_02', (tx + .97, ty + .30, 0), rad(180 - 48), 1, 7000, tint=(.42, .25, .15))
     # model schoolhouse on a table under the photograph
-    white = mat('white paint', 'white_planks_clean', .5, (1.15, 1.12, 1.02), .8, nscale=.2); sh = mat('shingles', 'rough_wood', .16, (.62, .52, .42), 1, grain='v'); lit = mat('lit windows', color=(.9, .6, .3), rough=.4, emissive=(5.5, 2.5, .62)); earth = mat('model ground', 'brown_mud_leaves_01', .5, (.75, .72, .55), 1); brick = mat('model brick', 'red_brick_03', .3, (.9, .8, .75), 1)
+    Y0 = -L; white = mat('white paint', 'white_planks_clean', .5, (1.15, 1.12, 1.02), .8, nscale=.2); sh = mat('shingles', 'rough_wood', .16, (.62, .52, .42), 1, grain='v'); lit = mat('lit windows', color=(.9, .6, .3), rough=.4, emissive=(5.5, 2.5, .62)); earth = mat('model ground', 'brown_mud_leaves_01', .5, (.75, .72, .55), 1); brick = mat('model brick', 'red_brick_03', .3, (.9, .8, .75), 1)
     mx, my = 2.3, 4.12; tiny_school(m, white, sh, lit, earth, brick, (mx, my, .79), rad(28), .98)
     bar((mx - .56, my - .44, .73), (mx + .56, my + .44, .762), pine, .006, 0); bar((mx - .50, my - .38, .63), (mx + .50, my + .38, .73), pine, .003, 0)
     for a in (-1, 1):
         for b in (-1, 1): bar((mx + a * .47 - .03, my + b * .35 - .03, 0), (mx + a * .47 + .03, my + b * .35 + .03, .64), pine, .005, 2)
     solid(mx - .6, my - .5, mx + .6, L)
+    # the stereopticon that drew the first audience, on a table of its own
+    T_.table(m, 2.48, 3.28, -.12, .60); sl = T_.stereopticon((2.92, .36, .74), rad(148), m); T_.slide_box(Matrix.Translation((2.80, .03, .74)) @ Matrix.Rotation(rad(12), 4, 'Z'), m, sl); solid(2.44, -.16, 3.32, .64); oil_lamp(m, 3.13, .0, .74, .86, 10, size=.04)
+    anchor('stereopticon', (2.88, .24, .90), (-.8, -.6, 0), .8, .5, view=(2.02, -.62, 1.36), to=(2.88, .26, .86), hit=(.85, .5, .75))
+    # by the stove: tools, kindling; mud from the door up the aisle
+    T_.stove_tools(m, 3.38, .98, H); T_.kindling((2.62, 2.30, 0), rad(78), m)
+    for i in range(13): T_.boot_print(.13 * (-1) ** i + .10 * math.sin(i * .5) + (.0 if i < 9 else .035 * (i - 9)), -4.55 + i * .36, rad(-4 + 6 * math.sin(i * 1.7)), (-1) ** i, m['mud'], i)
+    for i in range(5): T_.boot_print(-.62 - i * .30, -4.05 + .11 * (-1) ** i - .05 * i, rad(80 + 5 * math.sin(i * 2)), (-1) ** i, m['mud'], 40 + i)
+    # dinner pails on a shelf over the water bench
+    bar((1.28, Y0, 1.700), (2.72, Y0 + .24, 1.722), pine, .004, 0)
+    for x in (1.45, 2.55): bar((x - .012, Y0, 1.50), (x + .012, Y0 + .022, 1.70), pine, .002, 2); tube([(x, Y0 + .012, 1.515), (x, Y0 + .10, 1.60), (x, Y0 + .20, 1.698)], .009, m['iron'], 6)
+    for x, y, t, kd, k_, mt in ((1.42, .12, .4, 0, 1, 'tin'), (1.62, .11, 1.9, 1, 1.05, 'cedar'), (1.86, .125, -.3, 0, .92, 'tin'), (2.20, .11, .9, 1, 1, 'tin'), (2.40, .13, 2.2, 0, 1.06, 'black'), (2.60, .10, .1, 1, .95, 'tin')): T_.pail((x, Y0 + y, 1.722), m, t, k_, kd, mt)
     anchor('model', (mx, my, 1.0), (-.45, -.9, 0), .95, .75, view=(1.15, 2.72, 1.42), to=(mx, my, 1.0), hit=(1.0, .75, 1.0)); bracket_lamp(m, 'B', .90 + .20, 1.62, 13)
     # coats and hats by the entry, water bench on the other side
     pegs(m, pine, 'F', -3.3, -1.45, 1.72, 7); at = lambda i: -3.3 + 1.85 * (i + .5) / 7; Y = -L
-    coat('F', at(0), 1.70, wool, 1.05, .21, 3); coat('F', at(2), 1.70, brown, .92, .20, 8); coat('F', at(3), 1.69, shawl, .74, .17, 5, sleeves=False); coat('F', at(5), 1.70, wool, .98, .21, 11, collar=felt)
-    for i, mt, s in ((1, straw, 1), (4, felt, 2), (6, straw, 4)): hat(mt, felt, (at(i), Y + .075, 1.665), rad(90), rad(78), seed=s, brim=.085 if mt is straw else .06)
-    scan('Lantern_01', (-3.2, Y + .30, 0), .5, 1, 3600)
+    T_.hung_coat(at(0), 1.735, wool, m, .96, .222, 5); T_.hung_coat(at(2), 1.735, brown, m, .86, .22, 8, .54, button='oak'); coat('F', at(4), 1.69, shawl, .74, .17, 5, sleeves=False); T_.hung_coat(at(6), 1.735, wool, m, .90, .225, 11)
+    for i, mt, s in ((1, straw, 1), (3, felt, 2), (5, straw, 4)): hat(mt, felt, (at(i), Y + .075, 1.665), rad(90), rad(78), seed=s, brim=.085 if mt is straw else .06)
+    ln_ = scan('Lantern_01', (-3.2, Y + .30, 0), .5, 1, 3000)
+    for x, y, t in ((-2.62, Y + .24, 1.7), (-.96, -1.52, .4)): again(ln_, (-3.2, Y + .30, 0), (x, y, 0), t)
     wx0, wx1 = 1.15, 2.75; bar((wx0, Y + .06, .52), (wx1, Y + .44, .552), pine, .005, 0)
     for x in (wx0 + .10, wx1 - .13): bar((x, Y + .09, 0), (x + .03, Y + .41, .52), pine, .004, 2)
     bar((wx0 + .1, Y + .235, .16), (wx1 - .1, Y + .265, .24), pine, .004, 0); solid(wx0, -L, wx1, Y + .48)
@@ -329,8 +338,28 @@ def build():
     scan("wooden_broom", (3.28, Y + .16, 0), 0, 1, 1400)
     room['stand'] = {'p': [0, 3.85], 'yaw': 0}
     thrift(sweep=.45, box=.6, tube=.3, small_wooden_table_01=.5, wooden_bucket_01=.4, Lantern_01=.4, wooden_broom=.5)
-    finish({'enter': ((0, -4.35, 1.62), (-.1, 1, 1.32), 74), 'class': ((.35, -2.65, 1.5), (-1.75, .1, .72), 62), 'model': ((1.15, 2.72, 1.42), (2.3, 4.12, 1.12), 58), 'stove': ((.2, .1, 1.5), (3.0, 1.75, 1.15), 64), 'board': ((-.2, 1.3, 1.6), (-2.3, 4.8, 1.35), 66), 'back': ((.3, 2.3, 1.6), (-.3, -4.8, 1.2), 74), 'desk': ((-.55, -1.75, 1.25), (-1.4, -.9, .7), 50)})
+    finish({'enter': ((0, -4.35, 1.62), (-.1, 1, 1.32), 74), 'class': ((.35, -2.65, 1.5), (-1.75, .1, .72), 62), 'model': ((1.15, 2.72, 1.42), (2.3, 4.12, 1.12), 58), 'stove': ((.2, .1, 1.5), (3.0, 1.75, 1.15), 64), 'board': ((-.2, 1.3, 1.6), (-2.3, 4.8, 1.35), 66), 'back': ((.3, 2.3, 1.6), (-.3, -4.8, 1.2), 74), 'desk': ((-.55, -1.75, 1.25), (-1.4, -.9, .7), 50), 'stereo': ((2.02, -.62, 1.36), (2.88, .26, .86), 52), 'near': ((-1.0, -3.05, 1.2), (-1.36, -2.5, .72), 60), 'left': ((1.2, .2, 1.6), (-3.6, .5, 1.5), 74), 'right': ((-.6, -2.4, 1.6), (3.6, -1.2, 1.4), 74), 'pails': ((1.6, -2.9, 1.6), (1.95, -4.8, 1.2), 62), 'coats': ((-1.6, -3.1, 1.5), (-2.5, -4.8, 1.1), 66), 'hat': ((-2.55, -2.45, 1.2), (-2.85, -1.9, .75), 56), 'shawl': ((-.75, -3.15, 1.35), (-1.15, -2.3, .62), 50), 'county': ((-1.85, 3.9, 1.85), (-3.6, 4.12, 1.85), 56), 'mud': ((.1, -3.2, 1.6), (0, -1.6, 0), 60)})
 lampheld = {(0, 2, .25), (2, 3, -.25), (1, 4, -.25)}
+def again(objs, was, at, turn):
+    """The same scanned piece once more, somewhere else."""
+    M = Matrix.Translation(at) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Translation(-V(was)); out = []
+    for o in objs: q = bpy.data.objects.new(o.name, o.data.copy()); bpy.context.scene.collection.objects.link(q); q.matrix_basis = M @ o.matrix_basis; [q.__setitem__(k, v) for k, v in o.items() if k in ('bake', 'fine')]; out.append(q)
+    return out
+def on_desk(T, m, ci, ri, P, k):
+    """A carved top for every desk, and what its two pupils left there: no two alike. P(dx, dy, turn) is a place on the sloping top."""
+    top = T.cell('desktop', (1.012, .392), m['tops'][k // 2 % 2], 0, k % 2, 1, 2, 1, None, .11)
+    if k % 3 == 1:
+        for l in top.data.uv_layers['uv'].data: l.uv.x = 1 - l.uv.x
+    T.put([top], P(0, 0) @ Matrix.Translation((0, 0, .0008))); S = lambda n, dx, t=.0, dy=-.05: (T.slate(P(dx, dy, t), m, n), T.stick(P(dx + .045, dy - .02, .9 + t) @ Matrix.Translation((0, 0, .0075)), m, 'slate')); N = lambda n, dx, t=0, dy=-.05: T.paper(P(dx, dy, t), m, n, seed=k + n); book = lambda dx, c, t=.1, dy=0: T.put(shut_book(m, 0, 0, 0, .125, .18, .022, 0, c), P(dx, dy, t)); pen = lambda dx, dy, t, q='pencil', ln=.15: T.stick(P(dx, dy, t), m, q, ln)
+    things = {(0, 0): lambda: (S(1, -.25, .08), pen(.10, .115, .03), book(.31, 2, -.2)), (0, 1): lambda: (S(3, -.24, -.07), N(0, .25, .06), pen(.36, -.04, .8, 'pen'), T.ink_bottle(P(.12, .10), m)), (0, 2): lambda: (T.primer(P(-.24, -.04, .06), m, 0), T.spectacles(P(-.02, -.09, .5), m)),
+        (0, 3): lambda: (N(1, -.24, -.10), pen(-.09, -.03, 1.1, 'pen'), T.ink_bottle(P(-.05, .11), m), S(0, .27, .12)), (0, 4): lambda: (book(-.28, 0, .2), pen(.2, .02, .4)), (1, 0): lambda: (T.primer(P(.24, -.04, -.08), m, 1), S(5, -.24, -.12)), (1, 1): lambda: (S(4, .24, .06), pen(-.05, .06, .5)),
+        (1, 2): lambda: (N(0, .22, -.05), pen(.05, -.02, 1.3, 'pen'), book(-.26, 1, -.1)), (1, 3): lambda: (S(2, .23, -.05), pen(-.2, .1, .1)), (1, 4): lambda: (T.primer(P(.22, -.03, .1), m, 3),),
+        (2, 0): lambda: (hat(m['felthat'], m['band'], (0, 0, 0), 0, 0, seed=3, brim=.055), S(2, -.25, .10)), (2, 1): lambda: (S(0, -.26, -.06), T.primer(P(.24, -.04, .05), m, 2)), (2, 2): lambda: (N(0, -.25, .08), pen(-.11, -.05, .9, 'pen'), T.ink_bottle(P(-.40, .09), m), S(4, .26, -.10)), (2, 3): lambda: (T.primer(P(.24, -.04, -.04), m, 1), pen(.42, -.02, 1.2)), (2, 4): lambda: (S(1, .25, .14), book(-.24, 2, .3)),
+        (3, 0): lambda: (N(1, -.24, .05), pen(-.08, -.06, 1.0), S(3, .22, .07)), (3, 1): lambda: (S(5, -.26, .2), book(.26, 0, .1)), (3, 2): lambda: (T.primer(P(-.24, -.03, .08), m, 3), pen(.12, .03, -.4), book(.31, 1, -.15))}
+    new = things[(ci, ri)]()
+    if (ci, ri) == (2, 0): T.put(new[0], P(.25, -.01, .4) @ Matrix.Translation((0, 0, .006)))
+    if (ci, ri) == (1, 1): T.put(hat(m['straw'], m['band'], (0, 0, 0), 0, 0, seed=5, brim=.085), P(-.27, -.02, -.5) @ Matrix.Translation((0, 0, .006)))
+    if (ci, ri) == (0, 0): a = P(0, 0).translation; T.draped(Matrix.Translation((a.x, a.y, 0)) @ Matrix.Translation((.20, 0, 0)), m['shawl2'], [((-.75, .285, .40), (.35, .315, .815))], .60, .92)
 def return_table(m, tx, ty):
     z = .765; oil_lamp(m, tx - .42, ty + .06, z, 1.05, 17, size=.045); open_book(m, tx + .05, ty + .02, z, math.pi + .1, 1, 15, 1)
     for i, (w, d, h, a) in enumerate(((.15, .22, .034, .1), (.14, .20, .026, -.12), (.125, .185, .03, .2))): shut_book(m, tx + .45, ty + .03, z + (0, .034, .06)[i], w, d, h, a, i)
