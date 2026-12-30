@@ -39,63 +39,6 @@
   "strength": 1.0
  },
  "anchors": {
-  "pencils": {
-   "p": [
-    3.25,
-    0.92,
-    -0.12
-   ],
-   "n": [
-    -1.0,
-    0.0,
-    -0.0
-   ],
-   "w": 3.7,
-   "h": 0.3,
-   "view": {
-    "from": [
-     1.0,
-     1.45,
-     -0.52
-    ],
-    "to": [
-     3.25,
-     0.84,
-     -0.12
-    ]
-   },
-   "hit": [
-    0.6,
-    0.6,
-    3.9
-   ]
-  },
-  "statehouse": {
-   "p": [
-    3.49,
-    1.92,
-    -0.12
-   ],
-   "n": [
-    -1.0,
-    0.0,
-    -0.0
-   ],
-   "w": 1.38,
-   "h": 0.876,
-   "view": {
-    "from": [
-     1.277,
-     1.92,
-     -0.12
-    ],
-    "to": [
-     3.49,
-     1.92,
-     -0.12
-    ]
-   }
-  },
   "age0": {
    "p": [
     3.146,
@@ -131,7 +74,7 @@
    "p": [
     3.146,
     0.818,
-    -1.6347
+    -1.6348
    ],
    "n": [
     -1.0,
@@ -317,7 +260,7 @@
    "p": [
     3.146,
     0.818,
-    0.7012
+    0.7013
    ],
    "n": [
     -1.0,
@@ -348,7 +291,7 @@
    "p": [
     3.146,
     0.818,
-    1.3217
+    1.3218
    ],
    "n": [
     -1.0,
@@ -379,7 +322,7 @@
    "p": [
     3.146,
     0.818,
-    1.6318
+    1.6317
    ],
    "n": [
     -1.0,
@@ -404,6 +347,203 @@
     0.12,
     0.17,
     0.17
+   ]
+  },
+  "pencils": {
+   "p": [
+    3.25,
+    0.92,
+    -0.12
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 3.7,
+   "h": 0.3,
+   "view": {
+    "from": [
+     1.0,
+     1.45,
+     -0.52
+    ],
+    "to": [
+     3.25,
+     0.84,
+     -0.12
+    ]
+   },
+   "hit": [
+    0.6,
+    0.6,
+    3.9
+   ]
+  },
+  "statehouse": {
+   "p": [
+    3.49,
+    1.92,
+    -0.12
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.38,
+   "h": 0.9602,
+   "view": {
+    "from": [
+     1.277,
+     1.92,
+     -0.12
+    ],
+    "to": [
+     3.49,
+     1.92,
+     -0.12
+    ]
+   }
+  },
+  "chamber60": {
+   "p": [
+    3.49,
+    1.86,
+    -1.74
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.8,
+   "h": 0.5551,
+   "view": {
+    "from": [
+     2.06,
+     1.86,
+     -1.74
+    ],
+    "to": [
+     3.49,
+     1.86,
+     -1.74
+    ]
+   }
+  },
+  "lobby60": {
+   "p": [
+    3.49,
+    1.86,
+    1.46
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.66,
+   "h": 0.5714,
+   "view": {
+    "from": [
+     2.249,
+     1.86,
+     1.46
+    ],
+    "to": [
+     3.49,
+     1.86,
+     1.46
+    ]
+   }
+  },
+  "depot79": {
+   "p": [
+    -1.86,
+    1.8,
+    -3.99
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 0.4652,
+   "h": 0.7,
+   "view": {
+    "from": [
+     -1.86,
+     1.8,
+     -2.695
+    ],
+    "to": [
+     -1.86,
+     1.8,
+     -3.99
+    ]
+   }
+  },
+  "tv59": {
+   "p": [
+    -2.6257,
+    0.66,
+    -3.1361
+   ],
+   "n": [
+    0.6428,
+    0.0,
+    0.766
+   ],
+   "w": 0.66,
+   "h": 0.56,
+   "view": {
+    "from": [
+     -1.758,
+     1.16,
+     -2.102
+    ],
+    "to": [
+     -2.6257,
+     0.66,
+     -3.1361
+    ]
+   },
+   "hit": [
+    0.7,
+    0.62,
+    0.3
+   ]
+  },
+  "desk57": {
+   "p": [
+    2.44,
+    0.888,
+    3.39
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 1.9,
+   "h": 0.3,
+   "view": {
+    "from": [
+     2.02,
+     1.66,
+     1.74
+    ],
+    "to": [
+     2.46,
+     0.98,
+     3.44
+    ]
+   },
+   "hit": [
+    1.95,
+    0.36,
+    0.9
    ]
   }
  },
@@ -473,6 +613,36 @@
    3.02,
    3.44,
    3.96
+  ],
+  [
+   1.05,
+   3.59,
+   1.35,
+   3.89
+  ],
+  [
+   -2.17,
+   2.71,
+   -1.87,
+   3.01
+  ],
+  [
+   -2.21,
+   -1.73,
+   -1.99,
+   -1.51
+  ],
+  [
+   -3.14,
+   -1.88,
+   -2.7,
+   -1.44
+  ],
+  [
+   2.89,
+   -2.86,
+   3.41,
+   -2.34
   ],
   [
    -3.463,
@@ -772,6 +942,58 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
+  "pencil lacquer": {
+   "d": "century-pencil-lacquer_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.3,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pencil cedar": {
+   "d": "century-pencil-cedar_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pencil lead": {
+   "color": [
+    0.045,
+    0.045,
+    0.048
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pencil ferrule": {
+   "color": [
+    0.66,
+    0.54,
+    0.3
+   ],
+   "rough": 0.3,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "eraser rubber": {
+   "color": [
+    0.56,
+    0.22,
+    0.185
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "pencil paint": {
    "color": [
     0.66,
@@ -792,34 +1014,25 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
-  "pencil wood": {
-   "color": [
-    0.62,
-    0.44,
-    0.26
-   ],
-   "rough": 0.8,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "pencil lead": {
-   "color": [
-    0.05,
-    0.05,
-    0.052
-   ],
-   "rough": 0.4,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "pencil cards": {
-   "d": "century-pencil-cards_d.webp",
+  "placard stock": {
+   "d": "century-placard-stock_d.webp",
+   "n": "century-placard-stock_n.webp",
    "color": [
     1,
     1,
     1
    ],
-   "rough": 0.6,
+   "rough": 0.82,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "card edge": {
+   "color": [
+    0.78,
+    0.72,
+    0.58
+   ],
+   "rough": 0.9,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -832,6 +1045,34 @@
    "rough": 0.9,
    "metal": 0.0,
    "normalScale": 1.0
+  },
+  "walnut frame": {
+   "d": "walnut_veneer_1k_d.webp",
+   "n": "walnut_veneer_1k_n.webp",
+   "r": "walnut_veneer_1k_r.webp",
+   "color": [
+    0.62,
+    0.46,
+    0.36
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "normalScale": 0.5
+  },
+  "strip bulb": {
+   "color": [
+    0.8,
+    0.7,
+    0.5
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    5,
+    3.7,
+    2.0
+   ]
   },
   "modern_arm_chair_01_legs": {
    "r": "modern_arm_chair_01_legs_arm.webp",
@@ -890,7 +1131,7 @@
     0.055,
     0.05
    ],
-   "rough": 0.07,
+   "rough": 0.36,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -903,6 +1144,17 @@
     1
    ],
    "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book backs": {
+   "d": "century-book-backs_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.85,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -936,9 +1188,9 @@
    "r": "painted_wooden_chair_01_arm.webp",
    "n": "painted_wooden_chair_01_nor_gl.webp",
    "color": [
-    0.5,
-    0.33,
-    0.18
+    0.3,
+    0.185,
+    0.1
    ],
    "rough": 1.0,
    "metal": 1.0,
@@ -980,6 +1232,17 @@
    "metal": 0.0,
    "normalScale": 0.25
   },
+  "key tops": {
+   "d": "century-key-tops_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "desk_lamp_arm_01": {
    "r": "desk_lamp_arm_01_arm.webp",
    "n": "desk_lamp_arm_01_nor_gl.webp",
@@ -1002,6 +1265,193 @@
    ],
    "rough": 1.0,
    "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "kraft paper": {
+   "color": [
+    0.52,
+    0.36,
+    0.19
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "grey herringbone": {
+   "d": "poly_wool_herringbone_1k_d.webp",
+   "n": "poly_wool_herringbone_1k_n.webp",
+   "r": "poly_wool_herringbone_1k_r.webp",
+   "color": [
+    0.62,
+    0.6,
+    0.56
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "blanket wool": {
+   "d": "century-blanket-wool_d.webp",
+   "n": "century-blanket-wool_n.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "round_spectacles": {
+   "d": "round_spectacles_diff.webp",
+   "r": "round_spectacles_arm.webp",
+   "n": "round_spectacles_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "round_spectacles_glass": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "vintage_stapler_grey": {
+   "d": "vintage_stapler_diff.webp",
+   "r": "vintage_stapler_arm.webp",
+   "n": "vintage_stapler_nor_gl.webp",
+   "color": [
+    0.1,
+    0.1,
+    0.095
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "basket enamel": {
+   "d": "painted_plaster_wall_1k_d.webp",
+   "n": "painted_plaster_wall_1k_n.webp",
+   "r": "painted_plaster_wall_1k_r.webp",
+   "color": [
+    0.2,
+    0.3,
+    0.24
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 0.2
+  },
+  "curtain weave": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    1.75,
+    1.18,
+    0.52
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "amber glass": {
+   "color": [
+    0.3,
+    0.12,
+    0.025
+   ],
+   "rough": 0.08,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "newsprint": {
+   "d": "century-newsprint_d.webp",
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "record sleeves": {
+   "d": "century-record-sleeves_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "player leatherette": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.62,
+    0.86,
+    0.86
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 0.6
+  },
+  "record vinyl": {
+   "color": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rough": 0.22,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "umbrella cloth": {
+   "color": [
+    0.022,
+    0.024,
+    0.032
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "hat felt": {
+   "color": [
+    0.085,
+    0.07,
+    0.055
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "thermostat": {
+   "color": [
+    0.42,
+    0.34,
+    0.2
+   ],
+   "rough": 0.35,
+   "metal": 0.6,
    "normalScale": 1.0
   },
   "potted_plant_02_leaves": {
@@ -1044,6 +1494,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 9.00477,
+ "lightScale": 9.07249,
  "flameScale": 1
 }
