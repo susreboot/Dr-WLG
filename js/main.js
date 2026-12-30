@@ -143,6 +143,7 @@ async function start() {
     $('p-act').replaceChildren(...(parts.length ? e.part ? [step(at < parts.length - 1 ? 'Next placard' : 'Back to the first', parts[(at + 1) % parts.length])] : [step('Read the first placard', parts[0])] : []), ...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; if (e.board) $('name').value = e.typed || ''; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
   }
   function close(back = true) { if (!openEx) return; openEx = null; panel.hidden = true; body.remove('open'); shiftGoal = 0; if (back) fly(poseRoom(roomIx)); marks(); }
+  new ResizeObserver(() => document.documentElement.style.setProperty('--more', (innerWidth < 860 ? 0 : Math.max(0, $('chips').offsetHeight - 48)) + 'px')).observe($('chips')); // room for a second row of buttons
   $('p-close').onclick = () => { close(); };
   dial.oninput = () => { if (openEx?.mix) { openEx.mix.value = +dial.value; openEx.touch = 1; } };
 
