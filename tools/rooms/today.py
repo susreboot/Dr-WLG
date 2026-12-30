@@ -92,6 +92,8 @@ chalk = mat('chalkboard', files=black_art(), size=2.6, rough=1, res=2048)
 # ---------- shell ----------
 wins = []; z0, z1 = .92, 2.66; DH = 1.015
 for u in (-2.45, 2.15): wins.append(glazing('L', u, 4.05, z0, z1, alu, glass, 4, (1.42,), fat=.045)[0])
+for o in bpy.data.objects:   # sun on one edge and shade on the next: too much for light at the corners, so the window bars get a place on the light map
+    if o.type == 'MESH' and o.data.materials and o.data.materials[0] == alu: o['bake'] = 'lm'
 plate(0, floor, up=True); plate(T, tiles); door = (-DOOR_W / 2, DOOR_W / 2, 0, DOOR_H)
 for s_, h_ in (('R', ()), ('F', (door,)), ('B', ()), ('L', wins)): wall(s_, green, 0, DH, h_); wall(s_, cream, DH, None, h_)
 trim([(0, 0), (.022, 0), (.012, .003), (.006, .010), (.0045, .022), (.0045, .097), (.003, .10), (0, .10)], dark, 0); trim([(0, 0), (.02, 0), (.022, -.003), (.022, -.02), (.003, -.02), (0, -.02)], enamel, T, doors=False)
@@ -143,6 +145,7 @@ for i, x in enumerate((-1.5, -1.38, .15, .82, .93)): tube([(x, L - .055 + .006 *
 def letters(text, side, u, z, size, material, depth=.018, off=.010):
     c = bpy.data.curves.new('letters', 'FONT'); c.font = bpy.data.fonts.load(f'{ROOT}/assets/fonts/{FONTS["besley"]}.woff2', check_existing=True); c.body = text; c.size = size; c.extrude = depth / 2; c.resolution_u = 2; c.align_x = 'CENTER'; c.space_character = 1.03
     o = bpy.data.objects.new('letters', c); bpy.context.scene.collection.objects.link(o); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = bpy.data.objects.new('letters', me); bpy.context.scene.collection.objects.link(o); me.materials.clear(); me.materials.append(material); [me.uv_layers.remove(q) for q in list(me.uv_layers)]; me.transform(Matrix.Translation((0, 0, depth / 2)))
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -.5], context='FACES'); bm.to_mesh(me); bm.free()   # nobody sees the back, and without it the bake cannot take one side for the other
     n_ = V(INTO[side]); r = V((0, 0, 1)).cross(n_); B_ = Matrix((r, V((0, 0, 1)), n_)).transposed().to_4x4(); base = {'L': (-H, u, z), 'R': (H, u, z), 'B': (u, L, z), 'F': (u, -L, z)}[side]; o.matrix_basis = Matrix.Translation(V(base) + n_ * off) @ B_; o['bake'] = 'vx'; o['fine'] = .3; boxuv(o); return o
 letters('Why stop learning?', 'B', 0, 2.40, .40, forest)
 clock((3.65, L - .002, 2.50), (0, -1, 0), dark, S, 'dial', .155, 8, 20, dark)
@@ -217,7 +220,9 @@ def G(name, p, t=0, s=1, n=1500, lay=None):
         if q['bake'] == 'vx': q.data.materials.clear(); q.data.materials.append(m)
     if lay: r = Matrix.Rotation(math.pi / 2, 4, lay); [setattr(q, 'matrix_basis', r @ q.matrix_basis) for q in o]; bpy.context.view_layer.update(); z = min((q.matrix_basis @ v.co).z for q in o for v in q.data.vertices); move(o, (0, 0, -z))
     return move(o, p, t)
-G('watering_can_metal_01', (SX + .01, -.42, SZ), 1.75, .92, 2600); G('trowel_01', (SX + .03, .78, SZ), .5, 1, 1100); G('garden_gloves_01', (SX, 1.08, SZ), 1.3, .95, 1700)
+can = G('watering_can_metal_01', (SX + .01, -.42, SZ), 1.75, .92, 2600)
+for q in can: bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0); print('can: open edges', sum(len(e.link_faces) != 2 for e in bm.edges), 'volume', bm.calc_volume(signed=True)); bm.to_mesh(q.data); bm.free()
+G('trowel_01', (SX + .03, .78, SZ), .5, 1, 1100); G('garden_gloves_01', (SX, 1.08, SZ), 1.3, .95, 1700)
 move(bookrow(-.32, .30, 0, COL, page, seed=31, depth=.18), (-H + .30, .15, SZ), math.pi / 2)
 def pile(x, y, z, seed, n=3, t=0):
     g = random.Random(seed)
