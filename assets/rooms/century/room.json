@@ -82,7 +82,7 @@
     -0.0
    ],
    "w": 1.38,
-   "h": 0.9746,
+   "h": 0.876,
    "view": {
     "from": [
      1.277,
@@ -513,6 +513,16 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "modern_arm_chair_01_legs": {
    "r": "modern_arm_chair_01_legs_arm.webp",
    "n": "modern_arm_chair_01_legs_nor_gl.webp",
@@ -724,6 +734,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 9.00972,
+ "lightScale": 9.00477,
  "flameScale": 1
 }
