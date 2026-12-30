@@ -56,6 +56,14 @@ def preserves(name, S=256):
     for i in range(46):
         x, y, rx, ry, t = g.uniform(0, S), g.uniform(0, S), g.uniform(24, 38), g.uniform(18, 28), g.uniform(0, 3.1); dx, dy = (xx - x + S / 2) % S - S / 2, (yy - y + S / 2) % S - S / 2; u, v = dx * math.cos(t) + dy * math.sin(t), dy * math.cos(t) - dx * math.sin(t); d = np.hypot(u / rx, v / ry); a = np.where(d < 1, (.55 + .45 * np.sqrt(np.clip(1 - d ** 2, 0, 1))) * g.uniform(.82, 1.0) * (1 - .10 * np.exp(-(d / .25) ** 2)), a)
     a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32); Image.fromarray(np.dstack([a] * 3).clip(0, 255).astype(np.uint8)).save(p['d']); return p
+def meal(name, S=512):
+    """Wheat flour seen close: matte, faintly creamy, fine grain with soft clots and hollows."""
+    p = {k: f'{ART}/{name}_{k}.png' for k in 'dn'}
+    if all(os.path.exists(q) for q in p.values()): return p
+    g = np.random.default_rng(12); a, b, c = ornament.noise(S, S, 110, g, 2), ornament.noise(S, S, 26, g, 4), ornament.noise(S, S, 5, g, 3); h = np.maximum(0, b * 2.2) ** 1.4 * 5 + a * 2.6 + c * 4; lit = (np.roll(h, 3, 1) - np.roll(h, -2, 1)) * .6 + (np.roll(h, 3, 0) - np.roll(h, -2, 0)) * .8; sh = np.tanh(lit * .10) * .30
+    for _ in range(150):   # crumbs and small lumps with their shadow side
+        x, y, r = g.uniform(0, S), g.uniform(0, S), g.uniform(2.5, 9); yy, xx = np.mgrid[0:S, 0:S]; dx, dy = (xx - x + S / 2) % S - S / 2, (yy - y + S / 2) % S - S / 2; q = np.hypot(dx, dy * 1.15) / r; sh = np.where(q < 1, .04 - .24 * (dx + dy) / r / 1.4 * q, sh - .30 * np.exp(-((dx - r * .7) ** 2 + (dy - r * .7) ** 2) / (r * .8) ** 2) * (q >= 1))
+    t = 1 + (h - h.mean()) * .012 + sh; d = np.array((222, 209, 184), np.float32) * t[..., None]; Image.fromarray(d.clip(0, 255).astype(np.uint8)).save(p['d']); ornament.relief(h, .42).save(p['n']); return p
 def sums(name):
     """A slate with a pupil's sums in chalk."""
     def paint(im):
@@ -164,14 +172,28 @@ def barrel(stave, hoop, inside, flour, tin, x, y, h=.72, r=.225, belly=.045, n=1
         c = len(v)
         for k in range(K + 1): a = a0 + (a1 - a0) * k / K; q = R_(h) + jut; v += [((q - .001) * math.cos(a), (q - .001) * math.sin(a), top), ((q - .013) * math.cos(a), (q - .013) * math.sin(a), top - .002)]; uv += [(du, k * .02 / size), (du + .013 / size, k * .02 / size)]
         f += [(c + 2 * k, c + 2 * k + 2, c + 2 * k + 3, c + 2 * k + 1) for k in range(K)]; o.append(obj('stave', v, f, stave, True, [(uv[q] if grain == 'u' else uv[q][::-1]) for F in f for q in F], 'vx')); o[-1].data.set_sharp_from_angle(angle=rad(40))
-    o.append(lathe([(R_(h) - .012, h - .001), (R_(h * .85) - .012, h * .85), (R_(h * .62) - .012, h * .62)], inside, seg=36)); o.append(lathe([(0, .012), (R_(.012) - .002, .012)], inside, seg=24)); o[-2].data.flip_normals()
+    o.append(lathe([(R_(h) - .012, h - .002), (R_(h * .85) - .012, h * .85), (R_(h * .62) - .012, h * .62), (R_(h * .62) - .004, h * .62), (R_(h * .85) - .004, h * .85), (R_(h) - .004, h - .002), (R_(h) - .012, h - .002)], inside, seg=36))   # a closed ring: the baker knows its front; o.append(lathe([(0, .012), (R_(.012) - .002, .012)], inside, seg=24))
     for z0 in (.012, .065, .118, h * .5 - .075, h * .5 + .045, h - .148, h - .095, h - .042):
         k = 1 if z0 < h / 2 else -1; o.append(lathe([(R_(z0) - .001, z0), (R_(z0) + .007, z0 + .003), (R_(z0 + .014) + .009, z0 + .015), (R_(z0 + .028) + .007, z0 + .026), (R_(z0 + .03) - .001, z0 + .029)], hoop, seg=40)); a = g.random() * 6.3; q = R_(z0 + .015) + .008; p = bar((q - .004, -.035, z0 + .001), (q + .006, .035, z0 + .028), hoop, .003, 1); put([p], Matrix.Rotation(a, 4, 'Z')); o.append(p)
-    lvl = h * .86; ph = [g.random() * 6 for _ in range(4)]; rr = R_(lvl) - .013
-    def heap(a, t): b, q = a * math.tau, t; X, Y = q * math.cos(b), q * math.sin(b); hole = math.exp(-(((X - .30) / .34) ** 2 + ((Y + .15) / .30) ** 2)); return X * rr, Y * rr, lvl + .055 * (1 - q * q) + .010 * math.sin(X * 5 + ph[0]) * math.cos(Y * 6 + ph[1]) + .004 * math.sin(X * 17 + ph[2]) * math.sin(Y * 15 + ph[3]) - .032 * hole
-    fl = sheet('flour', heap, 44, 14, flour, lambda a, t: (t * math.cos(a * math.tau) * rr, t * math.sin(a * math.tau) * rr)); fl.data.flip_normals() if fl.data.polygons[-1].normal.z < 0 else None; fl['fine'] = .035; o.append(fl)
-    sc = [sheet('scoop', lambda a, t: (.13 * t - .02 * t * (abs(a * 2 - 1) < .3), .042 * math.cos(math.pi * (a * 1.24 - .12)), -.042 * math.sin(math.pi * (a * 1.24 - .12))), 16, 6, tin, lambda a, t: (a * .12, t * .13)), sheet('back', lambda a, t: (0, .042 * t * math.cos(a * math.tau), .042 * t * math.sin(a * math.tau) if math.sin(a * math.tau) < .35 else .042 * t * .35), 20, 2, tin, lambda a, t: (a * .1, t * .04)), rope([(0, 0, 0), (-.05, 0, .003), (-.095, 0, .006)], .009, tin, 10)]
-    put(sc, Matrix.Translation((.045, -.055, lvl + .062)) @ Matrix.Rotation(rad(205), 4, 'Z') @ Matrix.Rotation(rad(24), 4, 'Y')); return put(o + sc, Matrix.Translation((x, y, 0)))
+    lvl = h * .86; ph = [g.random() * 6 for _ in range(6)]; rr = R_(lvl) - .013; tn = -.95; ca, sa = math.cos(tn), math.sin(tn); X0, Y0 = .02, -.01
+    def top_(X, Y):   # settled flour: a low mound, a trough where the scoop went through, the ridge it pushed up, raked lines, small slides
+        q = math.hypot(X, Y) / rr; u, w = (X - X0) * ca + (Y - Y0) * sa, -(X - X0) * sa + (Y - Y0) * ca; z = .030 * (1 - q * q) + .0022 * math.sin(X * 15 + ph[0]) * math.cos(Y * 17 + ph[1]); run = ease((u + .13) / .06) * ease((.15 - u) / .05); d = abs(w) / .056; z -= .025 * run * max(0, 1 - d ** 2.4) if d < 1 else 0; z += .013 * run * math.exp(-((abs(w) - .066) / .013) ** 2) * (1 + .2 * math.sin(u * 34 + ph[4])); z += .012 * math.exp(-((u + .155) / .022) ** 2 - (w / .055) ** 2)
+        return lvl + z - .012 * max(0, q - .9) * 10
+    N = 44; v, f, uv, at = [], [], [], {}; s_ = MATS[flour.name][0]
+    for j_ in range(N + 1):
+        for i_ in range(N + 1):
+            a, b = i_ / N * 2 - 1, j_ / N * 2 - 1; X, Y = a * math.sqrt(1 - b * b / 2) * rr, b * math.sqrt(1 - a * a / 2) * rr; v.append((X, Y, top_(X, Y))); uv.append((X / s_, Y / s_))
+    f = [(j_ * (N + 1) + i_, j_ * (N + 1) + i_ + 1, (j_ + 1) * (N + 1) + i_ + 1, (j_ + 1) * (N + 1) + i_) for j_ in range(N) for i_ in range(N)]; fl = obj('flour', v, f, flour, True, [uv[k] for q in f for k in q], 'vx'); fl['fine'] = .05; o.append(fl)
+    def crumb(x_, y_, z_, r_):
+        n_ = 5; vv = [(x_ + r_ * g.uniform(.7, 1.2) * math.cos(k / n_ * math.tau), y_ + r_ * g.uniform(.7, 1.2) * math.sin(k / n_ * math.tau), z_) for k in range(n_)] + [(x_ + r_ * .2, y_, z_ + r_ * g.uniform(.3, .5))]; c_ = obj('crumb', vv, [(k, (k + 1) % n_, n_) for k in range(n_)], flour, True, coll='vx'); boxuv(c_); o.append(c_)
+    for _ in range(34): t = g.uniform(-.12, .14); e = g.choice((-1, 1)) * g.gauss(.070, .012); X, Y = X0 + t * ca - e * sa, Y0 + t * sa + e * ca; crumb(X, Y, top_(X, Y) - .0008, g.uniform(.0018, .0050)) if math.hypot(X, Y) < rr * .95 else None
+    for _ in range(22): a = g.gauss(.6, .9); q = R_(h) - g.uniform(.002, .011); crumb(q * math.cos(a), q * math.sin(a), h + .0006, g.uniform(.0012, .0034))   # spilt along the rim
+    def shell(a, t, k=1): b = math.pi * (a * 1.16 - .08); r_ = (.040 - .002 * math.cos(math.pi * t)) * k; return .150 * t * (1 - .16 * abs(a * 2 - 1) ** 2 * t), r_ * math.cos(b), .040 - r_ * math.sin(b)
+    sc = [sheet('scoop', lambda a, t: shell(a, t), 20, 9, tin, lambda a, t: (a * .12, t * .15)), sheet('scoop', lambda a, t: (lambda p: (p[0], p[1], p[2]))(shell(a, t, .955)), 20, 9, tin, lambda a, t: (a * .12, t * .15)), sheet('back', lambda a, t: (0, .038 * t * math.cos(math.pi * (a * 1.16 - .08)), .040 - .038 * t * math.sin(math.pi * (a * 1.16 - .08))), 18, 3, tin, lambda a, t: (a * .1, t * .04))]
+    sc[1].data.flip_normals(); rim_ = [shell(a, 1) for a in [k / 16 for k in range(17)]]; sc += [rope(rim_, .0013, tin, 5, ref=(1, 0, 0)), rope([(.001, 0, .032), (-.02, 0, .034), (-.06, 0, .038), (-.105, 0, .040)], .0085, tin, 10), lathe([(0, -.011), (.010, -.009), (.0125, 0), (.010, .009), (0, .011)], tin, (-.112, 0, .040), 14)]
+    sc.append(sheet('load', lambda a, t: ((lambda x_: (x_, (a * 2 - 1) * .0365 * (1 - .1 * t), .024 + .012 * (1 - (a * 2 - 1) ** 2) * (1 - t * .8) + .0022 * math.sin(a * 17 + t * 9) - .012 * max(0, t - .7) / .3))(.004 + .118 * t)), 14, 12, flour, lambda a, t: (a * .08, t * .12)))
+    put(sc, Matrix.Translation((X0 - .035 * ca, Y0 - .035 * sa, lvl + .000)) @ Matrix.Rotation(tn, 4, 'Z') @ Matrix.Rotation(rad(3), 4, 'Y'))
+    return put(o + sc, Matrix.Translation((x, y, 0)))
 def barrel_head(wood, r=.222):
     """Its lid: three boards cut round, held by a batten. Lies in the xy plane."""
     o = []; w = 2 * r / 3

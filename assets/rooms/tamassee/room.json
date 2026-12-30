@@ -1080,15 +1080,17 @@
    "normalScale": 1.0,
    "double": true
   },
-  "mount core": {
+  "flour": {
+   "d": "tamassee-flour_d.webp",
+   "n": "tamassee-flour_n.webp",
    "color": [
-    0.84,
-    0.82,
-    0.76
+    0.8,
+    0.74,
+    0.63
    ],
-   "rough": 0.9,
+   "rough": 1.0,
    "metal": 0.0,
-   "normalScale": 1.0
+   "normalScale": 0.55
   },
   "hickory hoop": {
    "d": "raw_plank_wall_1k_d.webp",
@@ -1218,6 +1220,16 @@
    ],
    "rough": 1.0,
    "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
    "normalScale": 1.0
   },
   "slate": {
@@ -1443,6 +1455,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 6.99829,
- "flameScale": 1.45682
+ "lightScale": 7.04465,
+ "flameScale": 1.45634
 }
