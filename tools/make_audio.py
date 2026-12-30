@@ -11,7 +11,7 @@ Words come from tools/narration.json, one entry per caption:
   after   the pause after the line        pace   1 is as spoken, .93 is slower
 js/cues.js holds {room: {length, lines: [[start second, text], ...]}}; the opening sting is counted.
 
-The voice was designed from a written description with Qwen3-TTS VoiceDesign (Apache 2.0). tools/voice/guide.wav is that
+The voice was designed from a written description with Qwen3-TTS VoiceDesign (Apache 2.0). tools/voice/guide.flac is that
 made-up voice reading tools/voice/guide.txt; Qwen3-TTS Base reads the script in the same voice. No real person was copied.
 takes: pip install qwen-tts soundfile         pick: pip install "torch==2.7.1" speechbrain faster-whisper librosa soundfile
 mix: pip install numpy soundfile; ffmpeg.     Models are fetched from huggingface.co into MODEL_DIR the first time."""
@@ -57,7 +57,7 @@ def takes(models, work, rooms, count=2, batch=3):
     import soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
     tts = Qwen3TTSModel.from_pretrained(fetch(models, 'base'), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
-    voice = tts.create_voice_clone_prompt(ref_audio=f'{TOOLS}/voice/guide.wav', ref_text=open(f'{TOOLS}/voice/guide.txt').read().strip())
+    voice = tts.create_voice_clone_prompt(ref_audio=f'{TOOLS}/voice/guide.flac', ref_text=open(f'{TOOLS}/voice/guide.txt').read().strip())
     jobs = [(f'{work}/{room}/{i}-{t}.wav', spoken(line), t) for t in range(count) for room in rooms for i, line in enumerate(LINES[room])]
     jobs = [j for j in jobs if not os.path.exists(j[0])]
     for n in range(0, len(jobs), batch):
@@ -100,7 +100,7 @@ def pick(models, work, rooms):
     def face(x):
         e = who.encode_batch(torch.from_numpy(x)[None])[0, 0].numpy()
         return e / np.linalg.norm(e)
-    anchor = face(librosa.load(f'{TOOLS}/voice/guide.wav', sr=16000)[0])
+    anchor = face(librosa.load(f'{TOOLS}/voice/guide.flac', sr=16000)[0])
     for room in rooms:
         chosen = []
         for i, line in enumerate(LINES[room]):
@@ -116,7 +116,7 @@ def pick(models, work, rooms):
                 with torch.no_grad(): quality = float(judge(torch.from_numpy((x * 32767).astype('int16'))[None]))
                 like = float(face(x) @ anchor)
                 pace = len(spoken(line).split()) / len(x) * 16000 * 60
-                aim, spread = (125, 3.5) if line.get('calm') else (150, 5)
+                aim, spread = (140, 3.5) if line.get('calm') else (170, 5.5)
                 score = quality + 2 * like - .6 * wrong - .008 * abs(pace - aim) - .15 * abs(move - spread)
                 take = dict(take=path, score=round(score, 2), wrong=wrong, quality=round(quality, 2), like=round(like, 2), move=round(move, 1), pitch=round(float(np.median(pitch))), pace=round(pace), words=words)
                 if wrong: take['heard'] = ' '.join(w[0] for w in words)
@@ -157,7 +157,7 @@ def paced(x, line, words):
     put = {min(range(len(runs)), key=lambda r: abs(sum(runs[r]) / 2 / SR - t)): s for t, s in ask.items()} if runs else {}
     for r, (a, b) in enumerate(runs):
         if a < SR * .05 or b >= len(x) - 1: continue
-        length = put.get(r, min((b - a) / SR, .75))
+        length = put.get(r, min((b - a) / SR, .42))
         gap, mid = int(length * SR), (a + b) // 2
         keep = min(gap, b - a) // 2
         out += [x[at:a + keep], np.zeros(max(0, gap - 2 * keep))]
@@ -261,17 +261,18 @@ def mix(work, rooms):
         for line, best in zip(LINES[room], json.load(open(f'{work}/{room}.pick.json'))):
             x = paced(sf.read(best['take'])[0], line, best['words'])
             x = stretch(x / level(x) * db(-21 if line.get('calm') else -20), line.get('pace', 1), f'{work}/tmp.wav')
-            rest = np.zeros(int(SR * line.get('after', .75)))
+            rest = np.zeros(int(SR * line.get('after', .5)))
             starts.append(t / SR)
             parts += [x, rest]
             t += len(x) + len(rest)
         voice = compress(broadcast(np.concatenate(parts[:-1])))
         voice = np.tanh(voice / level(voice) * db(-19) * 2) / 2
         sting, lead = music.opening(room)
+        lead -= .3                                     # come in on the last chord
         tag = eq(music.closing(room), STUDIO) * db(-1)
         sting = eq(sting * db(np.interp(np.arange(len(sting)) / SR, [lead - .35, lead + .1], [0, -13])), STUDIO) * db(-1)
         i = int(lead * SR)
-        j = i + len(voice) + int(SR * LINES[room][-1].get('after', .75))
+        j = i + len(voice) + int(SR * LINES[room][-1].get('after', .5))
         out = np.zeros(max(j + len(tag) + SR // 4, len(sting)))
         out[:len(sting)] += sting
         out[i:i + len(voice)] += voice
