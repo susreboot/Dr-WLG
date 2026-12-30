@@ -249,7 +249,7 @@ def retint(name, c):
     else: next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (*c, 1)
 print('ARMCHAIR', [k for k in room['materials'] if 'arm_chair' in k])
 for k in [k for k in room['materials'] if 'modern_arm_chair' in k]: retint(k, (.42, .27, .16) if 'leg' in k else (.62, .30, .06))
-scan('mid_century_lounge_chair', (-1.22, -2.12, 0), math.radians(180 + 30), .96, 6500, block=True)
+scan('mid_century_lounge_chair', (-1.22, -2.12, 0), math.radians(180 + 30), .96, 5800, block=True)
 def closed(w, d, h, cover):
     b = .0022; return [box((-w / 2 + .002, -d / 2 + .003, b), (w / 2 - .004, d / 2 - .003, h - b), leafm, 0, 1), box((-w / 2, -d / 2, 0), (w / 2, d / 2, b), cover, .0008), box((-w / 2, -d / 2, h - b), (w / 2, d / 2, h), cover, .0008), box((-w / 2 - .002, -d / 2, 0), (-w / 2 + .001, d / 2, h), cover, .0008)]
 def pile(x, y, z, items):
@@ -266,7 +266,7 @@ lathe([(0, 0), (.055, 0), (.060, .008), (.070, .05), (.086, .11), (.082, .17), (
 
 # ---------- television in the far left corner ----------
 def telly():
-    o = []; w, d, h, b = .66, .46, .56, .34; screen = mat('picture tube', color=(.045, .055, .050), rough=.24); goldc = mat('grille cloth', files=cloth_maps('grille', '#6b5430', '#c9a964', seed=6), size=.08, rough=.8, res=512)
+    o = []; w, d, h, b = .66, .46, .56, .34; screen = mat('picture tube', color=(.045, .055, .050), rough=.36); goldc = mat('grille cloth', files=cloth_maps('grille', '#6b5430', '#c9a964', seed=6), size=.08, rough=.8, res=512)
     o += [box((-w / 2, -d / 2, b), (w / 2, d / 2, b + h), teak, .018, 0), box((-.20, d / 2 - .02, b + .06), (.20, d / 2 + .10, b + h - .10), black, .03)]
     for s in (-1, 1): o += taper((s * .24, -.15, b + .01), (s * .29, -.20, 0), .017, .009, teak) + taper((s * .24, .15, b + .01), (s * .29, .20, 0), .017, .009, teak)
     y = -d / 2; se = lambda a, c, z, k=56, e=.42: [(a * math.copysign(abs(math.cos(i / k * math.tau)) ** e, math.cos(i / k * math.tau)), z, c * math.copysign(abs(math.sin(i / k * math.tau)) ** e, math.sin(i / k * math.tau))) for i in range(k)]; zc = b + .335; rows = [se(.275, .200, y - .001), se(.275, .200, y - .012), se(.262, .188, y - .018), se(.248, .174, y - .010)]; k = 56
@@ -522,7 +522,7 @@ anchor('desk57', (ex, ey + .1, eh + .10), (0, 1, 0), 1.9, .30, view=(ex - .42, e
 # ---------- plants, notice board, switches ----------
 for s_, u in (('B', .98), ('F', .98)): slabw(s_, u - .036, u + .036, 0, .006, 1.16, 1.275, china, .002); slabw(s_, u - .005, u + .005, .005, .016, 1.205, 1.232, china, .001)
 for s_, u in (('B', -1.9), ('R', 3.1), ('F', 1.35)): slabw(s_, u - .036, u + .036, 0, .006, .28, .395, china, .002)
-scan('potted_plant_02', (-2.88, -3.36, 0), 1.0, 1.25, 6000, block=True); scan('potted_plant_02', (-1.16, 3.58, 0), 2.6, 1.0, 6000, block=True)
+scan('potted_plant_02', (-2.88, -3.36, 0), 1.0, 1.25, 4600, block=True); scan('potted_plant_02', (-1.16, 3.58, 0), 2.6, 1.0, 4600, block=True)
 cork = mat('cork', 'linoleum_brown', .5, (.62, .62, .58), 1); obj('cork', [W('F', x, .012, z) for x, z in ((-2.55, 1.18), (-1.05, 1.18), (-1.05, 2.08), (-2.55, 2.08))], [(0, 1, 2, 3)], cork); o = bpy.data.objects['cork']; o.data.flip_normals() if o.data.polygons[0].normal.y < 0 else None; boxuv(o); moulding('F', -2.55, -1.05, 1.18, 2.08, [(0, .010), (0, .024), (.034, .024), (.034, 0)], birch, outside=True)
 for x, z, w, h, a, m in ((-2.25, 1.72, .216, .279, .03, leafm), (-1.93, 1.78, .216, .279, -.04, leafm), (-1.62, 1.66, .28, .216, .02, manila), (-1.32, 1.80, .15, .20, -.05, leafm), (-1.95, 1.42, .13, .18, .06, manila), (-1.36, 1.44, .216, .14, .0, leafm)):
     q = box((-w / 2, -h / 2, 0), (w / 2, h / 2, .0015), m, 0, 1); q.matrix_basis = Matrix.Translation(W('F', x, .0135, z)) @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Rotation(a, 4, 'Z'); standing(lathe([(0, 0), (.003, 0), (.005, .006), (.0045, .009), (0, .010)], red if x < -1.7 else brass, seg=10), W('F', x, .015, z + h / 2 - .015), (0, 1, 0))

@@ -118,7 +118,7 @@ export const rooms = [
     wall: { mat: 'plaster', color: '#e8cf98', text: 'Celebrate Wil Lou Gray’s enduring legacy, from her advocacy for older South Carolinians to the one hundred pencils marking every year of her life.' },
     trim: '#f4eedd', floor: { mat: 'terrazzo' }, ceiling: { mat: 'plaster', color: '#f6f0e0' },
     pendants: { kind: 'globe', drop: .8, power: .75, color: '#fff0d4', at: [[-2.8, 2.6], [-2.8, -2.6], [2.8, 2.6], [2.8, -2.6]] },
-    windows: [win('L', .1, 7.2, 2.7, 4.1, { view: 'pines', cols: 5, rows: 1, sun: 1.5, power: 1.7 })], shots: [null, null, null, 'statehouse', 'statehouse', 'pencils', 'pencils', 'pencils', null, null, null],
+    windows: [win('L', .1, 7.2, 2.7, 4.1, { view: 'pines', cols: 5, rows: 1, sun: 1.5, power: 1.7 })], shots: ['age73', 'desk57', 'desk57', 'statehouse:now', 'age90', 'pencils', 'pencils', 'age100', 'age100', 'age37', null],
     things: [[P => P.armchair(0x3c6268), 5.2, 0, -4.4, -.9, 1, .8], [P => P.sideTable(), 5.9, 0, -3.5, 0, 1, .5], [P => P.bookcase(2.6, 1.5, 21), 4.1, 0, -5.83, 0, 1, 1.3], [P => P.plant(1.1, 8), 5.7, 0, 4.9, 0, 1, .7]],
     key: { from: [-2, 4.8, 2.4], to: [-4, 1, 0], fill: [2, 4.8, -2.4], fillTo: [5, 1, -4], power: 76 },
     exhibits: [
