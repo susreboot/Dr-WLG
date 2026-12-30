@@ -15,7 +15,7 @@ const turn = (a, b, t) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d 
 const EYE = 1.62, body = document.body.classList;
 
 /* ---------- the exhibition as plain text: always there, 3D or not ---------- */
-function credit(k) { const p = photos[k]; return el('p', { className: 'credit' }, `${p.kind === 'now' ? 'Present-day photograph' : 'Historic photograph'}: ${p.caption} ${p.by}. ${p.license}. `, el('a', { href: p.url, textContent: 'Source', target: '_blank', rel: 'noopener' })); }
+function credit(k) { const p = photos[k]; return el('p', { className: 'credit' }, `${p.what || (p.kind === 'now' ? 'Present-day photograph' : 'Historic photograph')}: ${p.caption} ${p.by}. ${p.license}. `, el('a', { href: p.url, textContent: 'Source', target: '_blank', rel: 'noopener' })); }
 {
   const cat = $('catalogue-body');
   for (const r of plan) {
@@ -202,11 +202,12 @@ async function start() {
   $('start').onclick = () => enter(true); $('alone').onclick = () => enter(false);
 
   /* ----- frame loop ----- */
-  const timer = new THREE.Timer(), air = atmosphere(rooms, { small, calm }); let sway = 0, exposure = 0;
+  const timer = new THREE.Timer(), air = atmosphere(rooms, { small, calm }); let sway = 0, exposure = 0, dark = 0;
   function frame() {
     timer.update(); const raw = timer.getDelta(), dt = Math.min(.08, raw), real = Math.min(1, raw), t = timer.getElapsed(); watch(raw * 1000); advance(dt, real); rest(real); for (const r of rooms) if (r.ready && !r.furnished) air.furnish(r);
     if (wait > 0 && (wait -= real) <= 0 && touring) goRoom(roomIx + 1, 1.15); prompt(real);
     reading(real);
+    if (jump && film.fade.value >= 1 && !rooms[jump.i].ready) { if (dark++) return; } else dark = 0; // nothing to see: all strength goes into fetching the room
     const here = roomAt(me.pos.z), r = rooms[here]; if (!flight && !jump && !openEx && !body.contains('lobby') && here !== roomIx && !touring) arrive(here);
     for (const e of world.pictures) { e.clock = (e.clock ?? 5 * (e.p.x > 0)) + dt; const c = e.clock % 20, auto = smooth((c - 5) / 3.2) - smooth((c - 15.5) / 3.2); if (openEx === e) { if (!e.touch) { e.mix.value = auto; dial.value = auto; } } else if (e.hold != null && lastShot === e) e.mix.value += clamp(e.hold - e.mix.value, -dt / 2.5, dt / 2.5); else e.mix.value = calm ? 0 : auto; }
     shift += (shiftGoal - shift) * Math.min(1, dt * 5); if (Math.abs(shift) > .5) camera.setViewOffset(innerWidth, innerHeight, shift, 0, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
@@ -220,7 +221,7 @@ async function start() {
   const wanted = Math.max(0, rooms.findIndex(r => '#' + r.id === location.hash)), first = [rooms[0], ...world.start(wanted)].filter((r, i, l) => l.indexOf(r) === i).slice(0, 2), bar = $('bar');
   const tick = setInterval(() => { const f = world.progress; bar.style.width = f * 100 + '%'; $('state').textContent = f < .97 ? `Lighting the rooms: ${Math.round(f * 100)}%` : 'Opening the doors'; }, 120);
   Object.assign(me, poseRoom(0)); await Promise.all(first.map(world.load)); clearInterval(tick); if (!rooms[0].ready) throw Error('first room did not load');
-  timer.update(); frame(); $('state').textContent = ''; $('load').hidden = true; $('start').disabled = $('alone').disabled = false; body.add('ready'); renderer.setAnimationLoop(frame); world.rest(() => roomIx);
+  timer.update(); frame(); $('state').textContent = ''; $('load').hidden = true; $('start').disabled = $('alone').disabled = false; body.add('ready'); renderer.setAnimationLoop(frame); world.rest(() => roomIx, () => jump && !rooms[jump.i].ready && !rooms[jump.i].failed);
   if (wanted > 0) { enter(false); goRoom(wanted); }
   window.museum = { // handy for testing
     rooms, me, goRoom, open, close, fly, renderer, camera, film: film.film, frame, world, ready: id => world.load(rooms.find(r => r.id === id)), quality(n) { level = n; locked = true; fit(); },
