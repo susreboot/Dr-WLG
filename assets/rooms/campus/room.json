@@ -559,6 +559,16 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "extinguisher red": {
    "color": [
     0.48,
@@ -771,6 +781,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 6.43112,
+ "lightScale": 6.43065,
  "flameScale": 1
 }

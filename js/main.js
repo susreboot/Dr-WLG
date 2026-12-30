@@ -72,13 +72,14 @@ async function start() {
   Object.assign(me, poseRoom(0));
   // Straight in front of a picture, as near as it takes to fill the free part of the screen; other things from where the room's builder stood
   function poseExhibit(e, close) {
-    const [w, h] = e.size.map(x => x + .16), pw = close ? panelW() : 0, low = close && innerWidth < 860 ? .5 : 1, over = close && low === 1 ? [66, $('foot').offsetHeight || 150] : null, room = over ? 1 - (over[0] + over[1]) / innerHeight : low, vf = Math.tan(camera.fov * Math.PI / 360), hf = vf * camera.aspect * (pw ? 1 - pw / innerWidth : 1);
+    const [w, h] = e.size.map(x => x + .16), pw = close ? panelW() : 0, low = close && innerWidth < 860 ? .5 : 1, over = close ? low === 1 ? [66, $('foot').offsetHeight || 150] : [60, panel.offsetHeight] : null, room = over ? 1 - (over[0] + over[1]) / innerHeight : low, vf = Math.tan(camera.fov * Math.PI / 360), hf = vf * camera.aspect * (pw ? 1 - pw / innerWidth : 1);
     if (e.view && !((e.then || e.board) && close)) {
       const p = e.view.from.clone(), t = e.view.to.clone(), back = p.clone().sub(t), wide = e.room.anchors[e.id].hit?.[0] || w, want = clamp(wide * .62 / hf, 0, back.length() * 1.5); // tall screens need more distance
       if (want > back.length()) { const far = t.clone().addScaledVector(back.normalize(), want); if (world.free(far.x, far.z, .2)) p.set(far.x, Math.min(far.y, 2), far.z); } if (low < 1) t.y -= p.distanceTo(t) * vf * .42; return aim(p, t);
     }
-    let d = clamp(Math.max(h / 2 / (vf * room) * (over ? 1.02 : 1.16), w / 2 / hf * 1.12), .8, 4.5), p; const at = () => { const q = e.p.clone().addScaledVector(e.n, d); q.y = clamp(e.p.y, 1.25, close ? 2.15 : 1.75); return q; }; // an opened picture is looked at level, so that its sides stay upright
-    for (p = at(); d > .9 && !world.free(p.x, p.z, .1); p = at()) d -= .1; const t = e.p.clone(); if (low < 1) { t.y -= d * vf * .48; p.y = clamp(t.y + .15, 1.1, 1.7); } else if (over) { const up = d * vf * (over[1] - over[0]) / innerHeight; t.y -= up; p.y -= up; } return aim(p, t);
+    let d = clamp(Math.max(h / 2 / (vf * room) * (over ? 1.02 : 1.16), w / 2 / hf * (low < 1 ? 1.02 : 1.12)), .8, 4.5), p; const at = () => { const q = e.p.clone().addScaledVector(e.n, d); q.y = clamp(e.p.y, 1.25, close ? 2.15 : 1.75); return q; }; // an opened picture is looked at level, so that its sides stay upright
+    const high = close && e.then && e.p.y - h / 2 > 1.15, r = e.room, clear = p => high ? Math.abs(p.x) < r.half - .2 && p.z < r.z0 - .2 && p.z > r.z1 + .2 : world.free(p.x, p.z, .1); // a picture that hangs above the furniture is looked at across it
+    for (p = at(); d > .9 && !clear(p); p = at()) d -= .1; const t = e.p.clone(); if (over) { const up = d * vf * (over[1] - over[0]) / innerHeight; t.y -= up; p.y -= up; } return aim(p, t);
   }
   function fly(to, slow = 1) {
     const from = { pos: me.pos.clone(), yaw: me.yaw, pitch: me.pitch }, a = roomAt(from.pos.z), b = roomAt(to.pos.z), pts = [[from.pos.x, from.pos.z]], s = Math.sign(b - a), go = (x, z) => { pts.push(...world.path(...pts.at(-1), x, z), [x, z]); };
@@ -93,7 +94,7 @@ async function start() {
   // Nobody is left in the dark: after 20 seconds the load is tried once more, then the visitor is told and may choose
   function patience(r, real) {
     jump.waited += real; if (!jump.again && (jump.waited > 20 || r.failed)) { jump.again = true; jump.waited = 0; world.retry(r); return; }
-    if (jump.again && $('stuck').hidden && (r.failed || jump.waited > 20 && world.stalled() || jump.waited > 45)) { touringPause(); $('state2').hidden = true; $('stuck').hidden = false; $('retry').focus({ preventScroll: true }); }
+    if (jump.again && $('stuck').hidden && (r.failed || jump.waited > 20 && world.stalled(r) || jump.waited > 45)) { touringPause(); hush(); $('state2').hidden = true; $('stuck').hidden = false; $('retry').focus({ preventScroll: true }); }
   }
   $('retry').onclick = () => { const i = jump?.i ?? roomIx; $('stuck').hidden = true; if (!jump) return; if (rooms[i].built && !rooms[i].ready) { location.hash = rooms[i].id; location.reload(); } else { jump.waited = 0; world.retry(rooms[i]); } };
   $('stay').onclick = () => { $('stuck').hidden = $('state2').hidden = true; jump = null; arrive(roomAt(me.pos.z)); };
