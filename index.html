@@ -13,7 +13,7 @@
 <canvas id="view" aria-label="Three-dimensional view of the museum galleries. Everything on show is also listed as buttons, and as text under Read as text."></canvas>
 
 <header inert>
-  <strong id="where"></strong>
+  <button id="where" aria-expanded="false" aria-controls="about" title="Read about this room"><span id="w-name"></span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <div><button id="read">Read as text</button><button id="sound" aria-pressed="true">Sound on</button></div>
 </header>
 
@@ -25,9 +25,11 @@
   <p id="state" role="status">Opening the doors</p>
 </main>
 
+<section id="about" aria-labelledby="a-name" hidden><p id="a-year"></p><h2 id="a-name"></h2><p id="a-text"></p></section>
 <div id="tip" hidden></div>
 <section id="title" aria-live="polite"><p id="t-year"></p><h2 id="t-name"></h2><p id="t-text"></p></section>
 <p id="state2" role="status" hidden>Lighting the next room</p>
+<div id="stuck" role="alert" hidden><p>This room is taking too long to load. The connection may be slow or interrupted.</p><button id="retry" class="solid">Try again</button> <button id="stay">Stay where I was</button></div>
 <p id="caption" aria-live="polite" hidden></p>
 
 <aside id="panel" tabindex="-1" aria-labelledby="p-title" hidden>

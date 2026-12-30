@@ -26,6 +26,8 @@ function credit(k) { const p = photos[k]; return el('p', { className: 'credit' }
     }
     cat.append(s);
   }
+  const tunes = el('section'); cat.append(tunes);
+  fetch('assets/audio/music/credits.json').then(r => r.ok ? r.json() : []).then(list => { if (list.length) tunes.append(el('h3', { textContent: 'Music' }), ...list.map(m => el('p', { className: 'credit' }, `${plan.find(r => r.id === m.room)?.short || m.room}: ${[m.title, m.performer, m.year].filter(Boolean).join(', ')}. ${m.rights ? m.rights.replace(/\.$/, '') + '. ' : ''}`, /^https?:/.test(m.source) ? el('a', { href: m.source, textContent: 'Source', target: '_blank', rel: 'noopener' }) : m.source || ''))); }).catch(() => { });
   cat.append(el('section', {}, el('h3', { textContent: 'Sources' }), el('ul', {}, ...sources.map(s => el('li', {}, el('a', { href: s.url, textContent: s.title, target: '_blank', rel: 'noopener' }), ` ${s.used}`)))));
   $('read').onclick = $('read2').onclick = () => $('catalogue').showModal(); $('catalogue-close').onclick = () => $('catalogue').close();
 }
@@ -70,13 +72,13 @@ async function start() {
   Object.assign(me, poseRoom(0));
   // Straight in front of a picture, as near as it takes to fill the free part of the screen; other things from where the room's builder stood
   function poseExhibit(e, close) {
-    const [w, h] = e.size.map(x => x + .16), pw = close ? panelW() : 0, low = close && innerWidth < 860 ? .5 : 1, vf = Math.tan(camera.fov * Math.PI / 360), hf = vf * camera.aspect * (pw ? 1 - pw / innerWidth : 1);
+    const [w, h] = e.size.map(x => x + .16), pw = close ? panelW() : 0, low = close && innerWidth < 860 ? .5 : 1, over = close && low === 1 ? [66, $('foot').offsetHeight || 150] : null, room = over ? 1 - (over[0] + over[1]) / innerHeight : low, vf = Math.tan(camera.fov * Math.PI / 360), hf = vf * camera.aspect * (pw ? 1 - pw / innerWidth : 1);
     if (e.view && !((e.then || e.board) && close)) {
       const p = e.view.from.clone(), t = e.view.to.clone(), back = p.clone().sub(t), wide = e.room.anchors[e.id].hit?.[0] || w, want = clamp(wide * .62 / hf, 0, back.length() * 1.5); // tall screens need more distance
       if (want > back.length()) { const far = t.clone().addScaledVector(back.normalize(), want); if (world.free(far.x, far.z, .2)) p.set(far.x, Math.min(far.y, 2), far.z); } if (low < 1) t.y -= p.distanceTo(t) * vf * .42; return aim(p, t);
     }
-    let d = clamp(Math.max(h / 2 / (vf * low) * 1.16, w / 2 / hf * 1.12), .8, 4.5), p; const at = () => { const q = e.p.clone().addScaledVector(e.n, d); q.y = clamp(e.p.y, 1.25, 1.75); return q; };
-    for (p = at(); d > .9 && !world.free(p.x, p.z, .1); p = at()) d -= .1; const t = e.p.clone(); if (low < 1) { t.y -= d * vf * .48; p.y = clamp(t.y + .15, 1.1, 1.7); } return aim(p, t);
+    let d = clamp(Math.max(h / 2 / (vf * room) * (over ? 1.02 : 1.16), w / 2 / hf * 1.12), .8, 4.5), p; const at = () => { const q = e.p.clone().addScaledVector(e.n, d); q.y = clamp(e.p.y, 1.25, close ? 2.15 : 1.75); return q; }; // an opened picture is looked at level, so that its sides stay upright
+    for (p = at(); d > .9 && !world.free(p.x, p.z, .1); p = at()) d -= .1; const t = e.p.clone(); if (low < 1) { t.y -= d * vf * .48; p.y = clamp(t.y + .15, 1.1, 1.7); } else if (over) { const up = d * vf * (over[1] - over[0]) / innerHeight; t.y -= up; p.y -= up; } return aim(p, t);
   }
   function fly(to, slow = 1) {
     const from = { pos: me.pos.clone(), yaw: me.yaw, pitch: me.pitch }, a = roomAt(from.pos.z), b = roomAt(to.pos.z), pts = [[from.pos.x, from.pos.z]], s = Math.sign(b - a), go = (x, z) => { pts.push(...world.path(...pts.at(-1), x, z), [x, z]); };
@@ -87,12 +89,20 @@ async function start() {
     flight = { from, to, curve, t: 0, dur: calm ? .01 : clamp(1.1 + len * .42, 1.5, 9) * slow, far: s !== 0 || len > 3.2 && list.length > 2, len }; stride = 0; push = 0;
   }
   // Too far to walk, or the room is still on its way: close the eyes for a moment
-  function cut(i, to = poseRoom(i)) { flight = null; jump = { i, to, t: 0 }; world.load(rooms[i]); }
-  function advance(dt) {
+  function cut(i, to = poseRoom(i)) { flight = null; jump = { i, to, t: 0, waited: 0 }; $('stuck').hidden = true; world.load(rooms[i]); }
+  // Nobody is left in the dark: after 20 seconds the load is tried once more, then the visitor is told and may choose
+  function patience(r, real) {
+    jump.waited += real; if (!jump.again && (jump.waited > 20 || r.failed)) { jump.again = true; jump.waited = 0; world.retry(r); return; }
+    if (jump.again && $('stuck').hidden && (r.failed || jump.waited > 20 && world.stalled() || jump.waited > 45)) { touringPause(); $('state2').hidden = true; $('stuck').hidden = false; $('retry').focus({ preventScroll: true }); }
+  }
+  $('retry').onclick = () => { const i = jump?.i ?? roomIx; $('stuck').hidden = true; if (!jump) return; if (rooms[i].built && !rooms[i].ready) { location.hash = rooms[i].id; location.reload(); } else { jump.waited = 0; world.retry(rooms[i]); } };
+  $('stay').onclick = () => { $('stuck').hidden = $('state2').hidden = true; jump = null; arrive(roomAt(me.pos.z)); };
+  function advance(dt, real) {
     walking += (0 - walking) * Math.min(1, dt * 5);
     if (jump) {
-      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (r.failed) { jump = null; return; } if (!r.ready || r.asleep) { r.wanted = true; $('state2').hidden = jump.t < 1.2; return; }
-      $('state2').hidden = true; me.pos.copy(jump.to.pos); me.yaw = jump.to.yaw; me.pitch = jump.to.pitch; jump = null; film.reset(); return;
+      rooms[jump.i].wanted = true; // on the way there: it must not doze off
+      jump.t += dt; film.fade.value = Math.min(1, film.fade.value + dt / (calm ? .05 : .45)); if (film.fade.value < 1) return; const r = rooms[jump.i]; if (!r.ready || r.asleep) { r.wanted = true; $('state2').hidden = jump.t < 1.2 || !$('stuck').hidden; patience(r, real); return; }
+      $('state2').hidden = $('stuck').hidden = true; me.pos.copy(jump.to.pos); me.yaw = jump.to.yaw; me.pitch = jump.to.pitch; jump = null; film.reset(); return;
     }
     film.fade.value = Math.max(0, film.fade.value - dt / .8);
     if (flight) {
@@ -107,16 +117,26 @@ async function start() {
   }
   function walk(x, z) { if (!world.free(me.pos.x, me.pos.z)) { const c = V(0, 0, rooms[roomAt(me.pos.z)].zc); if (Math.hypot(x - c.x, z - c.z) < Math.hypot(me.pos.x - c.x, me.pos.z - c.z) || world.free(x, z)) { me.pos.x = x; me.pos.z = z; } return; } for (const [a, b] of [[x, z], [me.pos.x, z], [x, me.pos.z]]) if (world.free(a, b)) { me.pos.x = a; me.pos.z = b; return; } }
 
-  /* ----- room title: says where you are, then leaves ----- */
-  let titleT = 0; const card = $('title');
-  function title(i) { const r = rooms[i]; $('t-year').textContent = r.year; $('t-name').textContent = r.title; $('t-text').textContent = r.wall.text || ''; card.classList.add('on'); titleT = calm ? 12 : 9.5; }
-  const hush = () => { titleT = 0; card.classList.remove('on'); };
-  function arrive(i) { roomIx = i; sound.bed(rooms[i].ambience); title(i); marks(); }
+  /* ----- room title: stays until the visitor's view moves; the header brings it back ----- */
+  let shown = null; const card = $('title'), about = $('about');
+  function title(i) { const r = rooms[i]; $('t-year').textContent = r.year; $('t-name').textContent = r.title; $('t-text').textContent = r.wall.text || ''; card.classList.add('on'); shown = { t: 0, still: 0 }; aside(false);
+    $('a-year').textContent = r.year; $('a-name').textContent = r.title; $('a-text').textContent = r.wall.text || ''; }
+  const hush = () => { shown = null; card.classList.remove('on'); };
+  function aside(on) { about.hidden = !on; $('where').setAttribute('aria-expanded', String(on)); }
+  // Someone who walks in is still moving: give them time to read, and note where they come to rest. From there on, any real movement clears the view.
+  function reading(real) {
+    if (!shown || jump) return; const s = shown, a = s.at; s.t += real;
+    if (!a) { const p = me.pos, q = s.last; s.still = !flight && q && Math.hypot(p.x - q.x, p.z - q.z) < .004 && Math.abs(me.yaw - q.yaw) + Math.abs(me.pitch - q.pitch) < .002 ? s.still + real : 0; s.last = { x: p.x, z: p.z, yaw: me.yaw, pitch: me.pitch }; if (s.still > .25) s.at = s.last; else if (s.t > 14) hush(); return; }
+    if (Math.hypot(me.pos.x - a.x, me.pos.z - a.z) > .22 || Math.abs(me.yaw - a.yaw) > .06 || Math.abs(me.pitch - a.pitch) > .06) hush();
+  }
+  $('where').onclick = () => aside(about.hidden);
+  addEventListener('pointerdown', ev => { if (!about.hidden && !ev.target.closest('#about,#where')) aside(false); }, { capture: true });
+  function arrive(i) { roomIx = i; sound.bed(rooms[i].ambience); sound.music(rooms[i].id, rooms[i + 1]?.id); title(i); marks(); }
 
   /* ----- labels ----- */
   const panel = $('panel'), dial = $('dial');
   function open(e, { quiet } = {}) {
-    if (e.room !== rooms[roomIx]) { roomIx = rooms.indexOf(e.room); sound.bed(e.room.ambience); } openEx = e; held = quiet !== true; hush(); $('p-title').textContent = e.title; $('p-date').textContent = e.date || ''; $('p-text').replaceChildren(...e.text.map(t => el('p', { textContent: t }))); $('p-credit').replaceChildren(...[e.then, e.now].filter(k => k && photos[k]).map(credit));
+    if (e.room !== rooms[roomIx]) { roomIx = rooms.indexOf(e.room); sound.bed(e.room.ambience); } openEx = e; held = quiet !== true; hush(); aside(false); $('p-title').textContent = e.title; $('p-date').textContent = e.date || ''; $('p-text').replaceChildren(...e.text.map(t => el('p', { textContent: t }))); $('p-credit').replaceChildren(...[e.then, e.now].filter(k => k && photos[k]).map(credit));
     $('morph').hidden = !e.mix; if (e.mix) { e.touch = 0; e.clock = 0; e.mix.value = 0; dial.value = 0; const y = k => photos[k].date; $('m-then').textContent = y(e.then); $('m-now').textContent = y(e.now); }
     $('p-act').replaceChildren(...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; if (e.board) $('name').value = e.typed || ''; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
   }
@@ -128,17 +148,21 @@ async function start() {
   const nav = $('rooms'), tabs = rooms.map((r, i) => { const b = el('button', { onclick: () => goRoom(i) }, el('i'), el('b', { textContent: r.year }), el('span', { textContent: r.short })); b.firstChild.style.background = r.swatch; nav.append(b); return b; });
   function marks() {
     tabs.forEach((b, i) => { b.setAttribute('aria-current', i === roomIx ? 'true' : 'false'); if (i === roomIx && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); });
-    $('chips').replaceChildren(...rooms[roomIx].exhibits.map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('where').textContent = rooms[roomIx].title;
+    $('chips').replaceChildren(...rooms[roomIx].exhibits.map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('w-name').textContent = rooms[roomIx].title;
   }
-  function goRoom(i, slow) { i = clamp(i, 0, rooms.length - 1); const was = touring; close(false); held = false; lastShot = null; arrive(i); fly(poseRoom(i), slow); if (was) narrate(i); else { voice.pause(); loaded = -1; caption(''); } }
+  function goRoom(i, slow) { i = clamp(i, 0, rooms.length - 1); const was = touring; close(false); held = false; lastShot = null; voice.pause(); sound.duck(false); arrive(i); fly(poseRoom(i), slow); loaded = -1; caption(''); if (was) narrateSoon(i); }
   $('prev').onclick = () => goRoom(roomIx - 1); $('next').onclick = () => goRoom(roomIx + 1);
   let loaded = -1, line = -1, wait = 0; const caption = t => { $('caption').textContent = t; $('caption').hidden = !t; };
   function narrate(i) { if (loaded !== i) { voice.src = `assets/audio/${rooms[i].id}.mp3`; loaded = i; line = -1; } voice.play().catch(() => { touring = false; playing(); }); }
+  // In the tour the music covers the walk; the narrator begins over its tail. Without music there is nothing to wait for.
+  let due = -1, dueT = 0;
+  function narrateSoon(i) { due = i; dueT = 0; }
+  function prompt(real) { if (due < 0) return; dueT += real; if (!touring) due = -1; else if (jump) return; else if (dueT > .3 && !sound.tuned() || dueT > 5.5 && (!flight || flight.t > .75) || dueT > 14) { const i = due; due = -1; narrate(i); } }
   function playing() { $('play').textContent = touring ? 'Pause tour' : 'Play tour'; $('play').setAttribute('aria-pressed', String(touring)); }
   function touringPause() { if (touring) { touring = false; voice.pause(); playing(); } }
-  $('play').onclick = () => { sound.wake(); touring = !touring; if (touring) { held = false; if (openEx) close(false); narrate(roomIx); if (voice.currentTime < .2) fly(poseRoom(roomIx)); else line = -1; } else voice.pause(); playing(); };
+  $('play').onclick = () => { sound.wake(); touring = !touring; if (touring) { held = false; if (openEx) close(false); due = -1; narrate(roomIx); if (voice.currentTime < .2) fly(poseRoom(roomIx)); else line = -1; } else voice.pause(); playing(); };
   voice.ontimeupdate = () => { const c = cues[rooms[loaded]?.id]; if (!c || !touring) return; let k = -1; c.lines.forEach((l, i) => { if (voice.currentTime + .15 >= l[0]) k = i; }); if (k >= 0 && k !== line) { line = k; caption(c.lines[k][1]); if (!held) shot(rooms[loaded], k); } };
-  voice.onended = () => { if (!touring) return; caption(''); if (loaded < rooms.length - 1) wait = 1.6; else { touring = false; playing(); const e = rooms.at(-1).exhibits.find(e => e.board); if (e) open(e); } };
+  voice.onended = () => { if (!touring) return; caption(''); if (loaded < rooms.length - 1) wait = 1.2; else { touring = false; playing(); const e = rooms.at(-1).exhibits.find(e => e.board); if (e) open(e); } };
   function shot(r, k) { const id = r.shots?.[k]; if (id === undefined) return; if (id === null) { if (lastShot) fly(poseRoom(roomIx), 1.5); lastShot = null; return; } const e = r.exhibits.find(e => e.id === id); if (e) { if (lastShot === e) return; lastShot = e; if (e.mix) { e.mix.value = 0; e.clock = 0; } fly(poseExhibit(e), 1.6); } }
 
   /* ----- controls step back when nobody touches them ----- */
@@ -146,7 +170,7 @@ async function start() {
   function stir() { still = 0; body.remove('idle'); }
   for (const k of ['pointermove', 'keydown', 'focusin', 'wheel']) addEventListener(k, stir, { passive: true, capture: true });
   addEventListener('pointerdown', ev => { asleepTap = body.contains('idle') && ev.pointerType !== 'mouse' && ev.clientY > innerHeight - $('foot').offsetHeight; stir(); }, { capture: true }); // the first tap where hidden buttons are only brings them back
-  function rest(dt) { still += dt; const f = document.activeElement, busy = body.contains('lobby') || body.contains('open') || $('catalogue').open || f?.closest?.('header,footer') && f.matches(':focus-visible'); body.toggle('idle', !busy && still > 4.5); }
+  function rest(dt) { still += dt; const f = document.activeElement, busy = body.contains('lobby') || body.contains('open') || !about.hidden || $('catalogue').open || f?.closest?.('header,footer') && f.matches(':focus-visible'); body.toggle('idle', !busy && still > 4.5); }
 
   /* ----- pointer ----- */
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), view = $('view'); let hover = null, chalk = null;
@@ -166,27 +190,27 @@ async function start() {
   };
   view.onpointerleave = () => { $('tip').hidden = true; };
   view.addEventListener('wheel', ev => { ev.preventDefault(); if (body.contains('lobby') || flight || jump) return; held = true; if (openEx) close(false); const v = -clamp(ev.deltaY, -90, 90) * .008; walk(me.pos.x - Math.sin(me.yaw) * v, me.pos.z - Math.cos(me.yaw) * v); }, { passive: false });
-  addEventListener('keydown', ev => { if (/INPUT|TEXTAREA/.test(ev.target.tagName) || $('catalogue').open || ev.metaKey || ev.ctrlKey || body.contains('lobby')) return; const k = ev.key.toLowerCase(); if (k === 'escape') return close(); if (/^(w|a|s|d|arrow\w+)$/.test(k)) { if (openEx) close(false); flight = null; held = true; keys[k] = 1; ev.preventDefault(); } });
+  addEventListener('keydown', ev => { if (/INPUT|TEXTAREA/.test(ev.target.tagName) || $('catalogue').open || ev.metaKey || ev.ctrlKey || body.contains('lobby')) return; const k = ev.key.toLowerCase(); if (k === 'escape') { if (!about.hidden) { aside(false); return $('where').focus(); } return close(); } if (/^(w|a|s|d|arrow\w+)$/.test(k)) { if (openEx) close(false); flight = null; held = true; keys[k] = 1; ev.preventDefault(); } });
   addEventListener('keyup', ev => { delete keys[ev.key.toLowerCase()]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
   $('write').onsubmit = ev => { ev.preventDefault(); const t = $('name').value.trim(); if (t && openEx) { openEx.typed = t; openEx.object.userData.write(t); } }; $('erase').onclick = () => { if (openEx) { $('name').value = openEx.typed = ''; openEx.object.userData.erase(); } };
 
   /* ----- entry ----- */
-  const enter = tour => { sound.wake(); body.remove('lobby'); $('lobby').hidden = true; for (const n of document.querySelectorAll('[inert]')) n.inert = false; touring = tour; playing(); arrive(0); fly(poseRoom(0), 1.4); if (tour) narrate(0); };
+  const enter = tour => { sound.wake(); body.remove('lobby'); $('lobby').hidden = true; for (const n of document.querySelectorAll('[inert]')) n.inert = false; touring = tour; playing(); arrive(0); fly(poseRoom(0), 1.4); if (tour) { voice.src = `assets/audio/${rooms[0].id}.mp3`; voice.play().catch(() => { }); voice.pause(); narrateSoon(0); } }; // phones let the narrator speak later only if he was started by this very tap
   $('start').onclick = () => enter(true); $('alone').onclick = () => enter(false);
 
   /* ----- frame loop ----- */
   const timer = new THREE.Timer(), air = atmosphere(rooms, { small, calm }); let sway = 0, exposure = 0;
   function frame() {
-    timer.update(); const raw = timer.getDelta(), dt = Math.min(.08, raw), real = Math.min(1, raw), t = timer.getElapsed(); watch(raw * 1000); advance(dt); rest(real); for (const r of rooms) if (r.ready && !r.furnished) air.furnish(r);
-    if (wait > 0 && (wait -= real) <= 0 && touring) goRoom(roomIx + 1, 1.15);
-    if (titleT > 0 && (titleT -= real) <= 0) hush();
+    timer.update(); const raw = timer.getDelta(), dt = Math.min(.08, raw), real = Math.min(1, raw), t = timer.getElapsed(); watch(raw * 1000); advance(dt, real); rest(real); for (const r of rooms) if (r.ready && !r.furnished) air.furnish(r);
+    if (wait > 0 && (wait -= real) <= 0 && touring) goRoom(roomIx + 1, 1.15); prompt(real);
+    reading(real);
     const here = roomAt(me.pos.z), r = rooms[here]; if (!flight && !jump && !openEx && !body.contains('lobby') && here !== roomIx && !touring) arrive(here);
     for (const e of world.pictures) { e.clock = (e.clock ?? 5 * (e.p.x > 0)) + dt; const c = e.clock % 20, auto = smooth((c - 5) / 3.2) - smooth((c - 15.5) / 3.2); if (openEx === e) { if (!e.touch) { e.mix.value = auto; dial.value = auto; } } else e.mix.value = calm ? 0 : auto; }
     shift += (shiftGoal - shift) * Math.min(1, dt * 5); if (Math.abs(shift) > .5) camera.setViewOffset(innerWidth, innerHeight, shift, 0, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
     // A visitor breathes and shifts weight; walking adds the slightest rise and fall
     camera.position.copy(me.pos); let yaw = me.yaw, pitch = me.pitch; if (!calm) { sway += dt; const step = Math.sin(sway * Math.PI * 2 * 1.75) * walking; camera.position.y += Math.sin(sway * 1.45) * .0022 + step * .0055; camera.position.x += drift(sway * .23, 3) * .004; yaw += drift(sway * .19, 11) * .0024 + (body.contains('lobby') ? Math.sin(t * .11) * .045 : 0); pitch += drift(sway * .27, 23) * .0016; }
     camera.rotation.set(pitch, yaw, 0, 'YXZ'); camera.updateMatrixWorld();
-    exposure = exposure ? exposure + (r.exposure - exposure) * (1 - Math.exp(-dt * 1.3)) : r.exposure; renderer.info.reset(); world.update(t, dt, calm, here, sound.beat(r.ambience)); world.cull(camera, here); air.update(t, dt, here, camera, renderer.domElement.height);
+    exposure = exposure ? exposure + (r.exposure - exposure) * (1 - Math.exp(-dt * 1.3)) : r.exposure; renderer.info.reset(); world.update(t, dt, calm, here, sound.beat(r.ambience), openEx || (touring ? lastShot : null)); world.cull(camera, here); air.update(t, dt, here, camera, renderer.domElement.height);
     const q = LEVELS[level]; world.reflect(camera, r, !!q.mirror); film.render(scene, camera, { exposure, dt, time: t, air: q.air && !small ? air.air : null, calm });
   }
   /* ----- open the doors as soon as the first two rooms are there; the rest follow while the visitor looks round ----- */
