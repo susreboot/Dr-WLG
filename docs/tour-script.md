@@ -2,6 +2,8 @@
 
 Supplied by the school, December 2026, as recorded. Respelled names (Lawrens, oh-COH-nee ...) are for the voice only; captions use the real spelling.
 
+The year of stop 5 was changed from 1936 to 1934 at the school's request, to agree with the narration.
+
 ## Script
 
 Wil Lou Gray Opportunity School
@@ -88,7 +90,7 @@ Take a look at the sleeping quarters. These beds are part of the story, too. For
 
 Over the years, the Opportunity School moves between college campuses during the summer months, including Anderson, Er-skin, and Lander. By 1931, the programs for white men and women are consolidated at Clemson College, bringing them together in a coeducational setting. But the schools remain segregated by race, and a separate educational effort for Black adults is developing elsewhere in the state.
 
-5. 1936: A Door That Opened Separately
+5. 1934: A Door That Opened Separately
 
 There is something important we need to understand about South Carolina during this era.
 
@@ -212,13 +214,13 @@ Stop 4: 1921 — A Month in the Mountains
    * Dormitory Cots: "Exhibit display showing simple sleeping cots used by residential students at the 1921 summer Opportunity School."
    * 1931 Clemson Group: "Archival photograph of men and women attending the first coeducational Opportunity School session at Clemson College in 1931."
 
-Stop 5: 1936 — A Door That Opened Separately
+Stop 5: 1934 — A Door That Opened Separately
 
-* Webpage Title: `1936: A Door That Opened Separately | Wil Lou Gray Virtual Tour`
+* Webpage Title: `1934: A Door That Opened Separately | Wil Lou Gray Virtual Tour`
 * 1-Sentence Intro Blurb: Explore the history of segregation in South Carolina’s adult education system and how Voorhees in Denmark became the Opportunity School for Black men and women.
 * Image Alt-Text Suggestions:
    * Elizabeth Evelyn Wright: "Archival portrait of Elizabeth Evelyn Wright, founder of the Denmark Industrial School (now Voorhees University)."
-   * Voorhees Campus: "Historic photograph of brick academic buildings at Voorhees in Denmark, South Carolina, site of the 1936 Opportunity School."
+   * Voorhees Campus: "Historic photograph of brick academic buildings at Voorhees in Denmark, South Carolina, site of Opportunity School programs from 1934 to 1937."
 
 Stop 6: 1947 — From Barracks to Classrooms
 

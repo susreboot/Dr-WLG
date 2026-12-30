@@ -115,7 +115,7 @@ export const photos = {
   "kind": "then",
   "date": "1910",
   "caption": "A building of the Voorhees Industrial School.",
-  "alt": "Historic photograph of a brick academic building at Voorhees in Denmark, South Carolina, site of the 1936 Opportunity School.",
+  "alt": "Historic photograph of a brick academic building at Voorhees in Denmark, South Carolina, site of Opportunity School programs from 1934 to 1937.",
   "by": "From a book edited by Hartshorn and Penniman, 1910",
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Voorhees_Industrial_School.jpg"

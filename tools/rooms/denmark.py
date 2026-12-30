@@ -1,4 +1,4 @@
-"""1936: an assembly room at Voorhees, in Denmark, South Carolina, on a clear afternoon. Brick and plaster, tall windows, chairs in rows, a table with books, an upright piano."""
+"""1934: an assembly room at Voorhees, in Denmark, South Carolina, on a clear afternoon. Brick and plaster, tall windows, chairs in rows, a table with books, an upright piano."""
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import kit, ornament
