@@ -63,7 +63,7 @@ roughly 10 to 20 minutes on four processor cores. Materials, skies and furniture
 
 The narration was written and recorded for the school: `docs/tour-script.md` is the script, `assets/audio/ROOM.mp3` are the recordings,
 evened out in loudness. `js/cues.js` holds the second at which each caption starts; the `shots` of each room in `js/content.js` name the
-exhibit the camera turns to with each caption. `tools/make_ambience.py` makes the background sound of each room from scratch. The music
+exhibit the camera turns to with each caption (`null` is the whole room, `voorhees:now` holds a then/now pair on one side). `tools/make_ambience.py` makes the background sound of each room from scratch. The music
 between the rooms comes from records issued between 1905 and 1920, listed in `assets/audio/music/credits.json`.
 
 ## Credits and rights

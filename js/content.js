@@ -40,7 +40,7 @@ export const rooms = [
     id: 'laurens', year: '1883', title: 'A Daughter of Laurens', page: '1883: A Daughter of Laurens | Wil Lou Gray Virtual Tour', short: 'Laurens', len: 12, swatch: '#2f5a4e', ambient: .3, spot: .95, warm: '#ffdcae', airColor: '#ffe9cf', pic: .95, ink, board: cream, frame: 'walnut', track: false, crown: true, base: .24, rail: 3.75, fine: true,
     wall: { mat: 'damask', color: '#7e9484', text: 'Discover how Wil Lou Gray’s early life in Laurens, personal loss, and teaching experience in a one-room rural school shaped her lifelong mission.' },
     wain: { h: 1.05, mat: 'walnut', color: '#ffffff', panels: .95 }, trim: '#ffffff', trimMat: 'walnut', floor: { mat: 'oakfloor' }, ceiling: { mat: 'plaster', color: '#e8dcc2' },
-    windows: [win('L', 3.1, 1.5, .95, 3.45, { view: 'pines', sun: 1.5, sunColor: '#ffe3b0', slant: -.5 })], glow: [[5.75, .75, -4.4, 0, .6, -3.6, 1.5], [5.75, .75, -4.4, 5.2, 0, -4.2, 1.2]], shots: [null, 'courthouse', 'courthouse', 'laurens', 'uncle', 'uncle', null, 'laurens', 'desk', 'desk', 'desk', 'desk', 'desk', 'desk', null, null],
+    windows: [win('L', 3.1, 1.5, .95, 3.45, { view: 'pines', sun: 1.5, sunColor: '#ffe3b0', slant: -.5 })], glow: [[5.75, .75, -4.4, 0, .6, -3.6, 1.5], [5.75, .75, -4.4, 5.2, 0, -4.2, 1.2]], shots: [null, null, null, null, 'uncle', null, null, null, 'desk', 'desk', null, null, null, null, null, null],
     things: [[P => P.rug(), 0, 0, 0, 0], [P => P.parlourFireplace(), 6.47, 0, -4.4, -Q, 1, 1.4], [P => P.clock(), -6.32, 0, 5.1, Q, 1, .6], [P => P.bookcase(2.2, 2.4), -6.47, 0, -.9, Q, 1, 1.2], [P => P.armchair(), 5.3, 0, -2.5, 2.6, 1, .8], [P => P.sideTable(), 6.0, 0, -1.9, 0, 1, .5]],
     key: { from: [-1.2, 4.6, 1.6], to: [-3.3, .8, .9], fill: [2.4, 4.6, -1], fillTo: [5.4, .8, -3.4], power: 58 }, lamp: [-3.75, 1.15, .95], lampPower: 5,
     exhibits: [
@@ -57,7 +57,7 @@ export const rooms = [
     wall: { mat: 'beadboard', color: '#d8ceb8', text: 'Step into an oil-lit country schoolhouse where working adults gathered at children’s desks after dusk to learn to read and write.' },
     trim: '#c9bfa8', trimMat: 'beadboard', floor: { mat: 'pinefloor', color: '#c9b69c' }, ceiling: { mat: 'roughboards', color: '#b7a58c', beams: 1.3, beamMat: 'roughboards', beamColor: '#a08c74', deep: .26, wide: .12 },
     windows: [win('L', 3.6, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .3, color: '#9db8e8', bright: .9 }), win('L', -3.9, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .3, color: '#9db8e8', bright: .9 }), win('R', 3, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .25, color: '#9db8e8', bright: .9 }), win('R', -1.2, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .25, color: '#9db8e8', bright: .9 })],
-    glow: [[3.3, 1.25, .5, 6.5, 1.6, .5, 1.7], [3.3, 1.25, .5, 3.3, 5, .5, 1.5], [3.3, 1.9, .5, 3, 0, 1, 1.5], [3.3, 1.3, .5, 2, 1.2, -5, 1.4], [5, .7, -4.7, 6.5, .6, -5, .9], [5, .7, -4.7, 4, 0, -3.6, .9], [-3.9, 1.6, 1.7, -6.5, 1.7, 1.7, .7]], shots: [null, 'model', 'rural', null, 'model', 'class', 'class', 'class', 'class', 'board', 'board', null, null, null, null, null],
+    glow: [[3.3, 1.25, .5, 6.5, 1.6, .5, 1.7], [3.3, 1.25, .5, 3.3, 5, .5, 1.5], [3.3, 1.9, .5, 3, 0, 1, 1.5], [3.3, 1.3, .5, 2, 1.2, -5, 1.4], [5, .7, -4.7, 6.5, .6, -5, .9], [5, .7, -4.7, 4, 0, -3.6, .9], [-3.9, 1.6, 1.7, -6.5, 1.7, 1.7, .7]], shots: [null, 'model', 'rural', null, 'model', 'class', 'class', 'class', 'class', null, null, null, null, null, null, null],
     things: [[P => P.stove(), 5, 0, -4.7, -.6, 1, .9], [P => P.bookcase(1.1, 1.2, 9), -6.47, 0, -1.2, Q, 1, .8], [P => P.bench(), -5.9, 0, 5.2, Q, 1, 1]], spare: { rural: [P => P.bench(), 5.9, 0, 5.4, Q, 1, 1] },
     key: { from: [-1.6, 4.5, 2.2], to: [-3.6, 1, -.6], fill: [1.8, 4.6, -.6], fillTo: [3.6, .7, 1.2], power: 32 }, lamp: [3.3, 1.2, .8], lampPower: 12,
     exhibits: [
@@ -74,7 +74,7 @@ export const rooms = [
     id: 'tamassee', year: '1921', title: 'A Month in the Mountains', page: '1921: A Month in the Mountains | Wil Lou Gray Virtual Tour', short: 'Tamassee', len: 12, swatch: '#7a5a3a', ambient: .42, spot: .85, warm: '#ffe6c4', airColor: '#fff3e2', pic: 1, ink, board: cream, frame: 'oak', track: false, base: 0, fine: true,
     wall: { mat: 'logs', color: '#f6e6cf', text: 'Travel to Tamassee in Oconee County, where seventeen women gathered in the summer of 1921 to launch South Carolina’s first residential Opportunity School.' },
     trim: '#d9b98f', trimMat: 'roughboards', floor: { mat: 'roughboards', color: '#d9c4a8' }, ceiling: { mat: 'roughboards', color: '#d2bb9b', beams: 2, beamMat: 'logs', beamColor: '#c7ad8a', deep: .3, wide: .26, cross: false },
-    windows: [win('L', 2.7, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 }), win('L', -.9, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 })], glow: [[5.6, .7, -4.2, 2, .4, -3.4, 1], [5.6, .7, -4.2, 5, 0, -3.8, .8]], shots: [null, 'farmhouse', 'farmhouse', 'farmhouse', null, null, null, null, null, 'cot', 'cot', 'cot', 'clemson', 'clemson', 'clemson'],
+    windows: [win('L', 2.7, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 }), win('L', -.9, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 })], glow: [[5.6, .7, -4.2, 2, .4, -3.4, 1], [5.6, .7, -4.2, 5, 0, -3.8, .8]], shots: [null, null, null, null, null, null, null, null, null, 'cot', 'cot', 'cot', null, 'clemson', null],
     things: [[P => P.stoneChimney(), 6.47, 0, -4.1, -Q, 1, 1.7], [P => P.chair(), 4.5, 0, -2.3, 2.4, 1, .5], [P => P.plant(.9, 4), 5.9, 0, 5.4, 0, 1, .6]], spare: { mountains: [P => P.bookcase(2, 1.3, 6), 6.47, 0, .4, -Q, 1, 1.2] },
     key: { from: [-1.4, 4.7, 2], to: [-3.5, .5, .5], fill: [2, 4.7, -1.6], fillTo: [5.2, .8, -3.6], power: 66 },
     exhibits: [
@@ -91,7 +91,7 @@ export const rooms = [
     wall: { mat: 'brick', color: '#f3e4da', text: 'Explore the history of segregation in South Carolina’s adult education system and how Voorhees in Denmark became the Opportunity School for Black men and women.' },
     trim: '#efe7d8', floor: { mat: 'oakfloor', color: '#f0dcc0' }, ceiling: { mat: 'beadboard', color: '#f2ead9' },
     pendants: { kind: 'globe', drop: 1, power: .9, color: '#ffe2b4', at: [[-3.4, 2.6], [-3.4, -2.6], [3.4, 2.6], [3.4, -2.6]] },
-    windows: [-3.4, 0, 3.4].map(u => win('L', u, 1.5, 1, 3.7, { view: 'pines', rows: 4, lites: 3, sun: 1.8, power: 1.5 })), shots: [null, null, null, null, null, 'voorhees', 'voorhees', 'voorhees', 'voorhees', 'table', 'table', 'table', 'table', null, null],
+    windows: [-3.4, 0, 3.4].map(u => win('L', u, 1.5, 1, 3.7, { view: 'pines', rows: 4, lites: 3, sun: 1.8, power: 1.5 })), shots: [null, null, null, null, null, 'voorhees:then', 'voorhees:then', 'voorhees:then', 'voorhees:now', 'table', 'table', 'table', 'table', null, null],
     spare: { wright: [P => P.bookcase(2.4, 2.4, 11), 4.15, 0, -5.83, 0, 1, 1.4] },
     key: { from: [-1.6, 4.7, 2], to: [-3.5, .9, .4], fill: [2, 4.7, -2], fillTo: [-3.5, .9, .4], power: 66 },
     exhibits: [
@@ -106,7 +106,7 @@ export const rooms = [
     wall: { mat: 'siding', color: '#dcdcc6', text: 'See how Miss Gray transformed the empty barracks of a former World War II air base into a permanent, year-round home for the Opportunity School.' },
     wain: { h: 1.15, mat: 'siding', color: '#7d8d74' }, trim: '#d3d3bd', floor: { mat: 'concrete', color: '#e0d8c8' }, ceiling: { mat: 'siding', color: '#c9b189', beams: 2, beamMat: 'roughboards', beamColor: '#f0dcbc', deep: .3, wide: .14, cross: true },
     pendants: { kind: 'dome', drop: 1.25, power: 1.7, color: '#ffe3b4', at: [[-3.9, 4.6], [-3.9, .2], [-3.9, -4.4], [4.4, 4.6], [4.4, -4.6]] },
-    windows: [win('L', 3.9, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('L', .2, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('R', 4.6, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 }), win('R', -4.4, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 })], shots: ['bomber', 'bomber', null, 'model', 'model', 'model', 'trade', 'trade', 'trade', null, null, 'model'], look: [0, .12],
+    windows: [win('L', 3.9, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('L', .2, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('R', 4.6, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 }), win('R', -4.4, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 })], shots: ['bomber', 'bomber', null, 'model', 'model', null, 'model', null, null, null, null, 'model'], look: [0, .12],
     things: [[P => P.lockers(5), -6.4, 0, -4.2, Q, 1, 1.2]], spare: { aerial: [P => P.lockers(6), 6.4, 0, .1, -Q, 1, 1.4] },
     key: { from: [1.4, 4.8, 3], to: [0, 3, -.4], fill: [-2, 4.8, 1.5], fillTo: [-3.7, 1, .2], power: 76 },
     exhibits: [
@@ -123,7 +123,7 @@ export const rooms = [
     wall: { mat: 'plaster', color: '#e8cf98', text: 'Celebrate Wil Lou Gray’s enduring legacy, from her advocacy for older South Carolinians to the one hundred pencils marking every year of her life.' },
     trim: '#f4eedd', floor: { mat: 'terrazzo' }, ceiling: { mat: 'plaster', color: '#f6f0e0' },
     pendants: { kind: 'globe', drop: .8, power: .75, color: '#fff0d4', at: [[-2.8, 2.6], [-2.8, -2.6], [2.8, 2.6], [2.8, -2.6]] },
-    windows: [win('L', .1, 7.2, 2.7, 4.1, { view: 'pines', cols: 5, rows: 1, sun: 1.5, power: 1.7 })], shots: [null, null, null, 'statehouse', 'statehouse', 'pencils', 'pencils', 'pencils', null, null, null],
+    windows: [win('L', .1, 7.2, 2.7, 4.1, { view: 'pines', cols: 5, rows: 1, sun: 1.5, power: 1.7 })], shots: ['age73', null, null, 'statehouse:now', 'age90', 'pencils', 'pencils', 'age100', null, null, null],
     things: [[P => P.armchair(0x3c6268), 5.2, 0, -4.4, -.9, 1, .8], [P => P.sideTable(), 5.9, 0, -3.5, 0, 1, .5], [P => P.bookcase(2.6, 1.5, 21), 4.1, 0, -5.83, 0, 1, 1.3], [P => P.plant(1.1, 8), 5.7, 0, 4.9, 0, 1, .7]],
     key: { from: [-2, 4.8, 2.4], to: [-4, 1, 0], fill: [2, 4.8, -2.4], fillTo: [5, 1, -4], power: 76 },
     exhibits: [
@@ -146,7 +146,7 @@ export const rooms = [
     id: 'campus', year: 'The Campus', title: 'A Place for Second Chances', page: 'The Campus: A Place for Second Chances | Wil Lou Gray Virtual Tour', short: 'West Columbia', len: 13, swatch: '#3f8a70', ambient: .72, spot: .7, warm: '#fff8ea', airColor: '#fbfdff', pic: 1.02, ink, board: '#f6f3ea', frame: 'black', base: .12, fine: true,
     wall: { mat: 'block', color: '#eef0e4', big: 'West Columbia', text: 'Take a bird’s-eye look at how the West Columbia campus grew and adapted its residential mission to serve young people seeking a fresh start.' },
     wain: { h: 1.2, mat: 'brick', color: '#f0ded2' }, trim: '#e9e6da', floor: { mat: 'terrazzo', color: '#f2efe6' }, track: false, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-4, 0, 4].flatMap(z => [[-3, z], [3, z]]), trofferPower: .62,
-    windows: [win('L', 3.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 }), win('L', -2.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 })], shots: [null, 'map', 'map', 'who', 'who', 'who', 'map', 'map', 'building', 'building', 'building', null],
+    windows: [win('L', 3.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 }), win('L', -2.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 })], shots: ['building', 'map', 'map', 'who', 'who', 'who', 'map', 'map', 'building', 'building', 'building', null],
     things: [[P => P.lockers(7), 6.47, 0, -4.4, -Q, 1, 1.5], [P => P.bench(), 5.8, 0, 5, Q, 1, 1]],
     key: { from: [-1, 4.8, 2.6], to: [-3, .9, 0], fill: [1.6, 4.8, -2.4], fillTo: [-2.6, .9, 0], power: 92 },
     exhibits: [

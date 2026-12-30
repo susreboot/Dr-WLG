@@ -166,7 +166,7 @@ async function start() {
   $('play').onclick = () => { sound.wake(); touring = !touring; if (touring) { held = false; if (openEx) close(false); due = -1; narrate(roomIx); if (voice.currentTime < .2) fly(poseRoom(roomIx)); else line = -1; } else voice.pause(); playing(); };
   voice.ontimeupdate = () => { const c = cues[rooms[loaded]?.id]; if (!c || !touring) return; let k = -1; c.lines.forEach((l, i) => { if (voice.currentTime + .15 >= l[0]) k = i; }); if (k >= 0 && k !== line) { line = k; caption(c.lines[k][1]); if (!held) shot(rooms[loaded], k); } };
   voice.onended = () => { if (!touring) return; caption(''); if (loaded < rooms.length - 1) wait = 1.2; else { touring = false; playing(); const e = rooms.at(-1).exhibits.find(e => e.board); if (e) open(e); } };
-  function shot(r, k) { const id = r.shots?.[k]; if (id === undefined) return; if (id === null) { if (lastShot) fly(poseRoom(roomIx), 1.5); lastShot = null; return; } const e = r.exhibits.find(e => e.id === id); if (e) { if (lastShot === e) return; lastShot = e; if (e.mix) { e.mix.value = 0; e.clock = 0; } fly(poseExhibit(e), 1.6); } }
+  function shot(r, k) { const id = r.shots?.[k]; if (id === undefined) return; if (id === null) { if (lastShot) fly(poseRoom(roomIx), 1.5); lastShot = null; return; } const [name, side] = id.split(':'), e = r.exhibits.find(e => e.id === name); /* 'voorhees:now' keeps a then/now pair on the side the narrator speaks of */ if (e) { if (e.mix) { e.hold = side ? +(side === 'now') : null; if (lastShot !== e) { e.mix.value = e.hold ?? 0; e.clock = 0; } } if (lastShot === e) return; lastShot = e; fly(poseExhibit(e), 1.6); } }
 
   /* ----- controls step back when nobody touches them ----- */
   let still = 0, asleepTap = false;
@@ -208,7 +208,7 @@ async function start() {
     if (wait > 0 && (wait -= real) <= 0 && touring) goRoom(roomIx + 1, 1.15); prompt(real);
     reading(real);
     const here = roomAt(me.pos.z), r = rooms[here]; if (!flight && !jump && !openEx && !body.contains('lobby') && here !== roomIx && !touring) arrive(here);
-    for (const e of world.pictures) { e.clock = (e.clock ?? 5 * (e.p.x > 0)) + dt; const c = e.clock % 20, auto = smooth((c - 5) / 3.2) - smooth((c - 15.5) / 3.2); if (openEx === e) { if (!e.touch) { e.mix.value = auto; dial.value = auto; } } else e.mix.value = calm ? 0 : auto; }
+    for (const e of world.pictures) { e.clock = (e.clock ?? 5 * (e.p.x > 0)) + dt; const c = e.clock % 20, auto = smooth((c - 5) / 3.2) - smooth((c - 15.5) / 3.2); if (openEx === e) { if (!e.touch) { e.mix.value = auto; dial.value = auto; } } else if (e.hold != null && lastShot === e) e.mix.value += clamp(e.hold - e.mix.value, -dt / 2.5, dt / 2.5); else e.mix.value = calm ? 0 : auto; }
     shift += (shiftGoal - shift) * Math.min(1, dt * 5); if (Math.abs(shift) > .5) camera.setViewOffset(innerWidth, innerHeight, shift, 0, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
     // A visitor breathes and shifts weight; walking adds the slightest rise and fall
     camera.position.copy(me.pos); let yaw = me.yaw, pitch = me.pitch; if (!calm) { sway += dt; const step = Math.sin(sway * Math.PI * 2 * 1.75) * walking; camera.position.y += Math.sin(sway * 1.45) * .0022 + step * .0055; camera.position.x += drift(sway * .23, 3) * .004; yaw += drift(sway * .19, 11) * .0024 + (body.contains('lobby') ? Math.sin(t * .11) * .045 : 0); pitch += drift(sway * .27, 23) * .0016; }
