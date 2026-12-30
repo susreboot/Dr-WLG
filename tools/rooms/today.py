@@ -1,7 +1,7 @@
 """Today: a classroom on the West Columbia campus. Morning sun through wide windows, desks a little out of line, a clean blackboard at the end of the tour."""
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from school import *
-import kit, school
+import kit, school, today_things as Q, today_prints as PR
 RAY = (1, .32, -.375); outdoors('wlg_grounds_today', 1, True, RAY)
 start('today', 9, 11, 3, ambience='classroom', exposure=1.55); room['last'] = True; H, L, T = 4.5, 5.5, 3
 sky('wlg_grounds_today', 4.5, view_exposure=1.0); sun(RAY, 46, (1, .86, .67), .55); beyond('F', (.75, .72, .64), .10)
@@ -48,19 +48,13 @@ shade = mat('roller shade', 'rough_linen', .30, (1.0, .92, .76), 1, thin=.32); l
 brass = mat('brass', color=(.78, .52, .20), rough=.28, metal=1.0)
 navy = mat('navy cloth', 'denim_fabric', .5, (.42, .55, .95), 1); olive = mat('olive cloth', 'denim_fabric', .5, (.95, .95, .50), 1); wine = mat('wine cloth', 'denim_fabric', .5, (1.6, .42, .42), 1); strap = mat('strap', color=(.035, .035, .04), rough=.8)
 yellow = mat('safety yellow', color=(.80, .47, .035), rough=.32); red = mat('red', color=(.48, .035, .025), rough=.35); blue = mat('blue', color=(.05, .13, .30), rough=.45)
+keys = mat('black plastic', color=(.022, .022, .024), rough=.5); camo = mat('camo', files=Q.camo(), size=.4, rough=1, res=512); bench = mat('bench top', files=Q.butcher(), size=1.0, rough=1); pine = mat('pine', 'oak_veneer_01', .9, (1.75, 2.15, 3.0), .95, nscale=.4); hide = mat('tan leather', 'brown_leather', .4, (1.5, 1.1, .75), .9); black = mat('black leather', 'brown_leather', .35, (.30, .62, 1.5), .75); wool = mat('beret wool', color=(.018, .020, .030), rough=1)
+gold = mat('gilt', color=(.80, .58, .20), rough=.22, metal=1.0); iron = mat('cast iron', color=(.16, .15, .145), rough=.55, metal=.8); lens = mat('safety lens', color=(.93, .96, .97), rough=.05, glass=True); gypsum = mat('plasterboard', color=(.70, .68, .62), rough=.95); laminate = mat('grey laminate', color=(.050, .051, .056), rough=.42); clear = mat('clear plastic', color=(.70, .78, .82), rough=.14)
+cutout = mat('cut paper', color=(.82, .77, .63), rough=.95); felt = mat('green backing', color=hexc('#356553'), rough=1); gilded = mat('yellow border', color=(.76, .50, .10), rough=.9); buff = mat('blue card', color=(.16, .27, .42), rough=.95); tape = mat('painter tape', color=(.055, .21, .47), rough=.85)
 usa = mat('flag us', files={'d': us_flag().save(f'{ART}/us.png') or f'{ART}/us.png'}, size=1, rough=.75, thin=.35, res=1024); sc = mat('flag sc', files={'d': sc_flag().save(f'{ART}/sc.png') or f'{ART}/sc.png'}, size=1, rough=.75, thin=.35, res=1024)
 
 # ---------- printed things ----------
 S = Sheet('today prints'); S.add('dial', 420, 420, dial)
-def card(a, b, bg, i):   # words from js/content.js
-    def go(d, w, h, im):
-        k = w / 1.32; im.paste(C(bg), (0, 0, w, h)); y = .19 * k
-        for l in wrap(d, a, font('besley', .160 * k), w - .18 * k): d.text((.10 * k, y), l, font=font('besley', .160 * k), fill=C('#1c1a19')); y += .182 * k
-        y += .06 * k
-        for l in wrap(d, b, font('sans', .105 * k), w - .18 * k): d.text((.10 * k, y), l, font=font('sans', .105 * k), fill=C('#3a3632')); y += .135 * k
-    return go
-CARDS = [('14 weeks', 'on campus, each session', '#fbf6e8'), ('GED', 'the goal for the classroom', '#f4d98a'), ('Army JROTC', 'uniforms and leadership', '#d7e6df'), ('Building and automotive', 'hands-on trades', '#fbf6e8'), ('Forklift and OSHA 10', 'safety courses', '#f0c9b8'), ('Next step', 'technical college links', '#d9e2f0')]
-for i, (a, b, c) in enumerate(CARDS): S.add(f'card{i}', 480, 356, card(a, b, c, i))
 def poster_order(d, w, h, im):
     im.paste(C('#f6f1e2'), (0, 0, w, h)); d.rectangle((0, 0, w, h * .16), fill=C('#2f5a4c')); d.text((w / 2, h * .082), 'Order of operations', font=font('besley', h * .062), fill=C('#fbf6e8'), anchor='mm')
     for i, (a, b, c) in enumerate((('( )', 'Parentheses', '#c8483a'), ('x²', 'Exponents', '#d58a2c'), ('× ÷', 'Multiply and divide', '#3f7f68'), ('+ −', 'Add and subtract', '#35597f'))): y = h * (.21 + i * .19); d.rounded_rectangle((w * .07, y, w * .31, y + h * .155), 14, fill=C(c)); d.text((w * .19, y + h * .078), a, font=font('sans6', h * .07), fill=(255, 255, 255), anchor='mm'); d.text((w * .36, y + h * .078), b, font=font('sans6', h * .043), fill=C('#22282a'), anchor='lm')
@@ -69,22 +63,7 @@ def poster_fractions(d, w, h, im):
     for i, n in enumerate((1, 2, 3, 4, 6, 8)):
         y = h * (.15 + i * .135)
         for k in range(n): a, b = w * (.07 + .86 * k / n), w * (.07 + .86 * (k + 1) / n); d.rectangle((a, y, b, y + h * .115), fill=C(('#c8483a', '#d58a2c', '#e2bf4a', '#3f7f68', '#35597f', '#7a5b86')[i]), outline=C('#f3f0e6'), width=4); d.text(((a + b) / 2, y + h * .058), '1' if n == 1 else f'1/{n}', font=font('sans6', h * .045), fill=(255, 255, 255), anchor='mm')
-def poster_paragraph(d, w, h, im):
-    im.paste(C('#f8f3e3'), (0, 0, w, h)); d.text((w * .08, h * .05), 'Build a paragraph', font=font('besley', h * .058), fill=C('#8a3328'))
-    for i, (a, b) in enumerate((('Say it', 'One clear main idea'), ('Show it', 'Facts and examples'), ('Explain it', 'Why it matters'), ('Close it', 'Bring it back home'))): y = h * (.18 + i * .195); d.rectangle((w * .08, y, w * .92, y + h * .165), fill=C(('#e9c46a', '#a9cdbb', '#b9cce0', '#efb7a2')[i])); d.text((w * .13, y + h * .03), a, font=font('besley', h * .048), fill=C('#22282a')); d.text((w * .13, y + h * .097), b, font=font('sans', h * .036), fill=C('#22282a'))
-S.add('order', 360, 496, poster_order); S.add('fractions', 360, 496, poster_fractions); S.add('paragraph', 360, 496, poster_paragraph)
-def flyer(head, bg, ink, seed=1, big=.10):
-    def go(d, w, h, im):   # headings come from js/content.js; the small print is only the look of print
-        g = random.Random(seed); im.paste(C(bg), (0, 0, w, h)); y = h * .08
-        for l in wrap(d, head, font('besley', h * big), w * .84): d.text((w * .08, y), l, font=font('besley', h * big), fill=C(ink)); y += h * big * 1.15
-        y += h * .05; k = tuple((a * 2 + b * 3) // 5 for a, b in zip(C(ink), C(bg))); i = 0
-        while y < h * .90:
-            x = w * .08; end = w * (.92 if i % 4 < 3 else g.uniform(.4, .7))
-            while x < end: q = g.uniform(.02, .10) * w; d.rounded_rectangle((x, y, min(x + q, end), y + h * .012), 2, fill=k); x += q + w * .016
-            y += h * .046; i += 1
-    return go
-FLY = [('Garden', '#cfe3c4', '#1f4a2c'), ('Army JROTC', '#f0c9b8', '#4a1f17'), ('Forklift safety', '#f4d98a', '#3c2a08'), ('GED', '#fbf8ee', '#1c1a19'), ('Building construction', '#d9e2f0', '#1d2c44'), ('Automotive', '#f6f2e6', '#7a2a1e')]
-for i, (a, b, c) in enumerate(FLY): S.add(a + '!', 250, 325, flyer(a, b, c, i))
+S.add('order', 480, 662, poster_order); S.add('fractions', 480, 662, poster_fractions)
 def worksheet(d, w, h, im):
     im.paste((250, 249, 245), (0, 0, w, h)); f = font('sans', h * .030)
     for i, t in enumerate(('3x + 5 = 20', '2(x − 4) = 10', 'x / 3 + 1 = 6', '7x = 4x + 12', '5 − 2x = −9', '½x + 8 = 11', '4(x + 1) = 28', '9 = 3x − 6')): x, y = w * (.08 + .47 * (i % 2)), h * (.09 + .22 * (i // 2)); d.text((x, y), f'{i + 1}.  {t}', font=f, fill=(30, 30, 34)); 
@@ -101,24 +80,7 @@ def screen(d, w, h, im):
     im.paste(C('#f4f6f7'), (0, 0, w, h)); d.rectangle((0, 0, w, h * .10), fill=C('#2f5a4c')); d.rectangle((0, h * .10, w * .22, h), fill=C('#dfe7e4')); d.text((w * .26, h * .16), 'Solve for x', font=font('besley', h * .085), fill=C('#1c1a19')); d.text((w * .26, h * .32), '7x = 4x + 12', font=font('sans6', h * .10), fill=C('#35597f'))
     for i in range(4): d.rounded_rectangle((w * .26, h * (.50 + i * .115), w * .72, h * (.585 + i * .115)), 8, fill=C('#ffffff'), outline=C('#aebbb7'), width=2); d.text((w * .29, h * (.542 + i * .115)), f'x = {(3, 4, 6, 12)[i]}', font=font('sans', h * .05), fill=C('#33393b'), anchor='lm')
     for i in range(6): d.rounded_rectangle((w * .03, h * (.16 + i * .09), w * (.12 + .02 * (i * 5 % 4)), h * (.185 + i * .09)), 4, fill=C('#9fb3ab'))
-S.add('screen', 640, 400, screen); S.material(.6)
-def mission_art():
-    W_, H_ = 2048, 1152; im = Image.new('RGB', (W_, H_), C('#27503f')); d = ImageDraw.Draw(im); q = 196; q *= min(1, (W_ - 300) / d.textlength('Why stop learning?', font=font('besley', q))); d.text((132, 120), 'Why stop learning?', font=font('besley', q), fill=C('#fbf3dc')); y = 430; d.rectangle((140, 368, 420, 376), fill=C('#e2b94f'))
-    f = font('sans', 80)
-    for l in wrap(d, 'It is still the school’s motto. The students have changed, from mill and farm workers to veterans to teenagers starting over. The offer has not: come and live here a while, work hard, and begin again.', f, W_ - 290): d.text((134, y), l, font=f, fill=C('#f3ecd8')); y += 117
-    p = f'{ART}/mission.png'; im.save(p); return p
-missionm = mat('mission panel', files={'d': mission_art()}, size=1, rough=.55, res=2048)
-def white_art():
-    """Whiteboard after a lesson: marker, smears that never quite came off."""
-    W_, H_ = 1536, 1152; im = Image.new('RGB', (W_, H_), (240, 242, 241)); g = random.Random(3); sm = Image.new('L', (W_, H_), 0); q = ImageDraw.Draw(sm)
-    for _ in range(26): x, y, l = g.random() * W_, g.random() * H_, g.uniform(80, 300); q.line((x, y, x + l, y + g.uniform(-40, 40)), fill=g.randint(10, 34), width=g.randint(20, 46))
-    im.paste((150, 165, 185), (0, 0), sm.filter(ImageFilter.GaussianBlur(12))); ink = Image.new('L', (W_ * 1, H_), 0); layers = []
-    def put(x, y, t, s, c, a=0): k = Image.new('L', (W_, H_), 0); ImageDraw.Draw(k).text((x, y), t, font=font('hand', s), fill=235, stroke_width=2, stroke_fill=235); k = k.rotate(a, center=(x, y), resample=Image.BICUBIC); im.paste(c, (0, 0), k)
-    bl, gr, rd = (28, 44, 104), (20, 96, 66), (176, 38, 32)
-    put(90, 60, 'Solve for x', 74, bl, 1); put(110, 250, '3x + 5 = 20', 92, bl, .6); put(196, 420, '3x = 15', 92, bl, -.4); put(270, 590, 'x = 5', 92, gr, .5)
-    d = ImageDraw.Draw(im); d.arc((235, 560, 640, 760), 12, 372, fill=rd, width=7); d.line([(960, 830), (1390, 824), (964, 520), (958, 832)], fill=bl, width=8, joint='curve'); d.line([(962, 786), (1006, 785), (1005, 829)], fill=bl, width=6); put(890, 610, 'a', 66, rd); put(1130, 822, 'b', 66, rd); put(1190, 560, 'c', 66, rd); put(905, 330, 'a² + b² = c²', 76, gr, 1)
-    p = f'{ART}/white.png'; im.save(p); return p
-whitem = mat('whiteboard', files={'d': white_art()}, size=1, rough=.22, res=1024)
+S.add('screen', 640, 400, screen); S.material(.6); P = PR.papers(); P.material(.8); B_ = PR.boards(); B_.material(.75)
 def black_art():
     """A washed board: long faint sweeps of the eraser, a paler band where hands reach, cloudier towards the tray."""
     W_, H_ = 2048, 620; im = Image.new('L', (W_ + 400, H_ + 400), 0); d = ImageDraw.Draw(im); g = random.Random(21)
@@ -175,11 +137,9 @@ ALU = [(0, 0), (0, .022), (.003, .026), (.026, .026), (.03, .022), (.03, 0)]; WO
 BX, BZ0, BZ1 = 2.02, .94, 2.16
 rimmed('B', -BX, BX, BZ0, BZ1, oak, WOOD, chalk, True); box((-BX - .04, L - .095, BZ0 - .045), (BX + .04, L - .004, BZ0 - .030), oak, .004, 0); box((-BX - .04, L - .099, BZ0 - .045), (BX + .04, L - .090, BZ0 - .014), oak, .003, 0)
 anchor('board', (0, L - .013, (BZ0 + BZ1) / 2), (0, -1, 0), 2 * BX, BZ1 - BZ0, view=(0, L - 3.05, 1.62), to=(0, L, 1.60))
-felt = forest
-for x, t in ((-.62, .08), (1.24, -.15)): move([box((-.065, -.024, 0), (.065, .024, .022), felt, .003), box((-.065, -.024, .022), (.065, .024, .036), oak, .003)], (x, L - .052, BZ0 - .030), t)
+for x, t in ((-.62, .08), (1.24, -.15)): move([box((-.065, -.024, 0), (.065, .024, .022), forest, .003), box((-.065, -.024, .022), (.065, .024, .036), oak, .003)], (x, L - .052, BZ0 - .030), t)
 for i, x in enumerate((-1.5, -1.38, .15, .82, .93)): tube([(x, L - .055 + .006 * (i % 3), BZ0 - .0245), (x + (.075, .04, .078, .03, .06)[i], L - .050, BZ0 - .0245)], .0055, enamel if i % 4 else yellow, 8)
-WY = 4.05; rimmed('R', WY - .73, WY + .73, 1.22, 2.315, alu, ALU, whitem, True); box((H - .075, WY - .62, 1.185), (H - .010, WY + .62, 1.193), alu, .002, 1)
-for i, m in enumerate((blue, red, forest)): tube([(H - .045, WY + .3 - i * .16, 1.202), (H - .043, WY + .18 - i * .16, 1.202)], .0085, m, 10); tube([(H - .0432, WY + .195 - i * .16, 1.202), (H - .043, WY + .16 - i * .16, 1.202)], .0092, dark, 10)
+
 def letters(text, side, u, z, size, material, depth=.018, off=.010):
     c = bpy.data.curves.new('letters', 'FONT'); c.font = bpy.data.fonts.load(f'{ROOT}/assets/fonts/{FONTS["besley"]}.woff2', check_existing=True); c.body = text; c.size = size; c.extrude = depth / 2; c.resolution_u = 2; c.align_x = 'CENTER'; c.space_character = 1.03
     o = bpy.data.objects.new('letters', c); bpy.context.scene.collection.objects.link(o); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = bpy.data.objects.new('letters', me); bpy.context.scene.collection.objects.link(o); me.materials.clear(); me.materials.append(material); [me.uv_layers.remove(q) for q in list(me.uv_layers)]; me.transform(Matrix.Translation((0, 0, depth / 2)))
@@ -187,20 +147,34 @@ def letters(text, side, u, z, size, material, depth=.018, off=.010):
 letters('Why stop learning?', 'B', 0, 2.40, .40, forest)
 clock((3.65, L - .002, 2.50), (0, -1, 0), dark, S, 'dial', .155, 8, 20, dark)
 def poster(key, side, u, z, w, h, t=0): n = V(INTO[side]); b = {'B': (u, L - .004, z), 'F': (u, -L + .004, z), 'R': (H - .004, u, z)}[side]; p = printed(S, key, b, n, w, h, t, .003, .012, 5); p['fine'] = .2; return p
-poster('fractions', 'B', -3.55, 1.72, .60, .827, -.008)
-for x, k, f, s in ((-2.44, 'us', usa, 1), (2.46, 'sc', sc, 0)):
-    staff(x, L - .32, brass, oak, 2.42); drape(k + '2' if k == 'sc' else k, f, (x, L - .32, 2.38), math.pi + .25 if s else -.3, flip=False, **({'spread': .72, 'dip': .24} if k == 'sc' else {}))
+poster('fractions', 'B', -3.62, 1.76, .60, .827, -.008)
+for x, k, f, s in ((-2.44, 'us', usa, 1), (2.36, 'sc', sc, 0)):
+    staff(x, L - .32, brass, oak, 2.42); drape(k + '2' if k == 'sc' else k, f, (x, L - .32, 2.38), math.pi + .25 if s else -.03, flip=False, **({'spread': .72, 'dip': .24} if k == 'sc' else {}))
 
 # ---------- right wall ----------
-MW, MH = 2.56, 1.44; mc = -1.95
-rimmed('R', mc - MW / 2, mc + MW / 2, 1.18, 1.18 + MH, oak, WOOD, missionm, True)
-anchor('mission', (H - .013, mc, 1.18 + MH / 2), (-1, 0, 0), MW, MH, view=(1.45, mc - .35, 1.62), to=(H, mc, 1.72), hit=(.2, MH, MW))
-CW, CH, cc = 2.70, 1.34, 1.62; cz = 1.72; rimmed('R', cc - CW / 2, cc + CW / 2, cz - CH / 2, cz + CH / 2, oak, WOOD, corkm)
+def sheetup(sheet, key, p, n, w, h, t=0, back=None, grow=.022, bow=.004, lift=.02, off=.004):
+    """Paper on a board, on a coloured card a little larger than itself. The card is not quite straight either."""
+    n = V(n); p = V(p)
+    if back: b = kit.obj('card', [(-w / 2 - grow, -h / 2 - grow, 0), (w / 2 + grow, -h / 2 - grow, 0), (w / 2 + grow, h / 2 + grow, 0), (-w / 2 - grow, h / 2 + grow, 0)], [(0, 1, 2, 3)], back, coll='vx'); b.matrix_basis = Matrix.Translation(p + n * .0015) @ n.to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Matrix.Rotation(t * .4, 4, 'Z'); boxuv(b); b['fine'] = .2
+    q = printed(sheet, key, p + n * off, n, w, h, t, bow, lift, 5); q['fine'] = .2; return q
 pins = [red, forest, yellow]
 def pin(c, n): lathe([(0, 0), (.0055, 0), (.0055, .004), (.003, .006), (.004, .010), (0, .011)], pins[R.randrange(3)], (0, 0, 0), 8).matrix_basis = Matrix.Translation(c) @ V(n).to_track_quat('Z', 'Y').to_matrix().to_4x4()
-for i in range(6): u, z = cc - (i % 3 - 1) * .86, cz + (.305 if i < 3 else -.305) + (.008, -.012, .010, -.006, .012, -.010)[i]; p = printed(S, f'card{i}', (H - .014, u, z), (-1, 0, 0), .74, .549, (.012, -.02, .015, -.014, .02, -.01)[i], .005, .03, 5); p['fine'] = .2; [pin((H - .016, u + s * .33, z + .25), (-1, 0, 0)) for s in ((-1, 1) if i % 2 else (0,))]
+def strip(p, n, w=.055, h=.019, t=0, m=None):
+    n = V(n); o = kit.obj('tape', [(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)], [(0, 1, 2, 3)], m or tape, coll='vx'); o.matrix_basis = Matrix.Translation(p) @ n.to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Matrix.Rotation(t, 4, 'Z'); boxuv(o); return o
+MW, MH = 2.50, 1.44; mc = -2.15; WR = (-1, 0, 0)
+rimmed('R', mc - MW / 2, mc + MW / 2, 1.18, 1.18 + MH, oak, WOOD, felt); Q.scallops('R', mc - MW / 2, mc + MW / 2, 1.18, 1.18 + MH, gilded, off=.013)
+letters('Why stop learning?', 'R', mc, 2.255, .245, cutout, .0025, .0165)
+for i, (u, z, h, t) in enumerate(((.79, 1.665, .527, .018), (0, 1.70, .527, -.012), (-.79, 1.655, .527, .010))): sheetup(B_, f'mission{i}', (H - .012, mc + u, z), WR, .74, h, t, gilded if i == 1 else buff); [pin((H - .021, mc + u + s * .33, z + h / 2 - .025), WR) for s in (-1, 1)]
+anchor('mission', (H - .013, mc, 1.18 + MH / 2), (-1, 0, 0), MW, MH, view=(1.45, mc - .35, 1.62), to=(H, mc, 1.78), hit=(.2, MH, MW))
+CW, CH, cc = 2.70, 1.34, 1.75; cz = 1.75; rimmed('R', cc - CW / 2, cc + CW / 2, cz - CH / 2, cz + CH / 2, oak, WOOD, corkm)
+sl = kit.obj('strip', [(H - .0135, cc + a * .98, cz + CH / 2 - .125 + b * .083 + a * .004) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0)], felt, coll='vx'); boxuv(sl); sl.data.polygons[0].normal.x > 0 and sl.data.flip_normals(); letters('What students do here', 'R', cc, cz + CH / 2 - .175, .150, cutout, .0025, .0155)
+for i in range(6):
+    u, z = cc - (i % 3 - 1) * .86, cz + (.20 if i < 3 else -.355) + (.006, -.008, .010, -.006, .008, -.008)[i]; t = (.012, -.02, .015, -.014, .02, -.01)[i]; sheetup(B_, f'card{i}', (H - .013, u, z), WR, .655, .480, t, (gilded, buff, wine, buff, forest, gilded)[i])
+    [pin((H - .021, u + s * .29, z + .215), WR) for s in ((-1, 1) if i % 2 else (0,))]
 anchor('week', (H - .014, cc, cz), (-1, 0, 0), CW, CH, view=(1.45, cc - .3, 1.62), to=(H, cc, 1.70), hit=(.2, CH, CW))
-
+# photographs from the school's own website, in plain black frames
+THIN = [(0, 0), (0, .020), (.002, .023), (.013, .023), (.015, .021), (.015, 0)]; mount = mat('photo mount', color=(.83, .82, .79), rough=.9); pf = dict(profile=THIN, border=.045, wire=False)
+framed('shop', 'todayShop', 'R', -.25, 2.05, keys, mount, w=.80, **pf); framed('auto', 'todayAuto', 'R', -.25, 1.345, keys, mount, w=.80, **pf); framed('jrotc', 'todayJrotc', 'R', 3.72, 1.80, keys, mount, w=.98, **pf); framed('colleges', 'todayMidlands', 'F', -1.62, 1.74, keys, mount, w=1.16, **pf)
 # ---------- shelves, cabinets and what is on them ----------
 COL = [forest, blue, red, enamel, oak, dark, grey]
 def books(x0, x1, z, seed, side, at, **k): return move(bookrow(x0, x1, z, COL, page, seed=seed, **k), at, side)
@@ -221,7 +195,7 @@ solid(-H, lows[0] - LW / 2, -H + .34, lows[-1] + LW / 2)
 # on the window sills and the shelves: seedlings for the garden, books, a hard hat
 def on(name, p, turn=0, scale=1, tris=None, **k): return scan(name, p, turn, scale, tris, **k)
 SX = -H + .17; SZ = .764; LW = 1.36
-on('potted_plant_02', (SX + .01, -4.05, SZ), .8, .46, 1900); on('potted_plant_04', (SX, -2.95, SZ), 0, .85, 900); on('potted_plant_04', (SX + .02, -2.72, SZ), 2, .7, 900); on('potted_plant_02', (SX, 3.62, SZ), 2.4, .40, 1700)
+on('potted_plant_02', (SX + .01, -4.05, SZ), .8, .46, 1900); on('potted_plant_02', (SX, 3.62, SZ), 2.4, .40, 1700)
 soil = mat('soil', color=(.045, .028, .018), rough=1); leaf = mat('seedling', color=(.13, .30, .06), rough=.6, thin=.5)
 def seedlings(y0, seed):
     g = random.Random(seed); x0, z = -H + .06, SZ; w, l = .24, .50; box((x0, y0, z), (x0 + w, y0 + l, z + .012), dark, .003); v, f = [], []
@@ -235,6 +209,15 @@ def seedlings(y0, seed):
     o = obj('seedlings', v, f, leaf, True, coll='vx'); boxuv(o)
 seedlings(-1.80, 1); seedlings(-1.22, 2)
 box((-H + .02, -1.86, SZ + .000), (-H + .32, -.66, SZ + .003), grey, 0)
+for y, x, a in ((-1.76, .10, .1), (-1.55, .24, -.2), (-1.18, .12, .05), (-.96, .25, .15)): move(box((-.006, -.001, 0), (.006, .001, .11), enamel, .0005, 0), (-H + x, y, SZ + .04), a + 1.4)
+def G(name, p, t=0, s=1, n=1500, lay=None):
+    """A small scanned thing. lay: 'X' or 'Y' lays an upright scan on its side."""
+    o = scan(name, (0, 0, 0), 0, s, n, res=512); d = f'{CACHE}/ph/{name}/textures/{name}_'; m = mat(name + ' scan', maps={k: kit._webp(f'{d}{q}_1k.jpg', f'{name}_{q}_512', 512, 84) for k, q in (('d', 'diff'), ('n', 'nor_gl'), ('r', 'arm'))}, metal=1.0)   # the kit takes the colour of a "metal_..." or "alarm" scan for its gloss
+    for q in o:
+        if q['bake'] == 'vx': q.data.materials.clear(); q.data.materials.append(m)
+    if lay: r = Matrix.Rotation(math.pi / 2, 4, lay); [setattr(q, 'matrix_basis', r @ q.matrix_basis) for q in o]; bpy.context.view_layer.update(); z = min((q.matrix_basis @ v.co).z for q in o for v in q.data.vertices); move(o, (0, 0, -z))
+    return move(o, p, t)
+G('watering_can_metal_01', (SX + .01, -.42, SZ), 1.75, .92, 2600); G('trowel_01', (SX + .03, .78, SZ), .5, 1, 1100); G('garden_gloves_01', (SX, 1.08, SZ), 1.3, .95, 1700)
 move(bookrow(-.32, .30, 0, COL, page, seed=31, depth=.18), (-H + .30, .15, SZ), math.pi / 2)
 def pile(x, y, z, seed, n=3, t=0):
     g = random.Random(seed)
@@ -249,22 +232,33 @@ for i, y in enumerate((-2.64, -1.27)):
     move(case(LW, .74, .32, (.09, .42), oak), (H - .325, y, 0), -math.pi / 2); g = random.Random(70 + i)
     for z in (.09, .42): move(bookrow(-.62, -.62 + g.uniform(.5, 1.15), z, COL, page, seed=80 + i * 3 + int(z * 9), depth=.2), (H - .315, y, 0), -math.pi / 2)
 solid(H - .34, -3.33, H, -.58); pile(H - .17, -2.95, SZ, 41, 3, .15); on('potted_plant_02', (H - .19, -.90, SZ), 1.5, .44, 1700); move(bookrow(-.24, .20, 0, COL, page, seed=47, depth=.18), (H - .28, -1.75, SZ), -math.pi / 2)
-# steel cupboard with hard hats, front right
-cy = 4.05; box((H - .46, cy - .62, .06), (H, cy + .62, 1.02), grey, .006, 2); box((H - .43, cy - .60, 0), (H, cy + .60, .06), dark, 0); box((H - .4615, cy - .0015, .08), (H - .4600, cy + .0015, 1.0), dark, 0); solid(H - .48, cy - .64, H, cy + .64)
+# steel cupboard: what the cadets wear and win
+cy = 3.71; box((H - .46, cy - .60, .06), (H, cy + .60, 1.02), grey, .006, 2); box((H - .43, cy - .58, 0), (H, cy + .58, .06), dark, 0); box((H - .4615, cy - .0015, .08), (H - .4600, cy + .0015, 1.0), dark, 0); solid(H - .48, cy - .62, H, cy + .62)
+for s in (-1, 1):
+    for z in (.80, .83, .86, .89): box((H - .4606, cy + s * .30 - .07, z), (H - .4596, cy + s * .30 + .07, z + .008), dark, 0)
 for s in (-1, 1): box((H - .485, cy + s * .05 - .008, .50), (H - .460, cy + s * .05 + .008, .64), chrome, .004, 2)
-def hardhat(x, y, z, turn, m):
-    v, f = [], []; N, M = 36, 12
-    for j in range(M + 1):
-        t = j / M * math.pi / 2
-        for i in range(N): a = i / N * math.tau; r = math.cos(t) ** .75; rib = .006 * math.exp(-((math.sin(a) * r) / .16) ** 2) * (1 if j > 2 else j / 3); v.append((.138 * r * math.cos(a), .108 * r * math.sin(a), .030 + .118 * math.sin(t) ** .95 + rib))
-    for j in range(M):
-        for i in range(N): f.append((j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i))
-    k = len(v)
-    for i in range(N): a = i / N * math.tau; q = .012 + .042 * max(0, math.cos(a)) ** 1.5; v.append(((.138 + q) * math.cos(a), (.108 + q * .8) * math.sin(a), .024 - .010 * max(0, math.cos(a))))
-    for i in range(N): f.append((k + i, k + (i + 1) % N, (i + 1) % N, i))
-    o = obj('hat', v, f, m, True, coll='vx'); boxuv(o); o['fine'] = .1; return move(o, (x, y, z), turn)
-hardhat(H - .24, cy - .38, 1.0, 2.9, yellow); hardhat(H - .25, cy - .06, 1.0, 3.5, enamel); pile(H - .22, cy + .36, 1.02, 21, 4, .1)
-poster('order', 'B', 3.62, 1.72, .60, .827, .006)
+f, z = Q.folded(camo, n=4, seed=3); move(f, (H - .24, cy - .33, 1.02), -math.pi / 2 + .06); move(Q.patrol_cap(camo), (H - .25, cy - .32, 1.02 + z - .002), math.pi + .35)
+f, z = Q.folded(camo, n=3, seed=8, h=.015); move(f, (H - .23, cy + .03, 1.02), -math.pi / 2 - .05); move(Q.beret(wool, keys), (H - .27, cy + .03, 1.02 + z - .003), 2.2)
+move(Q.trophy(gold, dark, .285), (H - .16, cy + .30, 1.02), -math.pi / 2 + .2); move(Q.trophy(gold, oak, .245, False), (H - .13, cy + .47, 1.02), -math.pi / 2 - .1); move(Q.trophy(gold, dark, .215), (H - .27, cy + .44, 1.02), -math.pi / 2 + .5)
+[move(Q.boot(black, dark, strap, s), (H - .62, cy - .36 + s * .062, 0), math.pi / 2 + .10 + s * .04) for s in (-1, 1)]; solid(H - .86, cy - .50, H - .40, cy - .22)
+# trades bench under the board: building, cars, safety
+by = 1.75; bx = H - .30; move(Q.workbench(bench, grey, pine, 2.36, .56, .88), (bx, by, 0), -math.pi / 2); solid(H - .60, by - 1.2, H, by + 1.2); BZ = .8805
+def onb(o, u, v, t=0, z=BZ): return move(o, (bx - v, by - u, z), -math.pi / 2 + t)   # u: to the right as you face it, v: towards you
+onb(Q.hardhat(yellow, dark, keys), .92, .06, -1.2); onb(Q.hardhat(enamel, dark, keys), .56, -.08, -2.1); onb(Q.glasses(lens, keys), .67, .19, .25)
+o = Q.tool_belt(hide, keys, chrome, oak); [setattr(q, 'matrix_basis', Matrix.Rotation(-math.pi / 2, 4, 'X') @ q.matrix_basis) for q in o]; onb(o, -.70, -.02, .10, BZ + .012); T_ = lambda name, u, v, t, n, s=1, z=BZ, lay=None: G(name, (bx - v, by - u, z), -math.pi / 2 + t, s, n, lay)
+T_('cross_pein_hammer', -.30, .13, 1.2, 1100, lay='X'); T_('measuring_tape_01', -.12, -.02, .8, 1500); T_('Drill_01', .10, -.13, .4, 1900); onb(Q.rotor(iron, chrome), .27, .10); T_('combination_wrench', -.05, .18, 1.75, 900); T_('ratchet_wrench', .47, .20, 1.3, 1500, lay='X')
+printed(P, 'fly4', (bx - .10, by + .98, BZ + .0015), (0, 0, 1), .215, .279, -math.pi / 2 + .15, .002, .006, 4)
+T_('metal_toolbox', .72, -.02, .06, 3200, 1, .179)
+for i, (u0, u1, v, z) in enumerate(((-1.0, .30, -.16, .179), (-.96, .34, -.06, .179), (-1.02, .20, .04, .179), (-.98, .27, -.12, .218), (-.90, .32, -.01, .218), (-.94, .18, -.07, .257))): onb(box((u0, -v - .0445, 0), (u1, -v + .0445, .038), pine, .003, 0), 0, 0, 0, z)
+anchor('trades', (H - .32, by, .95), (-1, 0, 0), 2.3, .5, view=(2.55, by - .12, 1.62), to=(H - .28, by - .02, .90), hit=(.62, .95, 2.36))
+room['anchors']['trades']['p'][1] = .55
+# a practice piece of house wall stands on the floor beside it
+o = Q.wall_sample(pine, gypsum, blue, brass, enamel, chrome, .80, .80); t = Matrix.Rotation(-.10, 4, 'X')
+for q in o: q.matrix_basis = t @ q.matrix_basis
+move(o, (H - .185, .30, .004), -math.pi / 2); solid(H - .24, -.56, H, .32)
+# interactive display in the corner
+move(Q.display(keys, chrome, B_, 'lesson'), (3.80, 4.76, 0), -.64); solid(3.30, 4.36, H, 5.3)
+poster('order', 'F', 3.82, 1.80, .50, .69, .006)
 
 # ---------- desks and chairs ----------
 def desk0():
@@ -273,10 +267,16 @@ def desk0():
     for s in (-1, 1): o.append(tube([(s * .335, -.225, .012), (s * .300, -.200, h - .10), (s * .290, -.150, h - .036), (s * .290, .150, h - .036), (s * .300, .200, h - .10), (s * .335, .225, .012)], .0135, chrome, 7, k=3)); o += [lathe([(0, 0), (.016, 0), (.018, .006), (.017, .026), (0, .026)], dark, (s * .335, t * .225, 0), 7) for t in (-1, 1)]
     for q in o[:2]: q['fine'] = .09
     return o
-chair0 = on('SchoolChair_01', (0, 0, 0), math.pi, .88, 1850); dk = desk0(); gj = random.Random(12); DESKS = []
+def table(x, y, t):
+    """The two-seat table of the school's own classrooms: dark laminate, grey folding legs."""
+    o = [box((-.76, -.30, .717), (.76, .30, .7445), laminate, .003, 0), box((-.762, -.302, .720), (.762, .302, .741), dark, .003, 0), box((-.66, -.012, .685), (.66, .012, .717), grey, .002, 0)]; o[0]['fine'] = .09
+    for s in (-1, 1): o += [tube([(s * .60, -.255, .012), (s * .60, -.235, .60), (s * .60, -.20, .700), (s * .60, .20, .700), (s * .60, .235, .60), (s * .60, .255, .012)], .0125, grey, 8, k=3), tube([(s * .60, -.24, .30), (s * .60, .24, .30)], .009, grey, 7), tube([(s * .60, 0, .30), (s * .30, 0, .69)], .008, grey, 7)] + [lathe([(0, 0), (.017, 0), (.017, .024), (0, .024)], dark, (s * .60, q * .255, 0), 10) for q in (-1, 1)]
+    return move(o, (x, y, 0), t)
+chair0 = on('SchoolChair_01', (0, 0, 0), math.pi, .88, 1850); spare = dup(chair0, (0, 0, 0)); dk = desk0(); gj = random.Random(12); DESKS = []
 for r, y in enumerate((-2.75, -1.15, .45)):
     for c, x in enumerate((-3.20, -1.93, -.66, .61)):
-        px, py, t = x + gj.gauss(0, .035), y + gj.gauss(0, .06), gj.gauss(0, .055); DESKS.append((px, py, t)); dup(dk, (px, py, 0), t); out_ = {(0, 3): (.20, -.36, -.62), (1, 1): (.10, -.22, .42), (2, 2): (-.16, -.30, .75), (2, 0): (.02, -.05, .1), (1, 3): (.05, -.18, -.25)}.get((r, c), (gj.gauss(0, .03), gj.uniform(-.10, .06), gj.gauss(0, .12))); cx, cy_ = px + out_[0], py - .47 + out_[1]; dup(chair0, (cx, cy_, 0), t + out_[2]); solid(px - .36, py - .62, px + .36, py + .27)
+        if r == 2 and c % 2 == 0: TB = (x + .635 + gj.gauss(0, .03), y + gj.gauss(0, .03), gj.gauss(0, .02)); table(*TB)
+        px, py, t = x + gj.gauss(0, .035), y + gj.gauss(0, .06), gj.gauss(0, .055); s = (c % 2 * 2 - 1) * .37; (px, py, t) = (TB[0] + s * math.cos(TB[2]), TB[1] + s * math.sin(TB[2]), TB[2]) if r == 2 else (px, py, t); DESKS.append((px, py, t)); r < 2 and dup(dk, (px, py, 0), t); out_ = {(0, 3): (.20, -.36, -.62), (1, 1): (.10, -.22, .42), (2, 2): (-.16, -.30, .75), (2, 0): (.02, -.05, .1), (1, 3): (.05, -.18, -.25)}.get((r, c), (gj.gauss(0, .03), gj.uniform(-.10, .06), gj.gauss(0, .12))); cx, cy_ = px + out_[0], py - .47 + out_[1]; dup(chair0, (cx, cy_, 0), t + out_[2]); solid(px - .36, py - .62, px + .36, py + .27)
 drop(dk)
 # teacher's desk by the front window
 tx, ty = -2.95, 3.55; tt = -.10
@@ -287,7 +287,7 @@ for s in (-1, 1):
 teach[0]['fine'] = .1; move(teach, (tx, ty, 0), tt); solid(tx - .80, ty - .44, tx + .80, ty + .85); move(chair0, (tx + .12, ty + .72, 0), math.pi + .35)
 
 # ---------- things on the desks ----------
-shell = mat('laptop shell', color=(.42, .43, .45), rough=.38, metal=.6); keys = mat('black plastic', color=(.022, .022, .024), rough=.5)
+shell = mat('laptop shell', color=(.42, .43, .45), rough=.38, metal=.6)
 def at(i, u, v): x, y, t = DESKS[i]; return (x + u * math.cos(t) - v * math.sin(t), y + u * math.sin(t) + v * math.cos(t), .7455), t
 def sheetdown(key, i, u, v, a, w=.216, h=.279): p, t = at(i, u, v); q = printed(S, key, (p[0], p[1], p[2] + .0012), (0, 0, 1), w, h, t + a, .002, .006, 4); q['fine'] = .2
 def notebook(i, u, v, a, cover, keys_=('notes1', 'notes2')):
@@ -298,32 +298,52 @@ def pencil(i, u, v, a, m=yellow, z=0):
 def shut(i, u, v, a, cover):
     p, t = at(i, u, v); move([box((-.108, -.140, 0), (.108, .140, .012), cover, .002)], p, t + a)
 def bottle(x, y, z, m): lathe([(0, 0), (.033, 0), (.036, .004), (.036, .155), (.030, .180), (.022, .190), (.022, .196), (0, .196)], m, (x, y, z), 24); lathe([(0, .194), (.026, .194), (.026, .226), (.022, .232), (0, .232)], dark, (x, y, z), 20)
-notebook(3, -.02, -.06, .10, navy); pencil(3, .20, -.10, 1.2, z=.010); notebook(6, .03, -.05, -.12, wine, ('notes2', 'notes1')); pencil(6, -.10, .15, .2)
-sheetdown('worksheet', 7, -.10, -.03, .16); pencil(7, .09, -.02, 1.35); shut(7, .20, .08, -.2, forest)
+def put(o, i, u, v, a=0, z=0): p, t = at(i, u, v); return move(o, (p[0], p[1], p[2] + z), t + a)
+put(Q.open_book(P, 'pmath', 'pmath2', page, blue), 3, -.04, -.05, .07); put(Q.calculator(keys, grey, P, 'calc'), 3, .255, -.06, -.12); pencil(3, .06, -.17, .25, z=.0155)
 for i, a in ((2, .05), (9, -.08)): p, t = at(i, 0, .02); laptop(shell, keys, S, 'screen', p, t + a, 112)
-sheetdown('worksheet', 10, .06, -.04, -.10); shut(10, -.20, .05, .12, blue); shut(5, .02, -.02, -.25, red); sheetdown('worksheet', 5, -.16, .02, .3); shut(1, -.05, 0, .1, forest); pencil(1, .14, -.05, .8); notebook(11, 0, -.04, .06, forest); shut(4, .1, .04, .3, navy); sheetdown('worksheet', 0, 0, 0, -.06)
-for i, u, v, m in ((3, -.27, .17, blue), (9, .28, .16, forest), (6, .27, .17, chrome)): p, _ = at(i, u, v); bottle(*p, m)
+put(Q.patrol_cap(camo), 1, .20, .10, 2.0); put(Q.workbook(P, 'gedread', page, wine), 1, -.12, -.02, .14)
+put(Q.binder(enamel, page, chrome, label='blabel', sheet=P), 0, -.20, -.14, -.08); pencil(0, .18, -.05, 1.1)
+put(Q.open_binder(red, page, chrome, P, 'nline1', 'nline2'), 7, -.02, -.03, -.05); pencil(7, .12, -.10, .9, m=blue, z=.0225)
+notebook(6, .03, -.05, -.12, wine, ('notes2', 'notes1')); pencil(6, -.10, .15, .2)
+put(Q.workbook(P, 'gedsci', page, forest), 5, .10, .02, -.18); sheetdown('worksheet', 5, -.17, -.02, .10)
+f, z = Q.folded(camo, w=.31, d=.25, n=3, seed=5); put(f, 4, -.08, .04, .12); put(Q.workbook(P, 'gedsoc', page, navy), 4, -.07, .03, -.10, z)
+put(Q.binder(navy, page, chrome, thick=.05), 8, -.18, -.12, .05); put(Q.binder(red, page, chrome, thick=.038), 8, -.16, -.13, -.09, .0505); sheetdown('worksheet', 8, .28, -.06, -.12)
+p, t = at(10, .02, -.05); q = printed(P, 'pread', (p[0], p[1], p[2] + .0012), (0, 0, 1), .211, .280, t + .12, .002, .006, 5); q['fine'] = .2; pencil(10, .16, -.04, 1.3); put(Q.calculator(keys, grey, P, 'calc'), 10, -.20, .04, .3)
+put(Q.open_binder(blue, page, chrome, P, 'nline2', 'nline1'), 11, .02, -.04, .06); put(Q.workbook(P, 'gedmath', page, blue), 11, .20, .18, -1.45)
+for i, u, v, m in ((3, -.29, .17, blue), (9, .28, .16, forest), (6, .27, .17, chrome), (11, -.24, .20, clear)): p, _ = at(i, u, v); bottle(*p, m)
 # teacher's things
 def tp(u, v): return (tx + u * math.cos(tt) - v * math.sin(tt), ty + u * math.sin(tt) + v * math.cos(tt), .7555)
 laptop(shell, keys, S, 'screen', tp(.10, .06), tt + math.pi + .15, 105); pile(*tp(-.55, .02), 33, 3, .1); on('stationery_supplies', tp(.58, -.14), .4, 1, 1500)
 for k in range(5): q = tp(.50 + .004 * k, .16); s = printed(S, 'worksheet', (q[0], q[1], q[2] + .001 + k * .0012), (0, 0, 1), .216, .279, .03 * (k * 7 % 5 - 2) + tt)
 mug = lathe([(0, 0), (.036, 0), (.040, .004), (.041, .092), (.0385, .094), (.037, .090), (.036, .012), (0, .010)], forest, tp(-.24, -.20), 28); q = V(tp(-.24, -.20)); tube([q + V((.040, 0, .076)), q + V((.066, 0, .070)), q + V((.068, 0, .038)), q + V((.040, 0, .022))], .0048, forest, 8)
+move(Q.sanitizer(clear, 0, enamel, P, 'sani'), tp(.30, .24), tt + math.pi); move(Q.tissues(P, 'tissue', page), tp(-.50, .27), tt + .1)
 # bags
 B = lambda m, i, u, v, turn, lean, seed, k=1.0: backpack(m, strap, chrome, (DESKS[i][0] + u, DESKS[i][1] + v, 0), turn, lean, seed, k)
-B(navy, 3, .47, -.30, 1.2, -13, 1); B(olive, 6, -.46, -.12, -1.9, -9, 2, .95); B(wine, 11, .46, -.10, 1.75, -11, 5)
+B(navy, 3, .47, -.30, 1.2, -13, 1); B(blue, 6, -.46, -.12, -1.9, -9, 2, .95); B(wine, 11, .46, -.10, 1.75, -11, 5)
 
 # ---------- entry wall ----------
-rimmed('F', 1.25, 3.35, 1.12, 2.30, oak, WOOD, corkm)
-for k, x, z, t in (('Garden!', 1.55, 1.98, .03), ('GED!', 1.92, 1.86, -.02), ('Army JROTC!', 2.32, 1.99, .015), ('Automotive!', 2.72, 1.90, -.035), ('Building construction!', 1.68, 1.48, -.02), ('Forklift safety!', 2.12, 1.42, .03), ('Garden!', 2.98, 1.50, .02), ('GED!', 2.55, 1.46, -.01)): p = printed(S, k, (x, -L + .014, z), (0, 1, 0), .25, .325, t, .004, .03, 5); p['fine'] = .2; pin((x, -L + .016, z + .145), (0, 1, 0))
-poster('paragraph', 'F', -3.55, 1.80, .60, .827, .01)
-box((-2.75, -L, 1.50), (-1.05, -L + .02, 1.60), oak, .004, 0)
-for i in range(6): x = -2.60 + i * .28; tube([(x, -L + .02, 1.555), (x, -L + .06, 1.545), (x, -L + .075, 1.575)], .0055, chrome, 6); tube([(x, -L + .02, 1.525), (x, -L + .045, 1.515), (x, -L + .055, 1.532)], .0055, chrome, 6)
-backpack(olive, strap, chrome, (-2.32, -L + .155, 1.06), math.pi, 4, 7, .95); backpack(blue, strap, chrome, (-1.48, -L + .155, 1.06), math.pi, 3, 8, .92)
+rimmed('F', 1.35, 3.40, 1.12, 2.30, oak, WOOD, corkm); WF = (0, 1, 0)
+for k, (i, x, z, t, m) in enumerate(((0, 1.62, 1.95, .03, forest), (3, 2.03, 1.90, -.02, blue), (1, 2.44, 1.97, .015, wine), (5, 2.86, 1.91, -.03, None), (4, 1.70, 1.47, -.02, None), (2, 2.14, 1.44, .03, None), (0, 3.18, 1.62, .02, None), (3, 2.72, 1.45, -.012, gilded))): sheetup(P, f'fly{i}', (x, -L + .013, z), WF, .25, .325, t, m, .010, .003, .028); pin((x, -L + .021, z + .148), WF)
+for x, z, t in ((3.10, 2.08, .1), (3.20, 1.99, -.15), (2.40, 1.62, .06)): strip((x, -L + .0142, z), WF, .076, .076, t, gilded if z > 2 else cutout)
+box((-4.10, -L, 1.56), (-2.55, -L + .02, 1.66), oak, .004, 0); hooks = [-3.95 + i * .255 for i in range(6)]
+for x in hooks: tube([(x, -L + .02, 1.615), (x, -L + .06, 1.605), (x, -L + .075, 1.635)], .0055, chrome, 6); tube([(x, -L + .02, 1.585), (x, -L + .045, 1.575), (x, -L + .055, 1.592)], .0055, chrome, 6)
+for k, i in enumerate((2, 3, 4, 5)): h = Q.headphones(keys if k % 3 else grey, dark, chrome); [q.__setitem__('fine', .2) for q in h]; move(h, (hooks[i], -L + .064, 1.613), (.06, -.08, .03, .10)[k])
+backpack(olive, strap, chrome, (-3.88, -L + .155, 1.12), math.pi, 4, 7, .95)
+move(Q.vest(P, 'vest', keys, w=.27, h=.60), (H - .012, -3.70, 2.02), -math.pi / 2); q = lathe([(0, 0), (.016, 0), (.016, .004), (.005, .006), (.005, .022), (.009, .026), (0, .028)], chrome, seg=12); q.matrix_basis = Matrix.Translation((H, -3.70, 2.012)) @ Matrix.Rotation(-math.pi / 2, 4, 'Y')
 box((.80, -L, 1.02), (.875, -L + .006, 1.135), enamel, .002, 2); box((.832, -L + .004, 1.065), (.843, -L + .014, 1.09), enamel, .002)
+move(Q.extinguisher(red, keys, chrome, P, 'ext'), (1.09, -L, .78), math.pi); G('fire_alarm', (.98, -L + .0135, 1.36), math.pi, 1, 1300)
+box((-.165, -L, 2.44), (.165, -L + .045, 2.63), enamel, .006, 1); printed(P, 'exit', (0, -L + .0458, 2.535), WF, .30, .150, material=mat('exit sign', files={'d': f'{ART}/today papers.png'}, size=1, rough=.4, res=2048, emissive=None))
 lathe([(0, 0), (.14, 0), (.145, .008), (.165, .34), (.170, .345), (.165, .352), (.158, .345), (.138, .02), (0, .018)], grey, (1.02, -L + .24, 0), 32); solid(.84, -L, 1.2, -L + .42)
+for k in range(3): dup(spare, (2.25 + k * .012, -L + .36 + k * .045, k * .075), (.03, -.02, .04)[k])
+solid(1.98, -L, 2.52, -L + .72); drop(spare)
+lathe([(0, 0), (.165, 0), (.175, .012), (.205, .50), (.216, .505), (.216, .522), (.206, .525), (.198, .505), (.166, .02), (0, .02)], blue, (3.0, -L + .27, 0), 32); solid(2.76, -L, 3.24, -L + .52); backpack(navy, strap, chrome, (-3.15, -L + .17, 0), math.pi + .2, -9, 12)
+# filing cabinet with the printer; tape that marks where tables belong, and tape that stayed when a poster went
+move(Q.file_cabinet(grey, chrome, dark, P, 'flabel'), (-3.40, L - .29, 0), .02); move(Q.printer(enamel, keys, page, blue), (-3.41, L - .27, .721), -.03); solid(-3.62, L - .60, -3.18, L)
+for i, (x, y, t) in enumerate(((-3.30, .78, 0), (-3.36, .72, 1.57), (-1.80, .79, .05), (-.76, .78, 0), (.76, .77, -.04), (.82, .71, 1.6), (3.05, .55, 1.57), (3.05, 2.95, 1.55), (3.09, .52, 0), (3.09, 2.98, .03))): box((-.055, -.024, 0), (.055, .024, .0012), tape, 0).matrix_basis = Matrix.Translation((x, y, i % 2 * .0013)) @ Matrix.Rotation(t, 4, 'Z')
+for x, z, t in ((-2.42, 2.36, .5), (-.88, 2.33, -.6), (3.62, 1.36, .2)): strip((x, -L + .001, z), WF, .045, .018, t, cutout)
 # outlets, a cable, the plant by the board
-for s, u in (('R', -3.6), ('R', .1), ('B', -2.95)): b = {'R': (H, u), 'B': (u, L)}[s]; box((b[0] - (.006 if s == 'R' else .035), b[1] - (.035 if s == 'R' else .006), .38), (b[0] + (0 if s == 'R' else .035), b[1] + (.035 if s == 'R' else 0), .50), enamel, .002, 2)
-on('potted_plant_01', (-3.98, 4.92, 0), .6, 1.0, 6500, block=True)
+for s, u in (('R', -3.45), ('R', .43), ('B', -2.95)): b = {'R': (H, u), 'B': (u, L)}[s]; box((b[0] - (.006 if s == 'R' else .035), b[1] - (.035 if s == 'R' else .006), .38), (b[0] + (0 if s == 'R' else .035), b[1] + (.035 if s == 'R' else 0), .50), enamel, .002, 2)
+on('potted_plant_01', (-4.08, 4.90, 0), .6, 1.0, 6500, block=True)
 
 anchor('classroom', (-1.4, -1.1, .8), (.5, -.86, 0), 3.4, 1.2, view=(1.75, -3.95, 1.62), to=(-1.75, .15, .92), hit=(4.2, 1.1, 4.0))
 solid(-2.75, L - .5, -2.1, L); solid(2.2, L - .5, 2.8, L); room['stand'] = {'p': [1.05, 4.35], 'yaw': .12}
@@ -334,5 +354,6 @@ nt = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p
 for o in bpy.data.objects:
     if o.type == 'MESH': cn[o.name.split('.')[0] + ':' + (o.data.materials[0].name if o.data.materials else '')] += sum(len(p.vertices) - 2 for p in o.data.polygons)
 print('TOP', cn.most_common(24)); print('TRIS', nt, 'MATS', len(MATS), flush=True)
-V0 = {'enter': ((1.05, -4.7, 1.62), (-.35, 2.2, 1.35), 75), 'classroom': ((1.75, -3.95, 1.62), (-1.75, .15, .92), 65), 'board': ((0, 2.45, 1.62), (0, 5.5, 1.6), 72), 'mission': ((1.45, -2.3, 1.62), (4.5, -1.95, 1.72), 62), 'week': ((1.45, 1.32, 1.62), (4.5, 1.62, 1.70), 62), 'back': ((1.6, 4.3, 1.62), (-1.2, -4.5, 1.2), 75), 'sc': ((1.2, 2.9, 1.6), (2.9, 5.2, 1.7), 50), 'desk': ((1.05, -3.9, 1.30), (.2, -2.6, .75), 50), 'flag': ((-.6, 2.6, 1.6), (-3.2, 5.2, 1.4), 65)}
+V0 = {'enter': ((1.05, -4.7, 1.62), (-.35, 2.2, 1.35), 75), 'classroom': ((1.75, -3.95, 1.62), (-1.75, .15, .92), 65), 'board': ((0, 2.45, 1.62), (0, 5.5, 1.6), 72), 'mission': ((1.45, -2.5, 1.62), (4.5, -2.15, 1.78), 62), 'week': ((1.45, 1.45, 1.62), (4.5, 1.75, 1.70), 62), 'back': ((1.6, 4.3, 1.62), (-1.2, -4.5, 1.2), 75), 'sc': ((1.2, 2.9, 1.6), (3.9, 4.6, 1.4), 62), 'desk': ((1.05, -3.9, 1.35), (.35, -2.75, .75), 50), 'flag': ((-.6, 2.6, 1.6), (-3.2, 5.2, 1.2), 65),
+      'right': ((.9, -1.2, 1.62), (4.5, .9, 1.2), 78), 'trades': ((2.55, 1.63, 1.62), (4.22, 1.73, .90), 62), 'cadets': ((2.6, 3.4, 1.62), (4.4, 3.72, 1.25), 60), 'rail': ((-1.9, -3.2, 1.6), (-2.7, -5.5, 1.5), 70), 'sill': ((-3.0, -.6, 1.55), (-4.4, -.7, .8), 65), 'entry': ((1.6, -2.7, 1.62), (1.6, -5.5, 1.45), 75), 'tables': ((.9, -.6, 1.6), (-1.0, .5, .75), 62), 'photos': ((2.4, -.25, 1.6), (4.5, -.25, 1.35), 65), 'printer': ((-1.8, 3.2, 1.6), (-3.5, 5.3, 1.0), 55)}
 finish(V0)
