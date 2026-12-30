@@ -10,6 +10,36 @@ export const photos = {
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
  },
+ "lesson": {
+  "file": "assets/photos/lesson.jpg",
+  "kind": "then",
+  "date": "Undated",
+  "caption": "A lesson for grown-ups. From the school’s “100 years” collection.",
+  "alt": "A woman pours milk from a pitcher in front of a blackboard that says Drink milk every day, while men and women of all ages watch from wooden chairs",
+  "by": "Photographer not recorded; from the school’s website",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://willougray.org/"
+ },
+ "names": {
+  "file": "assets/photos/names.jpg",
+  "kind": "then",
+  "date": "Undated",
+  "caption": "Writing their names. From the school’s “100 years” collection.",
+  "alt": "Two young men write their names in chalk on a blackboard",
+  "by": "Photographer not recorded; from the school’s website",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://willougray.org/"
+ },
+ "sewing": {
+  "file": "assets/photos/sewing.jpg",
+  "kind": "then",
+  "date": "Undated",
+  "caption": "At the sewing machines. From the school’s “100 years” collection.",
+  "alt": "Seven young men gather round two Singer sewing machines",
+  "by": "Photographer not recorded; from the school’s website",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://willougray.org/"
+ },
  "laurensCourt": {
   "file": "assets/photos/laurensCourt.jpg",
   "kind": "then",
