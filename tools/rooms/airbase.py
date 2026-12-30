@@ -115,25 +115,6 @@ def speckle():
         q = random.Random(2); im.paste((34, 52, 78), (0, 0, *im.size)); S = im.size[0]
         for _ in range(5200): x, y, r = q.random() * S, q.random() * S, q.choice((.8, 1, 1.2, 1.8, 2.6)); c = q.randint(120, 215); d.ellipse((x - r, y - r, x + r, y + r), fill=(c - 14, c - 6, c))
     return sheet('speckle', 512, 512, draw)
-def notices():
-    """Things for the notice board: a timetable grid, typed sheets, a hand-ruled list. The lines are only the look of writing."""
-    def draw(im, d):
-        q = random.Random(5); im.paste((224, 215, 190), (0, 0, *im.size)); ink = (62, 58, 56)
-        def words(x0, x1, y, h, c=ink, gap=.35):
-            x = x0
-            while x < x1 - 8:
-                w = q.uniform(1.2, 5) * h; w = min(w, x1 - x); xx = x
-                while xx < x + w - 1: e = q.choice((0, 0, 0, -.45)) * h; d.rectangle((xx, y + e, xx + h * .34, y + h * .62), fill=tuple(int(v + q.randint(0, 60)) for v in c)); xx += h * .56
-                x += w + h * .6
-        W, H = im.size; a = W // 2; b = H // 2
-        words(60, a - 60, 40, 26); [d.line((50, 100 + i * 62, a - 50, 100 + i * 62), fill=(96, 90, 84), width=2) for i in range(7)]; [d.line((50 + i * (a - 100) / 5, 100, 50 + i * (a - 100) / 5, 100 + 6 * 62), fill=(96, 90, 84), width=2) for i in range(6)]
-        for r in range(6):
-            for c in range(5): x = 50 + c * (a - 100) / 5; words(x + 8, x + q.uniform(50, 80), 122 + r * 62, 11)
-        d.rectangle((a, 0, W, b), fill=(232, 226, 208)); words(a + 130, W - 130, 46, 18); [words(a + 50, W - (50 if i % 6 != 5 else 220), 100 + i * 21, 9) for i in range(18)]
-        d.rectangle((0, b, a, H), fill=(206, 212, 202)); [d.line((0, b + 60 + i * 40, a, b + 60 + i * 40), fill=(150, 165, 178), width=1) for i in range(12)]; [d.line([(40 + k * 9, b + 52 + i * 40 - 9 * abs(math.sin(k * 1.7 + i)) * q.uniform(.4, 1.3)) for k in range(int(q.uniform(12, 34)))], fill=(52, 60, 96), width=2) for i in range(11)]
-        d.rectangle((a, b, W, H), fill=(214, 184, 120)); words(a + 70, W - 70, b + 50, 34, (120, 40, 34)); [words(a + 70, W - 90, b + 140 + i * 34, 14) for i in range(8)]
-        n = np.asarray(im, np.float32) * (1 + ornament.noise(H, W, 3, np.random.default_rng(4), 5)[..., None] * .12); im.paste(Image.fromarray(n.clip(0, 255).astype(np.uint8)))
-    return sheet('notices', 1024, 1024, draw)
 
 # ---------- pieces ----------
 def box(lo, hi, material, b=.004, along=None, coll='vx', shift=None):
@@ -396,84 +377,8 @@ def bomber(at, turn, bank, pitch, k=1 / 7):
         if q.get('prop'): i = q['prop']; q['move'] = f'propeller{i}'; q['pivot'] = tuple(M_ @ V((3.52, -2.95 if i == 1 else 2.95, .20)))
     ax_ = (M_.to_3x3() @ V((-1, 0, 0))).normalized(); room['move'] = {f'propeller{i}': {'axis': three(ax_), 'speed': 1.5} for i in (1, 2)}; return M_
 
-# ---------- the model of the camp ----------
-def camp(cx, cy, z, turn):
-    """A tabletop model of a typical cantonment of about 1943: rows of barracks, a mess hall, a chapel, a water tower, a hangar beside its apron, pines. Boxwood and card."""
-    o = []; q = random.Random(4); w, l = .60, 1.05; cream, roofm, dark, road, turf, tarmac = cm_['wall'], cm_['roof'], cm_['pane'], cm_['road'], cm_['turf'], cm_['tarmac']; roofs = (cm_['roof'], cm_['roof2'], cm_['roof'])
-    o.append(box((-w, -l, -.045), (w, l, 0), pine2, .003, 1)); [o.append(box(a, b, pine, .003)) for a, b in (((-w - .022, -l - .022, -.06), (-w, l + .022, .014)), ((w, -l - .022, -.06), (w + .022, l + .022, .014)), ((-w, -l - .022, -.06), (w, -l, .014)), ((-w, l, -.06), (w, l + .022, .014)))]
-    def flat(x0, y0, x1, y1, h, m_): a = obj('ground', [(x0, y0, h), (x1, y0, h), (x1, y1, h), (x0, y1, h)], [(0, 1, 2, 3)], m_, coll='vx'); a['fine'] = .11; o.append(boxuv(a, 1)); return a
-    flat(-w, -l, w, l, .0010, turf); flat(-.055, -l, .055, .40, .0020, road); flat(-w, .40, w, .47, .0021, road); flat(-w, .60, w, .98, .0020, tarmac); flat(-w, .70, w, .705, .0026, cream)
-    for y in (-.72, -.36, 0): flat(-w + .06, y - .012, w - .06, y + .012, .0024, road)
-    def house(x, y, a, b, h, rise, t=0, win=9, m_=None, stack=True, top=None):
-        """Long side along y before turning."""
-        p = [box((-a, -b, 0), (a, b, h), m_ or cream, 0, 1)]; e = .006; ov = .008; v = [(-a - ov, -b - ov, h - .003), (0, -b - ov, h + rise), (a + ov, -b - ov, h - .003), (-a - ov, b + ov, h - .003), (0, b + ov, h + rise), (a + ov, b + ov, h - .003)]; g = obj('roof', v + [(x_, y_, z_ + .004) for x_, y_, z_ in v], [(0, 1, 4, 3), (1, 2, 5, 4), (6, 9, 10, 7), (7, 10, 11, 8), (0, 6, 7, 1), (1, 7, 8, 2), (3, 4, 10, 9), (4, 5, 11, 10), (0, 3, 9, 6), (2, 8, 11, 5)], top or roofs[q.choice((0, 0, 1, 1, 2))], coll='vx'); bm = bmesh.new(); bm.from_mesh(g.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(g.data); bm.free(); p.append(boxuv(g, 1))
-        for s in (-1, 1):
-            g = obj('gable', [(-a, s * b, h - .001), (a, s * b, h - .001), (0, s * b, h + rise - .002)], [(0, 1, 2) if s < 0 else (2, 1, 0)], m_ or cream, coll='vx'); p.append(boxuv(g, 0)); d = obj('door', [(-.007, s * (b + .0006), .001), (.007, s * (b + .0006), .001), (.007, s * (b + .0006), .026), (-.007, s * (b + .0006), .026)], [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], dark, coll='vx'); p.append(boxuv(d))
-            vv, ff = [], []
-            for i in range(win): y_ = -b + (i + .5) * 2 * b / win; k_ = len(vv); xx = s * (a + .0006); vv += [(xx, y_ - .0045, h * .38), (xx, y_ + .0045, h * .38), (xx, y_ + .0045, h * .74), (xx, y_ - .0045, h * .74)]; ff.append((k_, k_ + 1, k_ + 2, k_ + 3) if s > 0 else (k_ + 3, k_ + 2, k_ + 1, k_))
-            p.append(boxuv(obj('panes', vv, ff, dark, coll='vx')))
-        for s in (-1, 1): p += [box((-.010, min(s * b, s * (b + .010)), 0), (.010, max(s * b, s * (b + .010)), .0035), pine2, 0, 0), box((-.012, min(s * b, s * (b + .013)), .030), (.012, max(s * b, s * (b + .013)), .0315), roofm, 0, 0)]
-        if stack: p += [tube([(a + .0015, y_, 0), (a + .0015, y_, h)], .0012, zinc, 3) for y_ in (-b + .004, b - .004)]
-        if stack: p += [tube([(a * .3, y_, h + rise * .5), (a * .3, y_, h + rise + .018)], .0022, black_, 4) for y_ in (-b * .5, b * .5)]
-        for c in p: c['fine'] = .2
-        o.extend(move(p, (x, y, .001), t)); return p
-    for row, y in enumerate((-.90, -.54, -.18, .19)):
-        for i in range(4):
-            for s in (-1, 1): x = s * (.125 + i * .125); house(x + q.uniform(-.002, .002), y + q.uniform(-.003, .003), .030, .125, .036, .017, q.uniform(-.015, .015)) if not (row == 3 and i > 1) else None
-    house(-.44, .20, .055, .15, .042, .024, 0, 11); house(.40, .28, .036, .078, .046, .036, 0, 5, cm_['white'], False)   # mess hall, chapel
-    o += move([box((-.012, -.012, .06), (.012, .012, .125), cm_['white'], .001), lathe([(.016, 0), (0, .075)], roofm, (0, 0, .125), 4)], (.40, .22, 0), 0)
-    # hangar with a bowed roof beside the apron
-    n = 14; hw, hl, he, hr = .15, .13, .055, .05; arc = [(hw * math.cos(math.pi * (1 - i / n)), he + hr * math.sin(math.pi * (i / n))) for i in range(n + 1)]; v = [(x, y, z_) for y in (-hl, hl) for x, z_ in arc]; g = obj('hangar', v, [(i, i + 1, i + n + 2, i + n + 1) for i in range(n)], roofm, True, coll='vx'); hv = [boxuv(g, 1), box((-hw, -hl + .002, 0), (hw, hl - .002, he), cream, 0)]
-    for s in (-1, 1): g = obj('end', [(x, s * (hl - .002), z_) for x, z_ in arc], [tuple(range(n + 1))[::-1 if s < 0 else 1]], cream, coll='vx'); hv.append(boxuv(g, 0))
-    hv.append(boxuv(obj('hdoor', [(-hw * .8, hl - .001, .001), (hw * .8, hl - .001, .001), (hw * .8, hl - .001, .052), (-hw * .8, hl - .001, .052)], [(3, 2, 1, 0)], dark, coll='vx'))); o.extend(move(hv, (-.30, .585, .001), 0))
-    # water tower
-    tx, ty = .47, .53; legs = [(.022 * a, .022 * b) for a in (-1, 1) for b in (-1, 1)]; o += [tube([(tx + a * 1.5, ty + b * 1.5, .001), (tx + a, ty + b, .125)], .0017, zinc, 5) for a, b in legs] + [tube([(tx, ty, 0), (tx, ty, .12)], .003, zinc, 6), lathe([(0, .115), (.018, .118), (.032, .13), (.036, .145), (.036, .175), (.034, .18), (0, .20)], zinc, (tx, ty, 0), 18)] + [tube([(tx + a * k_, ty + b * k_, z_) for a, b in ((-.022, -.022), (.022, -.022), (.022, .022), (-.022, .022))], .001, zinc, 4, closed=True, k=1) for k_, z_ in ((1.33, .045), (1.16, .085))]
-    # two aircraft on the apron, whittled small
-    for x, y, t in ((.08, .80, .3), (.30, .84, .15), (-.06, .87, .5)):
-        p = [box((-.035, -.0042, .006), (.035, .0042, .014), zinc, .003), box((-.012, -.045, .0095), (.002, .045, .0125), zinc, .001), box((.028, -.013, .012), (.036, .013, .0135), zinc, 0)] + [box((-.022, s * .0125 - .003, .006), (.004, s * .0125 + .003, .012), zinc, .002) for s in (-1, 1)] + [box((.026, s * .013 - .0008, .008), (.037, s * .013 + .0008, .019), zinc, 0) for s in (-1, 1)]; o.extend(move(p, (x, y, .001), t))
-    # motor pool and traffic: trucks with canvas tops, jeeps, a tanker by the apron
-    def wheel_(x, y, r=.0042): return standing(lathe([(0, -.0016), (r, -.0016), (r, .0016), (0, .0016)], black_, seg=9), (x, y, r), (1, 0, 0))
-    def truck(x, y, t, kind=0):
-        g = cm_['drab']; c = [box((-.0085, -.028, .0045), (.0085, .027, .0065), black_, 0), box((-.008, .012, .0065), (.008, .027, .0135), g, .0012), box((-.0095, .001, .0065), (.0095, .013, .0205), g, .0012), box((-.0080, .0085, .0140), (.0080, .0135, .0190), dark, 0)] + [wheel_(s * .0082, v_) for s in (-1, 1) for v_ in (.020, -.010, -.0205)]
-        if kind == 0: n = 8; v = [(.0105 * math.cos(math.pi * i / n), y_, .0135 + .0125 * math.sin(math.pi * i / n) ** .7) for y_ in (-.029, -.001) for i in range(n + 1)] + [(e * .0105, y_, .007) for y_ in (-.029, -.001) for e in (1, -1)]; m = n + 1; k = 2 * m; c.append(boxuv(obj('tilt', v, [(i, i + 1, i + m + 1, i + m) for i in range(n)] + [(k, 0, m, k + 2), (n, k + 1, k + 3, n + m), (k,) + tuple(range(n + 1)) + (k + 1,), (k + 3,) + tuple(range(k - 1, m - 1, -1)) + (k + 2,)], cm_['tilt'], False, coll='vx')))
-        elif kind == 1: c += [box((-.0105, -.029, .0065), (.0105, -.001, .0085), pine2, 0), box((-.0105, -.029, .0085), (-.0095, -.001, .015), g, 0), box((.0095, -.029, .0085), (.0105, -.001, .015), g, 0)]
-        else: c.append(standing(lathe([(0, 0), (.0085, .0006), (.0095, .002), (.0095, .026), (.0085, .0274), (0, .028)], g, seg=12), (0, -.029, .0155), (0, 1, 0)))
-        o.extend(move(c, (x, y, .0026), t))
-    def jeep(x, y, t):
-        g = cm_['drab']; o.extend(move([box((-.0062, -.013, .0035), (.0062, .013, .0085), g, .001), box((-.0050, .003, .0085), (.0050, .0125, .0100), g, .0008), box((-.0055, .0015, .0085), (.0055, .0022, .0150), dark, 0), box((-.0050, -.0085, .0085), (.0050, -.0045, .0115), black_, 0)] + [wheel_(s * .0062, v_, .0034) for s in (-1, 1) for v_ in (-.009, .009)], (x, y, .0026), t))
-    for x, y, t, k in ((.026, -.80, 0, 0), (.027, -.70, .03, 0), (-.028, -.30, math.pi, 1), (-.30, .435, rad(90), 0), (.12, .72, rad(-80), 2), (-.12, .64, rad(75), 1), (.030, .16, 0, 2)): truck(x, y, t, k)
-    for x, y, t in ((-.030, -.52, math.pi + .04), (.24, .43, rad(-88)), (.045, .345, .5), (-.42, .435, rad(95)), (.40, .60, 1.1), (-.03, .05, math.pi)): jeep(x, y, t)
-    # telephone poles along the main street, wires sagging between them
-    for s in (-1, 1):
-        ys_ = [-.98 + .27 * i for i in range(6)]
-        for y in ys_: o.append(tube([(s * .072, y, 0), (s * .0725, y, .078)], .0013, cm_['trunk'], 5)); o.append(box((s * .072 - .009, y - .0008, .069), (s * .072 + .009, y + .0008, .071), cm_['trunk'], 0))
-        for e in (-.007, .007): o.append(tube([p_ for a_, b_ in zip(ys_, ys_[1:]) for p_ in ((s * .072 + e, a_, .0715), (s * .072 + e, (a_ + b_) / 2, .064))] + [(s * .072 + e, ys_[-1], .0715)], .00035, black_, 3, k=2))
-    # paths trodden between the huts
-    for y in (-.90, -.54, -.18):
-        for s in (-1, 1): flat(s * .32 - .245, y - .1405, s * .32 + .245, y - .1335, .0022, road); flat(s * .32 - .245, y + .1335, s * .32 + .245, y + .1405, .0022, road)
-    # flagpole and pines of lichen on wire
-    o.append(tube([(0.085, .33, 0), (.085, .33, .16)], .0014, cm_['white'], 5)); vs, fs, tv, tf = [], [], [], []
-    pines = [([], []), ([], [])]
-    def pine_(x, y, h):
-        lean = V((q.uniform(-.06, .06), q.uniform(-.06, .06), 0)); vs, fs = pines[q.randrange(2)]
-        for lv in range(9):   # longleaf pine: bare below, a loose crown of tufts at the ends of the boughs
-            r = h * (.24 - .020 * lv) * q.uniform(.7, 1.15); zz = h * (.44 + .065 * lv)
-            for _ in range(5):
-                a = q.random() * math.tau; d = V((math.cos(a), math.sin(a), q.uniform(-.05, .5))).normalized(); c = V((x, y, zz)) + lean * zz + d * r * q.uniform(.45, 1)
-                for _ in range(4): e = V((q.gauss(0, 1), q.gauss(0, 1), q.gauss(.4, 1))).normalized(); g_ = d.cross(e).normalized() * h * .022; k_ = len(vs); vs.extend([c - g_, c + g_, c + e * h * .085 * q.uniform(.7, 1.2)]); fs.append((k_, k_ + 1, k_ + 2))
-        o.append(tube([(x, y, 0), (x + h * .02, y, h * .9)], h * .014, cm_['trunk'], 4))
-    for i in range(58):
-        s = q.choice((-1, 1)); 
-        if i < 30: x, y = s * q.uniform(.555, .59), q.uniform(-1.02, .38)
-        elif i < 40: x, y = q.uniform(-.56, .56), q.uniform(-1.035, -1.02) + .01
-        elif i < 46: x, y = q.uniform(-.55, .55), q.uniform(.992, 1.03)
-        else: x, y = q.choice(((.10, .34), (-.15, .36), (.27, .36), (.52, .30), (-.55, .54), (.36, .55))); x += q.uniform(-.015, .015); y += q.uniform(-.015, .015)
-        pine_(x, y, q.uniform(.070, .135))
-    for (vs, fs), m_ in zip(pines, (cm_['pine'], cm_['pine2'])): t = obj('needles', vs, fs, m_, False, coll='vx'); t['fine'] = 1; o.append(boxuv(t))
-    return move(o, (cx, cy, z), turn)
-
 def build():
-    global japan, brass_, castiron, oak, veneer, beech, benchtop, cratewood, chrome, steel_, alu_, crinkle, keycap, grille, dial, rulewood, curl, rust, hemp, galv, suds, bristle, paperm, glassy, thread, khaki, denim, pageink, H, L, EAVE, RIDGE, steel, zinc, rubber, linen, wool, wool2, tick, hard, olive, olive2, leather, enamel, white, bulb, china, pine, pine2, black_, bm_, cm_
+    global redbrick, japan, brass_, castiron, oak, veneer, beech, benchtop, cratewood, chrome, steel_, alu_, crinkle, keycap, grille, dial, rulewood, curl, rust, hemp, galv, suds, bristle, paperm, glassy, thread, khaki, denim, pageink, H, L, EAVE, RIDGE, steel, zinc, rubber, linen, wool, wool2, tick, hard, olive, olive2, leather, enamel, white, bulb, china, pine, pine2, black_, bm_, cm_
     kit.box = box; import tamassee, nightschool; tamassee.box = nightschool.box = box
     start('airbase', 7, 13, 3, ceiling='gable', ambience='barracks', exposure=2.25); H, L, EAVE, RIDGE = 3.5, 6.5, 3.0, 5.2; m = stock()
     m['cloths'][2] = m['cloths'][3]
@@ -493,6 +398,7 @@ def build():
     cratewood = mat('crate wood', 'plywood', .7, (.74, .74, .66), 1, grain='u', nscale=1.1); chrome = steel_ = mat('bright steel', color=(.60, .60, .58), rough=.28, metal=1.0); alu_ = zinc; crinkle = mat('crinkle black', color=(.020, .020, .021), rough=.55); keycap = china; grille = wool2; dial = mat('mount card', color=(.60, .555, .45), rough=.95); rulewood = yel; curl = mat('wood shavings', color=(.62, .43, .23), rough=.85, double=True); rust = hard; hemp = khaki
     galv = mat('galvanised', files=galvanised(), size=.5, color=(.80, .82, .83), rough=.95, metal=.55, res=512); suds = mat('soapy water', color=(.50, .52, .50), rough=.12); bristle = curl; paperm = (m['page'], dial); glassy = mat('shaving mirror', color=(.86, .87, .87), rough=.03, metal=1.0); thread = (redp, linen, denim, white); ware = mat('graniteware', files=speckle(), size=.25, rough=.20, res=512); pageink = m['ink']
     quilt_ = mat('quilt from home', maps={k: f'{TEX}/tamassee-quilt_{k}.webp' for k in 'dnr'}, size=1.25, color=(.74, .72, .68)); blue_ = mat('blue blanket', 'poly_wool_herringbone', .28, (.115, .15, .21), 1, nscale=1.8); cream_ = sash; green_ = mat('trunk green', 'painted_plaster_wall', .9, (.040, .085, .062), .7, nscale=.3); brownp = mat('trunk brown', 'brown_leather', .4, (.42, .30, .20), 1)
+    redbrick = mat('model brick', color=(.26, .10, .065), rough=.9)
     T_.bind(globals())
     # shell: floor, sheathing, roof boards
     ww, z0, z1 = 1.08, .96, 2.36; wy = (-5.2, -2.6, 0, 2.6, 5.2); door = (-DOOR_W / 2, DOOR_W / 2, 0, DOOR_H); 
@@ -576,15 +482,15 @@ def build():
     for p, (tx, ty) in ((wp(6.0, 1.9, .62), (0, 0)), (wp(6.0, -1.9, .62), (0, 0)), (wp(12.6, 0, .95), (0, 0))):
         x = p.x * 1.04; y = min(ys, key=lambda q: abs(q - p.y)); tube([p, (x, y, roof(x) - .13)], .0016, zinc, 5); lathe([(0, 0), (.006, 0), (.006, .02), (0, .02)], zinc, tuple(p), 8)
     anchor('bomber', (.10, -.05, 2.86), (0, -1, 0), 2.9, .9, view=(-.72, -2.45, 1.60), to=(.18, 0, 2.74), hit=(2.9, .9, 2.4))
-    # the camp on its table, left
+    # the school's campus on its table, left
     tx, ty, th = -2.08, -3.95, .80
     for x in (-.52, .52):
-        for y in (-.88, .88): beam((tx + x * 1.0, ty + y, 0), (tx + x, ty + y, th - .06), .07, .07, pine, up=(0, 1, 0))
-    for y in (-.88, .88): beam((tx - .52, ty + y, .30), (tx + .52, ty + y, .30), .03, .08, pine)
-    beam((tx, ty - .88, .30), (tx, ty + .88, .30), .08, .03, pine)
-    for x in (-.55, .55): beam((tx + x, ty - .98, th - .105), (tx + x, ty + .98, th - .105), .025, .09, pine)
-    for y in (-.98, .98): beam((tx - .55, ty + y, th - .105), (tx + .55, ty + y, th - .105), .025, .09, pine)
-    camp(tx, ty, th, 0); solid(tx - .64, ty - 1.09, tx + .64, ty + 1.09); anchor('model', (tx, ty, th + .10), (.9, -.45, 0), 1.3, .4, view=(tx + 1.55, ty - 1.05, 1.62), to=(tx + .05, ty + .05, th + .02), hit=(1.3, .5, 2.2))
+        for y in (-.64, .64): beam((tx + x * 1.0, ty + y, 0), (tx + x, ty + y, th - .06), .07, .07, pine, up=(0, 1, 0))
+    for y in (-.64, .64): beam((tx - .52, ty + y, .30), (tx + .52, ty + y, .30), .03, .08, pine)
+    beam((tx, ty - .64, .30), (tx, ty + .64, .30), .08, .03, pine)
+    for x in (-.55, .55): beam((tx + x, ty - .74, th - .105), (tx + x, ty + .74, th - .105), .025, .09, pine)
+    for y in (-.74, .74): beam((tx - .55, ty + y, th - .105), (tx + .55, ty + y, th - .105), .025, .09, pine)
+    campus(tx, ty, th); solid(tx - .64, ty - .84, tx + .64, ty + .84); anchor('model', (tx, ty, th + .10), (.9, -.45, 0), 1.3, .4, view=(tx + 1.16, ty - .34, 1.56), to=(tx + .04, ty + .03, th), hit=(1.3, .3, 1.7))
     # stove on its sand box, right
     sx, sy = 1.98, -.975; [box(a, b, stud, .004) for a, b in (((sx - .50, sy - .50, 0), (sx + .50, sy - .46, .09)), ((sx - .50, sy + .46, 0), (sx + .50, sy + .50, .09)), ((sx - .50, sy - .46, 0), (sx - .46, sy + .46, .09)), ((sx + .46, sy - .46, 0), (sx + .50, sy + .46, .09)))]
     g = grid('sand', lambda u, t: (sx + (u - .5) * .92, sy + (t - .5) * .92, .062 + .010 * math.sin(u * 11 + t * 5) * math.sin(t * 9 - u * 3) + .006 * math.sin(u * 27) * math.sin(t * 23)), 14, 14, sand, .5); g['fine'] = .07
@@ -695,18 +601,23 @@ def build():
     framed('trade', 'sewing', 'B', -2.02, 1.68, dark_f, dial, w=1.06, off=.092, border=.075, profile=flat_f)
     framed('machines', 'airbaseMachines', 'B', 2.02, 1.70, dark_f, dial, w=1.02, off=.092, border=.075, profile=flat_f)
     framed('classes', 'airbaseElectric', 'R', -3.90, 1.74, pine, dial, w=1.06, off=.092, border=.07, profile=flat_f)
-    framed('flight', 'airbaseFlight', 'L', -3.90, 1.78, dark_f, dial, w=1.06, off=.092, border=.07, profile=flat_f)
-    framed('aerial', 'airbaseThen', 'F', -2.02, 1.66, pine, china, w=.80, off=.092, border=.10, profile=flat_f)
-    for k, f, t in (('classes', (1.58, -4.25, 1.62), (H, -3.90, 1.70)), ('flight', (-1.62, -4.15, 1.64), (-H, -3.90, 1.74)), ('machines', (1.94, L - 1.66, 1.62), (2.02, L, 1.68)), ('trade', (-1.96, L - 1.74, 1.62), (-2.02, L, 1.64))):
+    framed('campus47', 'airbaseCampus47', 'L', -3.90, 1.72, dark_f, dial, w=1.16, off=.092, border=.07, profile=flat_f)
+    framed('aerial', 'airbaseBase43', 'F', -2.86, 1.66, dark_f, dial, h=.98, off=.092, border=.06, profile=flat_f)
+    framed('campus43', 'airbaseCampus43', 'F', -1.58, 1.66, dark_f, dial, h=.98, off=.092, border=.06, profile=flat_f)
+    framed('college45', 'airbaseCollege45', 'R', 1.30, 1.80, pine, dial, h=.80, off=.092, border=.07, profile=flat_f)
+    for k, f, t in (('classes', (1.58, -4.25, 1.62), (H, -3.90, 1.70)), ('campus47', (-1.50, -4.10, 1.66), (-H, -3.90, 1.68)), ('college45', (1.72, 1.10, 1.64), (H, 1.30, 1.76)), ('aerial', (-2.72, -L + 1.62, 1.64), (-2.86, -L, 1.62)), ('campus43', (-1.50, -L + 1.62, 1.64), (-1.58, -L, 1.62)), ('machines', (1.94, L - 1.66, 1.62), (2.02, L, 1.68)), ('trade', (-1.96, L - 1.74, 1.62), (-2.02, L, 1.64))):
         if k in room['anchors']: room['anchors'][k]['view'] = {'from': three(f), 'to': three(t)}
     anchor('bench', (-3.05, -1.28, 1.25), (1, 0, 0), 1.9, 1.3, view=(-1.15, -1.02, 1.60), to=(-3.2, -1.30, 1.16), hit=(.6, 1.2, 2.2)); anchor('living', (2.1, 3.05, .55), (-1, 0, 0), 2, .8, view=(.10, 1.72, 1.62), to=(2.25, 3.25, .55), hit=(2.2, .8, 2.3))
     # notice board beside the entry, fire buckets under it on their rail
     fib = mat('fibreboard', 'painted_plaster_wall', .7, (.50, .37, .235), 1, nscale=.5); bu, bz, bw, bh_ = 2.20, 1.72, 1.24, .84; o = obj('board', [W('F', bu - bw / 2, .098, bz - bh_ / 2), W('F', bu + bw / 2, .098, bz - bh_ / 2), W('F', bu + bw / 2, .098, bz + bh_ / 2), W('F', bu - bw / 2, .098, bz + bh_ / 2)], [(0, 1, 2, 3)], fib); boxuv(o, 0); moulding('F', bu - bw / 2, bu + bw / 2, bz - bh_ / 2, bz + bh_ / 2, [(0, 0), (0, .022), (.004, .026), (.040, .026), (.044, .022), (.044, 0)], pine, off=.090, outside=True)
-    card = mat('recognition card', files=silhouettes(), size=1, rough=.8); nts = mat('notices', files=notices(), size=1, rough=.92, res=1024)
+    card = mat('recognition card', files=silhouettes(), size=1, rough=.8)
     def pinned(x, z, w, hh, t, mm, q=None, curlup=.010):   # a sheet that hangs from one or two tacks and lifts a little at the bottom
         c_, s_ = math.cos(t), math.sin(t); u0, v0, u1, v1 = q or (0, 0, 1, 1); n = 5; P = [(a, b) for b in range(n + 1) for a in (0, 1)]; vv = [W('F', bu - (x + (a - .5) * w * c_ - (.5 - b / n) * hh * s_), .0992 + curlup * (b / n) ** 3 * (1 - .4 * a), bz + z + (a - .5) * w * s_ + (.5 - b / n) * hh * c_) for a, b in P]; f = [(2 * b, 2 * b + 2, 2 * b + 3, 2 * b + 1) for b in range(n)]; g = lambda i: (u0 + (u1 - u0) * P[i][0], v1 + (v0 - v1) * P[i][1] / n); k_ = obj('sheet', vv, f, mm, True, [g(i) for p_ in f for i in p_], 'vx'); k_['fine'] = .1
         for a in ((-.42, .42) if w > .25 else (0,)): standing(lathe([(.0055, 0), (.005, .002), (0, .0032)], brass_, seg=8), W('F', bu - (x + a * w * c_ - (hh / 2 - .012) * s_), .0992, bz + z + a * w * s_ + (hh / 2 - .012) * c_), (0, 1, 0))
-    pinned(-.38, .01, .38, .535, .012, card); pinned(.03, .17, .34, .30, -.02, nts, (0, .5, .5, 1)); pinned(.38, .12, .24, .31, .035, nts, (.5, .5, 1, 1)); pinned(.02, -.20, .23, .23, .03, nts, (0, 0, .5, .5)); pinned(.34, -.24, .22, .20, -.04, nts, (.5, 0, 1, .5))
+    pinned(-.40, .0, .36, .506, .012, card)
+    a_ = aspect('airbasePlan')   # the plan of the campus, pinned up; the browser puts the print itself on it
+    if a_:
+        hh = .60; ww = hh * a_; pinned(.21, .01, ww + .05, hh + .05, 0, paperm[0], curlup=.002); q_ = [W('F', bu - .21 - e * ww / 2, .1030, bz + .01 + f * hh / 2) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; photo('airbasePlan', q_, V((0, 1, 0))); anchor('plan', W('F', bu - .21, .1030, bz + .01), (0, 1, 0), ww, hh, view=(1.36, -5.05, 1.64), to=(bu - .21, -L, bz - .02))
     slabw('F', 1.62, 2.86, .09, .115, 1.06, 1.15, pine2, .003, 0)
     for i in range(3):
         x = 1.82 + i * .42; o = [lathe([(.085, 0), (.09, .004), (.125, .225), (.130, .232), (.127, .236), (.120, .225), (.106, .15), (0, .15)], redp, seg=24), tube([(-.125, 0, .225), (-.09, 0, .33), (0, 0, .375), (.09, 0, .33), (.125, 0, .225)], .0032, zinc, 6)]; move(o, tuple(W('F', x, .245, .715)), R.uniform(-.1, .1)); tube([W('F', x, .115, 1.11), W('F', x, .20, 1.095), W('F', x, .245, 1.082), W('F', x, .265, 1.11)], .005, zinc, 6)
@@ -715,5 +626,5 @@ def build():
     scan('wooden_broom', (2.98, L - .26, 0), rad(8), 1, 1500)
     # by the entry: coats on nails, a bench
     room['stand'] = {'p': [.15, 5.55], 'yaw': 0}
-    finish({'enter': ((.15, -5.75, 1.62), (-.05, 1, 1.72), 76), 'bomber': ((-.72, -2.45, 1.60), (.18, 0, 2.74), 72), 'model': ((tx + 1.55, ty - 1.05, 1.62), (tx + .05, ty + .05, th), 55), 'study': ((.55, -5.55, 1.6), (2.3, -3.2, .95), 62), 'cots': ((.2, -.6, 1.5), (-2.6, 2.4, .7), 66), 'aerial': ((-2.02, -L + 1.3, 1.66), (-2.02, -L, 1.66), 60), 'trade': ((-1.96, L - 1.74, 1.6), (-2.02, L, 1.5), 66), 'machines': ((1.94, L - 1.66, 1.62), (2.02, L, 1.68), 60), 'classes': ((1.58, -4.25, 1.62), (H, -3.9, 1.7), 60), 'flight': ((-1.62, -4.15, 1.64), (-H, -3.9, 1.74), 60), 'bench': ((-1.36, -1.02, 1.62), (-3.2, -1.3, 1.15), 66), 'living': ((.1, 1.72, 1.62), (2.25, 3.25, .55), 64), 'surplus': ((-1.3, -.2, 1.5), (-2.8, .85, .6), 60), 'wash': ((1.2, .5, 1.5), (2.8, .6, .6), 60), 'sew': ((-1.9, 4.9, 1.25), (-2.1, 6.1, .75), 60), 'typing': ((1.05, -4.45, 1.3), (1.55, -3.74, .85), 48), 'left': ((-.1, 1.5, 1.5), (-2.2, 2.7, .5), 60), 'locker': ((-.3, 1.5, 1.0), (-1.15, 2.0, .35), 44), 'radio': ((-2.1, .5, 1.75), (-3.3, 1.0, 1.85), 44), 'cap': ((.55, 3.3, 1.1), (1.6, 3.8, .45), 50), 'board': ((2.1, -5.1, 1.6), (2.2, -L, 1.5), 62), 'trunk': ((-.35, 3.2, 1.2), (-1.2, 3.5, .3), 50), 'back': ((-.2, 5.4, 1.6), (.3, -5, 1.5), 74), 'plane': ((-1.9, -2.3, 2.3), (.1, -.05, 2.86), 48), 'camp': ((tx + .7, ty - .9, 1.25), (tx, ty + .05, th), 50)}, light=2048)
+    finish({'enter': ((.15, -5.75, 1.62), (-.05, 1, 1.72), 76), 'bomber': ((-.72, -2.45, 1.60), (.18, 0, 2.74), 72), 'model': ((tx + 1.16, ty - .34, 1.56), (tx + .04, ty + .03, th), 55), 'study': ((.55, -5.55, 1.6), (2.3, -3.2, .95), 62), 'cots': ((.2, -.6, 1.5), (-2.6, 2.4, .7), 66), 'aerial': ((-2.2, -L + 1.9, 1.64), (-2.2, -L, 1.6), 66), 'trade': ((-1.96, L - 1.74, 1.6), (-2.02, L, 1.5), 66), 'machines': ((1.94, L - 1.66, 1.62), (2.02, L, 1.68), 60), 'classes': ((1.58, -4.25, 1.62), (H, -3.9, 1.7), 60), 'campus47': ((-1.5, -4.1, 1.66), (-H, -3.9, 1.6), 60), 'college45': ((1.72, 1.1, 1.64), (H, 1.3, 1.76), 60), 'bench': ((-1.36, -1.02, 1.62), (-3.2, -1.3, 1.15), 66), 'living': ((.1, 1.72, 1.62), (2.25, 3.25, .55), 64), 'surplus': ((-1.3, -.2, 1.5), (-2.8, .85, .6), 60), 'wash': ((1.2, .5, 1.5), (2.8, .6, .6), 60), 'sew': ((-1.9, 4.9, 1.25), (-2.1, 6.1, .75), 60), 'typing': ((1.05, -4.45, 1.3), (1.55, -3.74, .85), 48), 'left': ((-.1, 1.5, 1.5), (-2.2, 2.7, .5), 60), 'locker': ((-.3, 1.5, 1.0), (-1.15, 2.0, .35), 44), 'radio': ((-2.1, .5, 1.75), (-3.3, 1.0, 1.85), 44), 'cap': ((.55, 3.3, 1.1), (1.6, 3.8, .45), 50), 'board': ((2.1, -5.1, 1.6), (2.2, -L, 1.5), 62), 'trunk': ((-.35, 3.2, 1.2), (-1.2, 3.5, .3), 50), 'back': ((-.2, 5.4, 1.6), (.3, -5, 1.5), 74), 'plane': ((-1.9, -2.3, 2.3), (.1, -.05, 2.86), 48), 'camp': ((tx + .62, ty - .5, 1.12), (tx, ty + .05, th), 50)}, light=2048)
 if __name__ == '__main__': build()

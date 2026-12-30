@@ -256,3 +256,73 @@ def open_locker(paint, cloths, seed=0):
     for i, (x, y) in enumerate(((-.33, -.10), (-.255, -.09), (-.32, .0), (-.25, .02))): o.append(turned([(0, -.045), (.022, -.044), (.030, -.02), (.031, .02), (.024, .044), (.008, .040), (0, .043)], (wool2, denim, wool, linen)[i], (x, y, .203), (.2 * (-1) ** i, 1, 0), 10))
     o += [box((-.17, -.15, .172), (-.05, -.08, .206), white, .006, 0)]; return o
 OWN = {k for k in globals() if not k.startswith('__')} - {'rad', 'math', 'random', 'V', 'Matrix'}
+
+# ---------- the school's campus of 1947 to 1968, traced from the plan on page 25 of George M. Smith's history (2000) ----------
+PLAN = {'B12': (615, 113, 730, 132), 'C12': (808, 171, 922, 192), 'M': (522, 207, 566, 232), 'B11': (615, 220, 727, 240), 'C11': (808, 238, 922, 258), 'B10': (615, 286, 727, 306), 'N1': (520, 295, 543, 380), 'B9': (615, 350, 727, 371), 'C10': (808, 366, 920, 388), 'B8': (615, 414, 722, 438), 'O': (465, 418, 484, 465),
+    'N2': (518, 418, 541, 510), 'J2': (270, 420, 294, 494), 'J1': (330, 420, 354, 494), 'B7': (607, 483, 723, 504), 'C8': (806, 488, 895, 506), 'B6': (612, 549, 720, 570), 'C7': (806, 553, 928, 580), 'A': (516, 551, 540, 660), 'A2': (540, 553, 556, 588), 'E': (968, 563, 1008, 614), 'H': (330, 532, 354, 603), 'H2': (290, 580, 330, 603), 'I': (232, 530, 253, 610),
+    'F': (720, 590, 744, 606), 'G': (720, 617, 744, 632), 'B5': (605, 645, 722, 665), 'C6': (805, 648, 874, 666), 'D4': (943, 648, 1018, 666), 'B4': (605, 707, 720, 730), 'C5': (805, 704, 874, 720), 'D3': (943, 703, 1018, 719), 'R': (458, 700, 476, 775), 'Q': (518, 700, 536, 772), 'B3': (605, 772, 695, 794), 'C4': (805, 758, 874, 774),
+    'D2': (943, 758, 1018, 774), 'D1': (943, 810, 988, 824), 'B1': (516, 832, 598, 851), 'B2': (606, 832, 695, 851), 'B2a': (606, 808, 640, 832), 'C3': (796, 868, 844, 886)}
+WALKS = [((611, 115), (611, 640)), ((602, 640), (602, 832)), ((525, 173), (808, 173)), ((528, 173), (528, 207)), ((804, 173), (802, 775)), ((470, 402), (611, 402)), ((530, 380), (530, 418)), ((474, 402), (474, 418)), ((540, 611), (968, 611)), ((940, 611), (940, 812)), ((476, 778), (602, 778))]
+ROADS = [([(430, 1090), (416, 1000), (410, 900), (410, 700), (410, 510), (414, 130), (426, 88), (460, 78), (700, 78), (930, 82), (966, 98), (976, 150), (974, 490), (1000, 524), (1074, 548), (1097, 590), (1098, 780), (1096, 930), (1140, 1000), (1290, 1190)], 15), ([(1096, 940), (1060, 954), (780, 954), (500, 950), (412, 965)], 15), ([(766, 84), (766, 300), (764, 540)], 13),
+    ([(752, 655), (750, 800), (748, 950)], 13), ([(195, 508), (300, 510), (408, 512)], 13), ([(414, 505), (455, 530), (490, 570), (497, 610), (484, 650), (450, 685), (412, 705)], 12), ([(470, 948), (530, 915), (580, 868), (650, 860), (700, 900), (742, 950)], 11)]
+def campus(cx, cy, z, k=.0012, seed=4):
+    """The model on its table. Plan right is table +y, the foot of the plan lies towards the path."""
+    q = random.Random(seed); w, l = .60, .80; roofs = (cm_['roof'], cm_['roof2'], cm_['roof']); cream, road, turf, dark = cm_['wall'], cm_['road'], cm_['turf'], cm_['pane']; T = lambda px, py: ((py - 522) * k, (px - 625) * k)
+    o = [box((-w, -l, -.045), (w, l, 0), pine2, .003, 1)] + [box(a, b, pine, .003) for a, b in (((-w - .022, -l - .022, -.06), (-w, l + .022, .014)), ((w, -l - .022, -.06), (w + .022, l + .022, .014)), ((-w, -l - .022, -.06), (w, -l, .014)), ((-w, l, -.06), (w, l + .022, .014)))]
+    g = grid('turf', lambda u, t: ((u - .5) * 2 * w, (t - .5) * 2 * l, .001), 12, 16, turf, .5, lambda u, t: (u * 2 * w, t * 2 * l)); o.append(g)
+    def strip(pts, wd, m, h):
+        P = [V((*T(*p), 0)) for p in pts]; C = []
+        for i in range(len(P) - 1):
+            a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+            for j in range(4): t = j / 4; C.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+        C.append(P[-1]); v = []
+        for i, c in enumerate(C): d = (C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]).normalized(); s = V((-d.y, d.x, 0)) * wd * k / 2; v += [c + s + V((0, 0, h)), c - s + V((0, 0, h))]
+        keep = [i for i in range(len(C) - 1) if all(abs(v[2 * i + e].x) < w and abs(v[2 * i + e].y) < l for e in range(4))]; a = obj('road', v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in keep], m, coll='vx'); a['fine'] = .06; bm = bmesh.new(); bm.from_mesh(a.data); [f.normal_flip() for f in bm.faces if f.normal.z < 0]; bm.to_mesh(a.data); bm.free(); o.append(boxuv(a, 1))
+    for i, (p, wd) in enumerate(ROADS): strip(p, wd, road, .0018 + i * .00025)
+    def disc(px, py, r, m, h, n=20): x, y = T(px, py); a = obj('disc', [(x + r * k * math.cos(math.tau * i / n), y + r * k * math.sin(math.tau * i / n), h) for i in range(n)], [tuple(range(n))], m, coll='vx'); o.append(boxuv(a, 1))
+    disc(757, 562, 23, road, .0037); disc(757, 562, 9, turf, .0040); disc(754, 646, 21, road, .0037); disc(754, 646, 8, turf, .0040); disc(262, 262, 34, road, .0019)   # the two turning circles, the infield of the ball field
+    def hut(x0, y0, x1, y1, h, rise, win=0, walls=cream, over=.0035, top=None):
+        """Long side found from the plan; low gable roof, windows, chimney."""
+        a, b = T(x0, y0), T(x1, y1); lx, ly = abs(b[0] - a[0]), abs(b[1] - a[1]); turn = 0 if ly >= lx else rad(90); a_, b_ = min(lx, ly) / 2, max(lx, ly) / 2; ov = over; p = [box((-a_, -b_, 0), (a_, b_, h), walls, 0, 1)]
+        v = [(-a_ - ov, -b_ - ov, h - .0015), (0, -b_ - ov, h + rise), (a_ + ov, -b_ - ov, h - .0015), (-a_ - ov, b_ + ov, h - .0015), (0, b_ + ov, h + rise), (a_ + ov, b_ + ov, h - .0015)]; r = obj('roof', v + [(x, y, z_ + .002) for x, y, z_ in v], [(0, 1, 4, 3), (1, 2, 5, 4), (6, 9, 10, 7), (7, 10, 11, 8), (0, 6, 7, 1), (1, 7, 8, 2), (3, 4, 10, 9), (4, 5, 11, 10), (0, 3, 9, 6), (2, 8, 11, 5)], top or roofs[q.randrange(3)], coll='vx'); bm = bmesh.new(); bm.from_mesh(r.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(r.data); bm.free(); p.append(boxuv(r, 1))
+        for s in (-1, 1): e = obj('gable', [(-a_, s * b_, h - .0005), (a_, s * b_, h - .0005), (0, s * b_, h + rise - .001)], [(0, 1, 2) if s < 0 else (2, 1, 0)], walls, coll='vx'); p.append(boxuv(e, 0))
+        vv, ff = [], []
+        for s in (-1, 1):
+            for i in range(win): y_ = -b_ + (i + .5) * 2 * b_ / win; n = len(vv); xx = s * (a_ + .0004); vv += [(xx, y_ - .0026, h * .38), (xx, y_ + .0026, h * .38), (xx, y_ + .0026, h * .76), (xx, y_ - .0026, h * .76)]; ff.append((n, n + 1, n + 2, n + 3) if s > 0 else (n + 3, n + 2, n + 1, n))
+            if win: n = len(vv); vv += [(-.0036, s * (b_ + .0004), .0005), (.0036, s * (b_ + .0004), .0005), (.0036, s * (b_ + .0004), h * .72), (-.0036, s * (b_ + .0004), h * .72)]; ff.append((n, n + 1, n + 2, n + 3) if s < 0 else (n + 3, n + 2, n + 1, n))
+        if vv: p.append(boxuv(obj('panes', vv, ff, dark, coll='vx')))
+        if win > 5: p.append(box((a_ * .35 - .0017, -b_ * .3 - .0017, h), (a_ * .35 + .0017, -b_ * .3 + .0017, h + rise + .007), redbrick, 0, 2))
+        for c in p: c['fine'] = .12
+        o.extend(move(p, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .001), turn))
+    for key, r in PLAN.items(): n = max(r[2] - r[0], r[3] - r[1]); hut(*r, *( (.030, .012) if key == 'E' else (.0195, .0085)), max(2, round(n / 11)))
+    for (x0, y0), (x1, y1) in WALKS: e = 3.2; hut(min(x0, x1) - e * (x0 == x1 or abs(x0 - x1) < 5), min(y0, y1) - e * (abs(y0 - y1) < 5), max(x0, x1) + e * (abs(x0 - x1) < 5), max(y0, y1) + e * (abs(y0 - y1) < 5), .0105, .0030, 0, cream, .0012, cm_['roof'])
+    # the tall chimney of the boiler house
+    x, y = T(958, 585); o.append(lathe([(.0052, 0), (.0050, .004), (.0034, .105), (.0038, .107), (.0038, .110), (.0025, .110), (.0024, .100)], redbrick, (x, y, .001), 12)); x, y = T(507, 606); o += [tube([(x, y, 0), (x, y, .062)], .0007, cm_['white'], 5)]
+    # a truck, two cars
+    def car(px, py, t, long, tall, m):
+        x, y = T(px, py); b = long / 2; c = [box((-.0042, -b, .0016), (.0042, b, .0052), m, .0010), box((-.0036, -b * .45, .0050), (.0036, b * .35, tall), m, .0010), box((-.0038, -b * .38, .0056), (.0038, b * .28, tall - .0012), dark, 0)] + [standing(lathe([(0, -.0008), (.0019, -.0008), (.0019, .0008), (0, .0008)], black_, seg=8), (s * .0038, e * b * .62, .0019), (1, 0, 0)) for s in (-1, 1) for e in (-1, 1)]; o.extend(move(c, (x, y, .0030), t))
+    car(414, 640, rad(90), .024, .0092, cm_['drab']); car(765, 330, rad(90), .022, .0088, black_); car(600, 951, 0, .022, .0088, bm_['inside']); car(1097, 720, rad(90), .030, .0110, cm_['drab'])
+    # longleaf pines: scattered between the huts, thick towards the edges, as in the photograph of 1947
+    boxes = [(a - 9, b - 9, c + 9, d + 9) for a, b, c, d in PLAN.values()] + [(min(a[0], b[0]) - 7, min(a[1], b[1]) - 7, max(a[0], b[0]) + 7, max(a[1], b[1]) + 7) for a, b in WALKS]
+    def seg(p, a, b): d = V((b[0] - a[0], b[1] - a[1], 0)); u = max(0, min(1, (V((p[0] - a[0], p[1] - a[1], 0))).dot(d) / d.length_squared)); return (V((p[0] - a[0], p[1] - a[1], 0)) - d * u).length
+    free = lambda x, y, m: not any(a < x < c and b < y < d for a, b, c, d in boxes) and all(seg((x, y), a, b) > m for r, _ in ROADS for a, b in zip(r, r[1:])) and math.hypot(x - 757, y - 562) > 32 and math.hypot(x - 754, y - 646) > 30
+    leaf = [([], []), ([], [])]; trunks = ([], [])
+    def pine_(px, py, h):
+        x, y = T(px, py); vs, fs = leaf[q.randrange(2)]; lean = V((q.uniform(-.06, .06), q.uniform(-.06, .06), 0)); n = len(trunks[0]); r0 = h * .017
+        trunks[0].extend([V((x + r * math.cos(a), y + r * math.sin(a), zz)) + lean * zz for r, zz in ((r0, 0), (r0 * .4, h * .95)) for a in (0, 2.1, 4.2)]); trunks[1].extend([(n + i, n + (i + 1) % 3, n + 3 + (i + 1) % 3, n + 3 + i) for i in range(3)])
+        for lv in range(6):
+            r = h * (.23 - .030 * lv) * q.uniform(.75, 1.15); zz = h * (.45 + .095 * lv)
+            for _ in range(4):
+                a = q.random() * math.tau; d = V((math.cos(a), math.sin(a), q.uniform(-.05, .5))).normalized(); c = V((x, y, zz)) + lean * zz + d * r * q.uniform(.45, 1)
+                for _ in range(3): e = V((q.gauss(0, 1), q.gauss(0, 1), q.gauss(.4, 1))).normalized(); s = d.cross(e).normalized() * h * .032; n = len(vs); vs.extend([c - s, c + s, c + e * h * .11 * q.uniform(.7, 1.2)]); fs.append((n, n + 1, n + 2))
+    n = 0
+    while n < 118:   # inside the loop road and round it
+        x, y = q.uniform(425, 1085), q.uniform(100, 935)
+        if free(x, y, 16): pine_(x, y, q.uniform(.036, .058)); n += 1
+    n = 0
+    while n < 130:
+        x, y = q.uniform(-30, 1280), q.uniform(35, 1012)
+        if (x < 395 and y > 635 or x > 1125 or y > 984 or x < 395 and y < 60) and free(x, y, 18): pine_(x, y, q.uniform(.040, .064)); n += 1
+    for (vs, fs), m in zip(leaf, (cm_['pine'], cm_['pine2'])): t = obj('needles', vs, fs, m, False, coll='vx'); t['fine'] = 1; o.append(boxuv(t))
+    t = obj('trunks', *trunks, cm_['trunk'], True, coll='vx'); t['fine'] = 1; o.append(boxuv(t)); return move(o, (cx, cy, z))
+OWN = {k for k in globals() if not k.startswith('__')} - {'rad', 'math', 'random', 'V', 'Matrix'}
