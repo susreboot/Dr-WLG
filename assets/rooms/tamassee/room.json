@@ -1,0 +1,975 @@
+{
+ "id": "tamassee",
+ "half": 4.0,
+ "tall": 3.2,
+ "len": 9.0,
+ "flame": true,
+ "exposure": 2.9,
+ "ceiling": "flat",
+ "flames": [
+  {
+   "p": [
+    3.58,
+    0.292,
+    -1.15
+   ],
+   "kind": "fire",
+   "size": 0.42
+  }
+ ],
+ "windows": [
+  {
+   "p": [
+    -4.0,
+    1.59,
+    2.55
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.1,
+   "h": 1.3399999999999999,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -4.0,
+    1.59,
+    0.55
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.1,
+   "h": 1.3399999999999999,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    -4.0,
+    1.59,
+    -1.45
+   ],
+   "n": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.1,
+   "h": 1.3399999999999999,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    4.0,
+    1.59,
+    2.9
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.1,
+   "h": 1.3399999999999999,
+   "cols": 3,
+   "rows": 4
+  },
+  {
+   "p": [
+    4.0,
+    1.59,
+    -3.35
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.1,
+   "h": 1.3399999999999999,
+   "cols": 3,
+   "rows": 4
+  }
+ ],
+ "sun": {
+  "dir": [
+   0.8411,
+   -0.496,
+   -0.2157
+  ],
+  "color": [
+   1,
+   0.93,
+   0.81
+  ],
+  "strength": 1.0
+ },
+ "anchors": {
+  "farmhouse": {
+   "p": [
+    3.315,
+    2.17,
+    -1.15
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 1.12,
+   "h": 0.7771,
+   "view": {
+    "from": [
+     1.453,
+     2.17,
+     -1.15
+    ],
+    "to": [
+     3.315,
+     2.17,
+     -1.15
+    ]
+   }
+  },
+  "cot": {
+   "p": [
+    -3.18,
+    0.7,
+    -3.22
+   ],
+   "n": [
+    0.9,
+    0.0,
+    0.45
+   ],
+   "w": 1.0,
+   "h": 0.9,
+   "view": {
+    "from": [
+     -1.35,
+     1.5,
+     -1.35
+    ],
+    "to": [
+     -3.08,
+     0.62,
+     -3.22
+    ]
+   },
+   "hit": [
+    1.1,
+    1.2,
+    2.1
+   ]
+  },
+  "clemson": {
+   "p": [
+    -1.42,
+    1.86,
+    -4.424
+   ],
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "w": 0.96,
+   "h": 0.9748,
+   "view": {
+    "from": [
+     -1.42,
+     1.86,
+     -2.7581
+    ],
+    "to": [
+     -1.42,
+     1.86,
+     -4.424
+    ]
+   }
+  },
+  "cora": {
+   "p": [
+    -2.2,
+    1.78,
+    4.424
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 0.5534,
+   "h": 0.78,
+   "view": {
+    "from": [
+     -2.2,
+     1.78,
+     3.021
+    ],
+    "to": [
+     -2.2,
+     1.78,
+     4.424
+    ]
+   }
+  }
+ },
+ "solids": [
+  [
+   3.03,
+   -2.33,
+   4,
+   0.03
+  ],
+  [
+   3.35,
+   -3.2,
+   4,
+   -2.35
+  ],
+  [
+   1.586,
+   -0.738,
+   2.654,
+   0.278
+  ],
+  [
+   1.486,
+   -2.638,
+   2.554,
+   -1.622
+  ],
+  [
+   -3.2,
+   -0.25,
+   -1.3,
+   3.35
+  ],
+  [
+   2.05,
+   1.55,
+   3.05,
+   3.95
+  ],
+  [
+   1.65,
+   1.75,
+   2.05,
+   3.55
+  ],
+  [
+   1.8,
+   -4.5,
+   2.7,
+   -3.75
+  ],
+  [
+   2.806,
+   -4.18,
+   3.794,
+   -3.06
+  ],
+  [
+   -3.68,
+   -4.5,
+   -2.68,
+   -2.17
+  ],
+  [
+   -3.48,
+   -2.02,
+   -2.33,
+   -1.72
+  ],
+  [
+   -2.56,
+   -4.5,
+   -1.98,
+   -3.85
+  ]
+ ],
+ "stand": {
+  "p": [
+   0.2,
+   3.55
+  ],
+  "yaw": 0
+ },
+ "ambience": "lodge",
+ "materials": {
+  "cast iron": {
+   "color": [
+    0.022,
+    0.021,
+    0.02
+   ],
+   "rough": 0.5,
+   "metal": 0.6,
+   "normalScale": 1.0
+  },
+  "brass": {
+   "color": [
+    0.62,
+    0.4,
+    0.16
+   ],
+   "rough": 0.34,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "lamp glass": {
+   "color": [
+    0.985,
+    0.985,
+    0.97
+   ],
+   "rough": 0.03,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true,
+   "double": true
+  },
+  "milk glass": {
+   "color": [
+    0.34,
+    0.47,
+    0.36
+   ],
+   "rough": 0.1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book page": {
+   "color": [
+    0.7,
+    0.63,
+    0.48
+   ],
+   "rough": 0.92,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "ink": {
+   "color": [
+    0.13,
+    0.115,
+    0.1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book red": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.75,
+    0.28,
+    0.22
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book green": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.55,
+    0.42
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book blue": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.42,
+    0.62
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "book tan": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    1.5,
+    1.45,
+    1.35
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "hewn logs": {
+   "d": "brown_planks_08_1k_d.webp",
+   "n": "brown_planks_08_1k_n.webp",
+   "r": "brown_planks_08_1k_r.webp",
+   "color": [
+    1.14,
+    1.12,
+    1.08
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.3
+  },
+  "chinking": {
+   "d": "white_plaster_02_1k_d.webp",
+   "n": "white_plaster_02_1k_n.webp",
+   "r": "white_plaster_02_1k_r.webp",
+   "color": [
+    1.55,
+    1.48,
+    1.32
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "wide pine floor": {
+   "d": "wood_planks_2k_d.webp",
+   "n": "wood_planks_2k_n.webp",
+   "r": "wood_planks_2k_r.webp",
+   "color": [
+    1.0,
+    1.04,
+    1.08
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.2
+  },
+  "ceiling pine": {
+   "d": "wooden_planks_1k_d.webp",
+   "n": "wooden_planks_1k_n.webp",
+   "r": "wooden_planks_1k_r.webp",
+   "color": [
+    1.35,
+    1.33,
+    1.28
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.2
+  },
+  "table pine": {
+   "d": "brown_planks_09_1k_d.webp",
+   "n": "brown_planks_09_1k_n.webp",
+   "r": "brown_planks_09_1k_r.webp",
+   "color": [
+    0.9,
+    0.78,
+    0.64
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 0.8
+  },
+  "window glass": {
+   "color": [
+    0.97,
+    0.985,
+    0.97
+   ],
+   "rough": 0.02,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "fieldstone a": {
+   "d": "rock_boulder_dry_1k_d.webp",
+   "n": "rock_boulder_dry_1k_n.webp",
+   "r": "rock_boulder_dry_1k_r.webp",
+   "color": [
+    0.62,
+    0.56,
+    0.48
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "fieldstone b": {
+   "d": "rock_boulder_dry_1k_d.webp",
+   "n": "rock_boulder_dry_1k_n.webp",
+   "r": "rock_boulder_dry_1k_r.webp",
+   "color": [
+    0.44,
+    0.4,
+    0.36
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "fieldstone c": {
+   "d": "rock_2_1k_d.webp",
+   "n": "rock_2_1k_n.webp",
+   "r": "rock_2_1k_r.webp",
+   "color": [
+    0.62,
+    0.54,
+    0.46
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mortar": {
+   "d": "rough_plaster_03_1k_d.webp",
+   "n": "rough_plaster_03_1k_n.webp",
+   "r": "rough_plaster_03_1k_r.webp",
+   "color": [
+    0.55,
+    0.5,
+    0.43
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "sooted stone": {
+   "d": "rock_boulder_dry_1k_d.webp",
+   "n": "rock_boulder_dry_1k_n.webp",
+   "r": "rock_boulder_dry_1k_r.webp",
+   "color": [
+    0.022,
+    0.019,
+    0.017
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "ember": {
+   "color": [
+    0.05,
+    0.02,
+    0.01
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "emissive": [
+    2.0,
+    0.32,
+    0.035
+   ]
+  },
+  "charred bark": {
+   "d": "pine_bark_1k_d.webp",
+   "n": "pine_bark_1k_n.webp",
+   "r": "pine_bark_1k_r.webp",
+   "color": [
+    0.026,
+    0.022,
+    0.019
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "bark": {
+   "d": "pine_bark_1k_d.webp",
+   "n": "pine_bark_1k_n.webp",
+   "r": "pine_bark_1k_r.webp",
+   "color": [
+    0.6,
+    0.52,
+    0.46
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "split wood": {
+   "d": "raw_plank_wall_1k_d.webp",
+   "n": "raw_plank_wall_1k_n.webp",
+   "r": "raw_plank_wall_1k_r.webp",
+   "color": [
+    0.8,
+    0.64,
+    0.46
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "white enamel": {
+   "color": [
+    0.8,
+    0.8,
+    0.76
+   ],
+   "rough": 0.14,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "blue enamel": {
+   "color": [
+    0.035,
+    0.07,
+    0.17
+   ],
+   "rough": 0.2,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "stoneware": {
+   "color": [
+    0.42,
+    0.37,
+    0.3
+   ],
+   "rough": 0.32,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "quilt": {
+   "d": "tamassee-quilt_d.webp",
+   "n": "tamassee-quilt_n.webp",
+   "r": "tamassee-quilt_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "quilt red": {
+   "d": "tamassee-quilt-red_d.webp",
+   "n": "tamassee-quilt-red_n.webp",
+   "r": "tamassee-quilt-red_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "muslin": {
+   "d": "rough_linen_1k_d.webp",
+   "n": "rough_linen_1k_n.webp",
+   "r": "rough_linen_1k_r.webp",
+   "color": [
+    1.6,
+    1.2,
+    0.78
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "blue gingham": {
+   "n": "fabric_pattern_07_1k_n.webp",
+   "r": "fabric_pattern_07_1k_r.webp",
+   "color": [
+    0.5,
+    0.5,
+    0.52
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "rag rug": {
+   "d": "tamassee-rag-rug_d.webp",
+   "n": "tamassee-rag-rug_n.webp",
+   "r": "tamassee-rag-rug_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pencil": {
+   "color": [
+    0.55,
+    0.3,
+    0.05
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mount board": {
+   "d": "white_plaster_02_1k_d.webp",
+   "n": "white_plaster_02_1k_n.webp",
+   "r": "white_plaster_02_1k_r.webp",
+   "color": [
+    1.15,
+    1.08,
+    0.92
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.15
+  },
+  "dark oak": {
+   "d": "lacquered_cherry_wood_1k_d.webp",
+   "n": "lacquered_cherry_wood_1k_n.webp",
+   "r": "lacquered_cherry_wood_1k_r.webp",
+   "color": [
+    2.0,
+    1.55,
+    1.2
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "normalScale": 0.6
+  },
+  "straw": {
+   "d": "hessian_230_1k_d.webp",
+   "n": "hessian_230_1k_n.webp",
+   "r": "hessian_230_1k_r.webp",
+   "color": [
+    1.25,
+    1.1,
+    0.72
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 0.8
+  },
+  "Rockingchair_01": {
+   "d": "Rockingchair_01_diff.webp",
+   "r": "Rockingchair_01_arm.webp",
+   "n": "Rockingchair_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "mantel_clock_01": {
+   "d": "mantel_clock_01_diff.webp",
+   "r": "mantel_clock_01_arm.webp",
+   "n": "mantel_clock_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "mantel_clock_01_glass": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "jug_01": {
+   "d": "jug_01_diff.webp",
+   "r": "jug_01_arm.webp",
+   "n": "jug_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "slate": {
+   "color": [
+    0.03,
+    0.032,
+    0.034
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "stems": {
+   "color": [
+    0.09,
+    0.16,
+    0.045
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "petals": {
+   "color": [
+    0.78,
+    0.74,
+    0.62
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "double": true
+  },
+  "food_apple_01": {
+   "d": "food_apple_01_diff_512.webp",
+   "r": "food_apple_01_rough_512.webp",
+   "n": "food_apple_01_nor_gl_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "wooden_spoon": {
+   "d": "wooden_spoon_diff.webp",
+   "r": "wooden_spoon_arm.webp",
+   "n": "wooden_spoon_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "wicker_basket_01": {
+   "d": "wicker_basket_01_diff.webp",
+   "r": "wicker_basket_01_arm.webp",
+   "n": "wicker_basket_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "painted_wooden_cabinet_02": {
+   "d": "painted_wooden_cabinet_02_diff.webp",
+   "r": "painted_wooden_cabinet_02_arm.webp",
+   "n": "painted_wooden_cabinet_02_nor_gl.webp",
+   "color": [
+    0.95,
+    0.92,
+    0.8
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "spinning_wheel_01": {
+   "d": "spinning_wheel_01_diff.webp",
+   "r": "spinning_wheel_01_arm.webp",
+   "n": "spinning_wheel_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "old_bed_frame": {
+   "d": "old_bed_frame_diff.webp",
+   "r": "old_bed_frame_arm.webp",
+   "n": "old_bed_frame_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "vintage_suitcase_01": {
+   "d": "vintage_suitcase_01_diff.webp",
+   "r": "vintage_suitcase_01_arm.webp",
+   "n": "vintage_suitcase_01_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "vintage_suitcase_02": {
+   "d": "vintage_suitcase_02_diff.webp",
+   "r": "vintage_suitcase_02_arm.webp",
+   "n": "vintage_suitcase_02_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "painted_wooden_nightstand": {
+   "d": "painted_wooden_nightstand_diff.webp",
+   "r": "painted_wooden_nightstand_arm.webp",
+   "n": "painted_wooden_nightstand_nor_gl.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  }
+ },
+ "lightScale": 7.16935,
+ "flameScale": 1.46156
+}
