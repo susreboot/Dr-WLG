@@ -221,7 +221,7 @@ def picture_light(side, u, z, w, watts):
     tube([W(side, u - w / 2, .215, z + .035), W(side, u + w / 2, .215, z + .035)], .026, brass, 14); a = panel_light(W(side, u, .215, z + .004), w - .04, .03, watts, (1, .78, .50))
     if side in 'LR': a.rotation_euler = (0, 0, math.pi / 2)
 def plate(side, u, z, d, w=.17, h=.034): slabw(side, u - w / 2, u + w / 2, d - .004, d + .0025, z - h / 2, z + h / 2, brass, .001)
-px, pz = 2.53, 1.98; framed('portrait', 'grayLate', 'B', px, pz, gilt, gilt, w=1.42, border=.012, profile=WIDE); ph = 1.42 / aspect('grayLate') / 2; tz = pz + ph + .12
+px, pz = 2.53, 2.14; framed('portrait', 'entrancePortrait', 'B', px, pz, gilt, gilt, h=1.26, border=.012, profile=WIDE); ph = 1.26 / 2; tz = pz + ph + .12
 picture_light('B', px, tz, .60, 5)
 # ---------- the photographs: a class, two pupils writing their names, and the young Gray across the corner from the painting ----------
 card = mat('photograph mount', color=(.70, .655, .55), rough=.95); aged = mat('old gilt', color=(.40, .27, .12), rough=.46, metal=1.0)
@@ -243,7 +243,7 @@ top = hung('names', 'names', 'R', 0, 2.10, oak, .075, FLAT, w=.94)
 if top: plate('R', 0, top[1], .034); picture_light('R', 0, top[0] + .004, .48, 4)
 top = hung('star', 'entranceStar', 'R', bay, 2.20, oak, .085, OGEE, h=1.24)
 if top: picture_light('R', bay, top[0] + .004, .56, 5)
-top = hung('evening', 'entranceEvening', 'F', -2.53, 2.20, oak, .085, FLAT, w=1.26)
+top = hung('whitehouse', 'entranceWhiteHouse', 'F', -2.53, 2.16, oak, .085, FLAT, w=1.34)
 if top: picture_light('F', -2.53, top[0] + .004, .56, 5)
 top = hung('lamplit', 'entranceLamplit', 'F', 2.53, 2.20, oak, .085, FLAT, w=1.26)
 if top: picture_light('F', 2.53, top[0] + .004, .56, 5)
@@ -256,7 +256,7 @@ solid(bx_ - .50, by_ - .45, bx_ + .50, by_ + .45); anchor('bell', (bx_, by_, 1.0
 gx, gy, tw, td, th = -2.53, 3.62, 1.36, .60, .77; table(gx, gy, tw, td, th, oak, (gx - .30, gx + .30), brass); solid(gx - tw / 2, gy - td / 2 - .02, gx + tw / 2, 4)
 curl(gx - .02, gy - .055, th, .56, .37, things['calf'], things['guest book pages'], turn=.05); pen((gx + .30, gy - .13, th + .001), .9); inkstand((gx + .39, gy + .05, th), brass, -.16); blotter((gx + .47, gy - .17, th), .55); desk_lamp((gx + .13, gy + .185, th), brass, 1.8)
 tube([(gx - .02, gy + .125, th + .021), (gx - .020, gy, th + .0165), (gx - .010, gy - .15, th + .0145), (gx - .003, gy - .238, th + .010), (gx + .003, gy - .262, th + .0025), (gx + .012, gy - .285, th + .0015)], .0016, things['red cloth'], 5)
-standing_frame(gx - .50, gy + .10, th, .115, .1414, aged, card, 'entranceYoung', 'young', view=(gx - .40, 2.72, 1.30), to=(gx - .49, gy + .10, th + .12)); anchor('guestbook', (gx - .02, gy - .06, th + .02), (0, -1, 0), .56, .40, view=(gx + .12, 2.66, 1.60), to=(gx + .06, gy - .02, .84), hit=(.62, .12, .42))
+standing_frame(gx - .47, gy + .195, th, .30, .30 / aspect('entranceStateHouse'), oak, card, 'entranceStateHouse', 'trip', view=(gx - .44, 2.80, 1.34), to=(gx - .46, gy + .18, th + .15), oval=False); standing_frame(gx - .165, gy + .19, th, .115, .1414, aged, card, 'entranceYoung', 'young', view=(gx - .16, 2.80, 1.30), to=(gx - .165, gy + .19, th + .12)); anchor('guestbook', (gx - .02, gy - .06, th + .02), (0, -1, 0), .56, .40, view=(gx + .12, 2.66, 1.60), to=(gx + .06, gy - .02, .84), hit=(.62, .12, .42))
 
 # ---------- a glazed case of school things under the portrait ----------
 cx, cy, cw, cd, ch, gh = 2.36, 3.64, 1.24, .56, .74, .29; table(cx, cy, cw, cd, ch, oak); x0, x1, y0, y1 = cx - cw / 2 + .02, cx + cw / 2 - .02, cy - cd / 2 + .02, cy + cd / 2 - .02; vitrine(x0, y0, x1, y1, ch, gh, brass, things['linen']); tube([(x0 + .03, y0 + .024, ch + gh - .020), (x1 - .03, y0 + .024, ch + gh - .020)], .009, brass, 10); panel_light((cx, y0 + .030, ch + gh - .032), cw - .12, .012, 1.6, (1, .80, .54)); solid(cx - cw / 2, cy - cd / 2 - .02, cx + cw / 2, 4); zf = ch + .0125
@@ -323,5 +323,5 @@ for i in range(43): y = y0 + .02 + i * .02; sweep([(x0 + .004, y, .0098), (x1 - 
 for o in bpy.data.objects:   # long mouldings need fewer points of light than things on the floor
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'cream plaster': .34, 'dark oak': .30, 'radiator paint': .26, 'pale marble': .24, 'palm stem': .30, 'dark bronze': .30}.get(o.data.materials[0].name, .14)
 room['stand'] = {'p': [-.15, 2.7], 'yaw': 0}
-V0 = {'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-1.6, .9, 1.6), (4, 1.35, 1.75), 72), 'lesson': ((-2.53, 2.35, 2.05), (-2.53, 4, 2.05), 72), 'names': ((2.70, 0, 2.05), (4, 0, 2.05), 72), 'corner': ((.9, .75, 1.65), (3.55, 3.5, 1.5), 74), 'book': ((gx + .12, 2.66, 1.6), (gx + .06, gy, .84), 58), 'case': ((cx - .16, 2.36, 1.6), (cx - .02, cy, .81), 58), 'young': ((gx - .40, 2.72, 1.30), (gx - .49, gy + .1, th + .12), 40), 'tree': ((-1.9, -1.6, 1.6), (-3.4, -3.5, 1.2), 62), 'left': ((1.2, -1.2, 1.6), (-3.2, 3.2, 1.3), 74), 'bench': ((2.2, 1.6, 1.5), (3.8, 2.4, .6), 70), 'wheel': ((3.1, -1.1, 1.5), (bx_ + .2, by_, 1.0), 50)}
+V0 = {'trip': ((gx - .44, 2.80, 1.34), (gx - .46, gy + .18, th + .15), 40), 'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-1.6, .9, 1.6), (4, 1.35, 1.75), 72), 'lesson': ((-2.53, 2.35, 2.05), (-2.53, 4, 2.05), 72), 'names': ((2.70, 0, 2.05), (4, 0, 2.05), 72), 'corner': ((.9, .75, 1.65), (3.55, 3.5, 1.5), 74), 'book': ((gx + .12, 2.66, 1.6), (gx + .06, gy, .84), 58), 'case': ((cx - .16, 2.36, 1.6), (cx - .02, cy, .81), 58), 'young': ((gx - .40, 2.72, 1.30), (gx - .49, gy + .1, th + .12), 40), 'tree': ((-1.9, -1.6, 1.6), (-3.4, -3.5, 1.2), 62), 'left': ((1.2, -1.2, 1.6), (-3.2, 3.2, 1.3), 74), 'bench': ((2.2, 1.6, 1.5), (3.8, 2.4, .6), 70), 'wheel': ((3.1, -1.1, 1.5), (bx_ + .2, by_, 1.0), 50)}
 finish(V0)
