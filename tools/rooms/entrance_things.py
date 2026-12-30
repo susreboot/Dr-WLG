@@ -243,12 +243,15 @@ def desk_lamp(at, m, watts=7, turn=0):
         o = obj('shade', v, f, mt, True, coll='vx'); boxuv(o); o['fine'] = .04; return o
     shade(0, M['shade green'], False); shade(-.0028, M['shade opal'], True); lathe([(0, 0), (.013, 0), (.013, .006), (.008, .010), (.006, .018), (0, .019)], m, (c.x, c.y, c.z + .031), 18); tube([(c.x + .050, c.y - .050, c.z - .040), (c.x + .050, c.y - .052, c.z - .10)], .0010, m, 5); lathe([(0, 0), (.0035, .002), (.0045, .007), (.002, .012), (0, .012)], m, (c.x + .050, c.y - .052, c.z - .112), 10); lamp((c.x, c.y, c.z - .050), watts, (1, .72, .42), .025)
     tube([(x, y + .08, z + .008), (x + .02, y + .13, z + .004), (x + .01, y + .185, z + .004), (x + .01, y + .215, z - .06)], .0028, M['rubber'], 6)
-def standing_frame(x, y, z, w, h, m, card, key, id_, view, to):
-    """A small easel frame with an oval mount, facing the room (towards -y). The browser hangs the picture on its anchor."""
-    b = .030; prof = [(0, 0), (0, .009), (.004, .012), (.010, .010), (.016, .015), (.022, .012), (.026, .006), (.026, 0)]; yb = y + .004; zc = z + .026 + b + h / 2; a, c = w / 2 + b, h / 2 + b; q = [(x - a, yb, zc - c), (x + a, yb, zc - c), (x + a, yb, zc + c), (x - a, yb, zc + c)]; up = V((0, -1, 0)); d = V((1, 0, 0)); fine(sweep(q, prof, m, up=up, closed=True, side=-1 if up.cross(d).z > 0 else 1), .06)
-    n = 64; inn = [(x + (w / 2 - .0045) * math.cos(t), y - .0055, zc + (h / 2 - .003) * math.sin(t)) for t in [math.tau * i / n for i in range(n)]]; out = []
-    for i in range(n): t = math.tau * i / n; cx_, sx_ = math.cos(t), math.sin(t); k = min(a / abs(cx_) if abs(cx_) > 1e-6 else 9, c / abs(sx_) if abs(sx_) > 1e-6 else 9); out.append((x + k * cx_, y - .0055, zc + k * sx_))
-    for sx in (-1, 1):   # the board has true corners
+def standing_frame(x, y, z, w, h, m, card, key, id_, view, to, oval=True):
+    """A small easel frame with an oval or a plain mount, facing the room (towards -y). The browser hangs the picture on its anchor."""
+    b = .030 if oval else .024; prof = [(0, 0), (0, .009), (.004, .012), (.010, .010), (.016, .015), (.022, .012), (.026, .006), (.026, 0)]; yb = y + .004; zc = z + .026 + b + h / 2; a, c = w / 2 + b, h / 2 + b; q = [(x - a, yb, zc - c), (x + a, yb, zc - c), (x + a, yb, zc + c), (x - a, yb, zc + c)]; up = V((0, -1, 0)); d = V((1, 0, 0)); fine(sweep(q, prof, m, up=up, closed=True, side=-1 if up.cross(d).z > 0 else 1), .06)
+    if not oval: b_ = [(x + e * (w / 2 - .003), y - .0055, zc + f * (h / 2 - .003)) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    n = 64 if oval else 4; inn = b_ if not oval else [(x + (w / 2 - .0045) * math.cos(t), y - .0055, zc + (h / 2 - .003) * math.sin(t)) for t in [math.tau * i / n for i in range(n)]]; out = []
+    for i in range(n) if oval else ():
+        t = math.tau * i / n; cx_, sx_ = math.cos(t), math.sin(t); k = min(a / abs(cx_) if abs(cx_) > 1e-6 else 9, c / abs(sx_) if abs(sx_) > 1e-6 else 9); out.append((x + k * cx_, y - .0055, zc + k * sx_))
+    if not oval: out = [(x + e * a, y - .0055, zc + f * c) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for sx in (-1, 1) if oval else ():   # the board has true corners
         for sz in (-1, 1): i = min(range(n), key=lambda i: (out[i][0] - x - sx * a) ** 2 + (out[i][2] - zc - sz * c) ** 2); out[i] = (x + sx * a, y - .0055, zc + sz * c)
     o = obj('mount', inn + out, [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], card, coll='vx'); o.data.flip_normals() if o.data.polygons[0].normal.y > 0 else None; boxuv(o); o['fine'] = .03
     o = obj('bevel', inn + [(px, y - .0002, zc + (pz - zc) * 1.012) for px, _, pz in inn], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], mat('mount core', color=(.84, .82, .76), rough=.9), True, coll='vx'); o.data.flip_normals() if V(o.data.polygons[0].normal).dot(V((x, y, zc)) - V(inn[0])) < 0 else None; boxuv(o); o['fine'] = .03
