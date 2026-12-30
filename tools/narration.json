@@ -14,7 +14,7 @@
    "after": 0.6},
   {"text": "And this is the lady herself. Miss Wil Lou Gray, of Laurens, South Carolina. The school she founded has a motto, and it is not a motto at all. It is a question. Why stop learning?",
    "how": "presenting a distinguished guest; wry in the middle, a long pause, then the question asked simply",
-   "beats": {"It is a question.": 0.85}, "after": 0.88},
+   "beats": {"It is a question.": 0.85}, "splice": {"It is a question.": "question", "Why stop learning?": "motto"}, "after": 0.88},
   {"text": "We begin in a parlor. We stop at a schoolhouse, lit by oil lamps. And we finish on a campus that is busy this very day. The door is open, and the year is 1883. After you.",
    "how": "setting out a programme, each stop a little brighter; then lowered and inviting",
    "beats": {"the year is 1883.": 0.48}, "after": 0.59}
@@ -165,6 +165,6 @@
    "beats": {"the one that matters most.": 0.48}, "after": 0.88},
   {"text": "Take all the time you like. And when you have finished, why stop learning?",
    "how": "soft, smiling goodbye; a pause before the question, asked as a gift",
-   "beats": {"when you have finished,": 0.85}, "after": 0.76}
+   "beats": {"when you have finished,": 0.85}, "splice": {"why stop learning?": "motto"}, "after": 0.76}
  ]
 }

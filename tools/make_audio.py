@@ -8,6 +8,7 @@
 Words come from tools/narration.json, one entry per caption:
   text    what is spoken and shown        how    note for whoever directs a new reading
   beats   {"words": seconds}: the pause after these words (others keep the voice's own, within limits)
+  splice  {"words": name}: end the line with tools/voice/NAME.flac
   after   the pause after the line        pace   1 is as spoken, .93 is slower
 js/cues.js holds {room: {length, lines: [[start second, text], ...]}}; the opening sting is counted.
 
@@ -184,6 +185,27 @@ def paced(x, line, words):
     return x * np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (SR * .006))
 
 
+def spliced(x, line, words):
+    """End the line with approved recordings from tools/voice: the motto must sound the same, and right, every time."""
+    import soundfile as sf
+    names = line.get('splice', {})
+    if not names: return paced(x, line, words)
+    first = min(line['text'].index(phrase) for phrase in names)
+    t = when(words, line, first)
+    after = min([w[1] for w in words if w[1] >= t] or [t])
+    spots = range(int((t - .05) * SR), int((after + .1) * SR), SR // 400)
+    cut = min(spots, key=lambda i: np.mean(x[max(0, i - 120):i + 120] ** 2))
+    kept = {k: v for k, v in line.get('beats', {}).items() if line['text'].index(k) + len(k) < first}
+    out = [paced(x[:cut], dict(line, text=line['text'][:first].strip(), beats=kept), [w for w in words if w[2] <= t + .01])]
+    out[0] = out[0] / level(out[0]) * db(-20)
+    for phrase, name in names.items():
+        before = line['text'][:line['text'].index(phrase)].strip()
+        gap = next((v for k, v in line['beats'].items() if before.endswith(k)), .48)
+        clip = sf.read(f'{TOOLS}/voice/{name}.flac')[0]
+        out += [np.zeros(int(SR * gap)), clip / level(clip) * db(-20)]
+    return np.concatenate(out)
+
+
 def stretch(x, pace, tmp):
     if pace == 1: return x
     import soundfile as sf
@@ -275,7 +297,7 @@ def mix(work, rooms):
     for room in rooms:
         parts, starts, t = [], [], 0
         for line, best in zip(LINES[room], json.load(open(f'{work}/{room}.pick.json'))):
-            x = paced(sf.read(best['take'])[0], line, best['words'])
+            x = spliced(sf.read(best['take'])[0], line, best['words'])
             x = stretch(x / level(x) * db(-21 if line.get('calm') else -20), line.get('pace', 1), f'{work}/tmp.wav')
             rest = np.zeros(int(SR * line.get('after', .5)))
             starts.append(t / SR)
