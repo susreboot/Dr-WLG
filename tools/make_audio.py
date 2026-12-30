@@ -1,287 +1,296 @@
-"""Make the museum's audio guide: an original computer voice in the manner of a genial
-1940s radio host, with a small synthesised light-orchestra motif for each room.
+"""Make the museum's audio guide: an original designed voice in the manner of a 1940s studio narrator.
 
-  python make_audio.py MODEL_DIR WORK_DIR [room ...]   render rooms to assets/audio/ROOM.mp3
-  python make_audio.py --cues WORK_DIR                 join the timings into js/cues.js
-  python make_audio.py --samples MODEL_DIR OUT_DIR     short guide-a/b/c.mp3 to compare voices
+  python make_audio.py takes MODEL_DIR WORK_DIR [room ...]   speak every line several times (hours on a CPU)
+  python make_audio.py pick  MODEL_DIR WORK_DIR [room ...]   measure the takes and choose the best of each line
+  python make_audio.py mix   WORK_DIR [room ...]             pauses, radio sound and stings; writes assets/audio/ROOM.mp3
+  python make_audio.py cues  WORK_DIR                        join the timings into js/cues.js
 
-Words come from tools/narration.json. js/cues.js holds {room: {length, lines: [[start, text], ...]}},
-where start is the second at which that line is spoken (the musical opening is counted).
-Needs: pip install kokoro-onnx soundfile numpy; ffmpeg; and, in MODEL_DIR, kokoro-v1.0.onnx and
-voices-v1.0.bin from the kokoro-onnx releases. No recordings are used: every sound is made here."""
-import json, os, re, subprocess, sys
+Words come from tools/narration.json, one entry per caption:
+  text    what is spoken and shown        how    note for whoever directs a new reading
+  beats   {"words": seconds}: the pause after these words (others keep the voice's own, within limits)
+  after   the pause after the line        pace   1 is as spoken, .93 is slower
+js/cues.js holds {room: {length, lines: [[start second, text], ...]}}; the opening sting is counted.
+
+The voice was designed from a written description with Qwen3-TTS VoiceDesign (Apache 2.0). tools/voice/guide.wav is that
+made-up voice reading tools/voice/guide.txt; Qwen3-TTS Base reads the script in the same voice. No real person was copied.
+takes: pip install qwen-tts soundfile         pick: pip install "torch==2.7.1" speechbrain faster-whisper librosa soundfile
+mix: pip install numpy soundfile; ffmpeg.     Models are fetched from huggingface.co into MODEL_DIR the first time."""
+import difflib, glob, json, os, re, subprocess, sys, urllib.request, zipfile
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LINES = json.load(open(f'{ROOT}/tools/narration.json'))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(TOOLS)
+LINES = json.load(open(f'{TOOLS}/narration.json'))
 SR = 24000
 db = lambda x: 10 ** (x / 20)
 
-# ---- Voice -------------------------------------------------------------------------------------
-# Kokoro voices are (510, 1, 256) arrays: the first 128 numbers set the timbre, the rest the delivery.
-# Each guide is (timbre weights, delivery weights, pace). Guide "a" is the one the museum uses.
-GUIDES = {'a': (dict(michael=.6, onyx=.4), dict(puck=.7, michael=.3), .94),
-          'b': (dict(onyx=.85, michael=.15), dict(onyx=.6, michael=.4), .93),
-          'c': (dict(fenrir=.6, puck=.4), dict(fenrir=.8, puck=.2), 1.0)}
-
-ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen '
-        'sixteen seventeen eighteen nineteen').split()
-TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
-two = lambda n: ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+# Spelling for the ear only; captions keep the real text.
+SAY = [('Wil Lou', 'Will Lou'), ('3300', 'thirty-three hundred'), ('March 10,', 'March tenth,'), ('B-25', 'B twenty-five')]
+MODELS = {
+    'base': ('Qwen/Qwen3-TTS-12Hz-1.7B-Base', 'config.json generation_config.json merges.txt vocab.json tokenizer_config.json preprocessor_config.json '
+             'speech_tokenizer/config.json speech_tokenizer/configuration.json speech_tokenizer/preprocessor_config.json speech_tokenizer/model.safetensors model.safetensors'),
+    'whisper': ('Systran/faster-whisper-small.en', 'config.json model.bin tokenizer.json vocabulary.txt'),
+    'ecapa': ('speechbrain/spkrec-ecapa-voxceleb', 'hyperparams.yaml embedding_model.ckpt mean_var_norm_emb.ckpt classifier.ckpt label_encoder.txt'),
+    'utmos': ('balacoon/utmos', 'utmos.jit')}
 
 
-def year(m):
-    lo = int(m[2])
-    said = f"{two(int(m[1]))} {'oh ' if lo < 10 else ''}{two(lo)}"
-    return said[:-1] + 'ies' if m[3] else said
+def fetch(folder, name):
+    repo, files = MODELS[name]
+    for f in files.split():
+        path = f'{folder}/{name}/{f}'
+        if os.path.exists(path): continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(f'https://huggingface.co/{repo}/resolve/main/{f}', path + '.part')
+        os.rename(path + '.part', path)
+    return f'{folder}/{name}'
 
 
-# Spelling changes for the ear only (captions keep the real text), then the model's own phoneme
-# alphabet, then single words the dictionary gets wrong.
-RESPELL = [(r'\b(1[89]|20)(\d\d)(s?)\b', year), (r'\b29,', 'twenty-ninth,'), (r'\b10,', 'tenth,'), (r'\bDr\.', 'Doctor'),
-           ('B-25', 'B twenty-five'), ('3300', 'thirty-three hundred'), ('GED', 'G E D'), ('ROTC', 'R O T C')]
-ALPHABET = [('aɪ', 'I'), ('aʊ', 'W'), ('dʒ', 'ʤ'), ('eɪ', 'A'), ('tʃ', 'ʧ'), ('ɔɪ', 'Y'), ('oʊ', 'O'), ('ɚɹ', 'əɹ'), ('ɚ', 'əɹ'),
-            ('ɐ', 'ə'), ('ɜːɹ', 'ɜɹ'), ('ɜː', 'ɜɹ'), ('ː', ''), ('ɾ', 'T')]
-WORDS = [('tˈæməsˌi', 'təmˈæsi'), ('ˈɑkOnˌi', 'OkˈOni'), ('ˈɜɹskIn', 'ˈɜɹskɪn'), (r'\bˈɛm\b', 'əm'), ('pˈidmɔnt', 'pˈidmɑnt'),
-         ('ænd mˈI,', 'ænd mˈˈI,'), ('sˈɔ ə skˈul', 'sˈɔ… ə skˈul'), ('klˈɛmsən, wˌɛɹ', 'klˈɛmsən, wˈɛɹ'),
-         ('kˈʌm ænd lˈIv', 'kˈʌm ænd lˈɪv'), (r'əl(?![ˈˌ]*[ɑæəɛɪiɔuʊʌAIWOY])', 'ᵊl'), (r'(?<=\S)ð([əɪ])(?=\s)', r' ð\1')]
+def spoken(line):
+    text = line.get('say', line['text'])
+    for a, b in SAY: text = text.replace(a, b)
+    return text
 
 
-def phonemes(tts, text):
-    for a, b in RESPELL: text = re.sub(a, b, text)
-    p = tts.tokenizer.phonemize(text, 'en-us')
-    for a, b in ALPHABET: p = p.replace(a, b)
-    for a, b in WORDS: p = re.sub(a, b, p)
-    return p
+# ---- Takes -------------------------------------------------------------------------------------
+def takes(models, work, rooms, count=2, batch=3):
+    import soundfile as sf, torch
+    from qwen_tts import Qwen3TTSModel
+    tts = Qwen3TTSModel.from_pretrained(fetch(models, 'base'), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    voice = tts.create_voice_clone_prompt(ref_audio=f'{TOOLS}/voice/guide.wav', ref_text=open(f'{TOOLS}/voice/guide.txt').read().strip())
+    jobs = [(f'{work}/{room}/{i}-{t}.wav', spoken(line), t) for t in range(count) for room in rooms for i, line in enumerate(LINES[room])]
+    jobs = [j for j in jobs if not os.path.exists(j[0])]
+    for n in range(0, len(jobs), batch):
+        part = jobs[n:n + batch]
+        torch.manual_seed(1000 * part[0][2] + n)
+        sound, rate = tts.generate_voice_clone(text=[j[1] for j in part], language=['English'] * len(part), voice_clone_prompt=voice * len(part), max_new_tokens=450)
+        for (path, _, _), x in zip(part, sound):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            sf.write(path, x, rate)
+        print(f'{n + len(part)}/{len(jobs)}', flush=True)
 
 
-def load_guide(tts, name):
-    timbre, delivery, pace = GUIDES[name]
-    mix = lambda d: sum(w * tts.voices['am_' + v] for v, w in d.items())
-    voice = mix(timbre)
-    voice[..., 128:] = mix(delivery)[..., 128:]
-    return voice.astype(np.float32), pace
+# ---- Choosing ----------------------------------------------------------------------------------
+NUM = {'29th': 'twenty ninth', '10th': 'tenth', '1st': 'first'}
+SAME = [('lawrence', 'laurens'), ('will lou', 'wil lou'), ('erskin ', 'erskine ')]
+plain = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' ').replace('%', ' percent'))
 
 
-def trim(x):
-    """Cut silence at both ends, keeping a little air so no consonant is clipped."""
-    loud = np.flatnonzero(np.abs(x) > db(-46) * np.abs(x).max())
-    return x[max(0, loud[0] - SR // 40):loud[-1] + SR // 12]
+def number_free(s):
+    """Recognisers write 1921 or 'nineteen twenty-one' as they like, so numbers are left out of the word check."""
+    words = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand twentyninth ninth tenth oh dollars'.split()
+    s = plain(s)
+    for a, b in SAME: s = s.replace(a, b)
+    return [w for w in s.split() if w not in words and not re.search(r'\d', w)]
 
 
-def speak(tts, guide, lines, calm=False):
-    """Read the lines; return the sound and the second at which each line starts."""
-    voice, pace = load_guide(tts, guide)
-    out, starts, t, n = [], [], 0, 0
-    for line in lines:
-        starts.append(t / SR)
-        parts = re.findall(r'.+?[.!?](?=\s|$)', re.sub(r'\bDr\.', 'Doctor', line))
-        for i in range(len(parts) - 2, -1, -1):       # very short sentences read better with a neighbour
-            if len(parts[i]) < 28 or len(parts[i + 1]) < 28: parts[i:i + 2] = [parts[i] + parts[i + 1]]
-        for i, part in enumerate(parts):
-            speed = pace * (.95 if calm else 1) * (1, .975, 1.02, .985)[n % 4]
-            x = trim(tts.create(phonemes(tts, part), voice=voice, speed=speed, is_phonemes=True, trim=False)[0])
-            fade = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (SR * .008))
-            rest = (.66 if i == len(parts) - 1 else .46) + (.22 if calm else 0) + (0, .05, .02)[n % 3]
-            out += [x * fade, np.zeros(int(SR * rest))]
-            t += len(x) + len(out[-1]); n += 1
-    out[-1] = out[-1][:0]
-    return np.concatenate(out), starts
+def pick(models, work, rooms):
+    import librosa, torch
+    from faster_whisper import WhisperModel
+    from speechbrain.inference.speaker import EncoderClassifier
+    hear = WhisperModel(fetch(models, 'whisper'), device='cpu', compute_type='int8')
+    ecapa = fetch(models, 'ecapa')
+    who = EncoderClassifier.from_hparams(ecapa, savedir=ecapa, overrides={'pretrained_path': ecapa})
+    jit = fetch(models, 'utmos') + '/utmos.jit'
+    if not os.path.exists(jit + '.cpu'):               # the published file asks for a graphics card
+        with zipfile.ZipFile(jit) as a, zipfile.ZipFile(jit + '.cpu', 'w', zipfile.ZIP_STORED) as b:
+            for n in a.namelist(): b.writestr(n, a.read(n).replace(b'"cuda:0"', b'"cpu"') if n.endswith('.py') else a.read(n))
+    judge = torch.jit.load(jit + '.cpu', map_location='cpu')
+
+    def face(x):
+        e = who.encode_batch(torch.from_numpy(x)[None])[0, 0].numpy()
+        return e / np.linalg.norm(e)
+    anchor = face(librosa.load(f'{TOOLS}/voice/guide.wav', sr=16000)[0])
+    for room in rooms:
+        chosen = []
+        for i, line in enumerate(LINES[room]):
+            best = None
+            for path in sorted(glob.glob(f'{work}/{room}/{i}-*.wav')):
+                x = librosa.load(path, sr=16000)[0]
+                words = [[w.word.strip(), w.start, w.end] for s in hear.transcribe(x, language='en', word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words]
+                want, got = number_free(spoken(line)), number_free(' '.join(w[0] for w in words))
+                wrong = sum(max(b - a, d - c) for op, a, b, c, d in difflib.SequenceMatcher(None, want, got, False).get_opcodes() if op != 'equal')
+                pitch = librosa.pyin(x, fmin=55, fmax=400, sr=16000, frame_length=1024, hop_length=256)[0]
+                pitch = pitch[~np.isnan(pitch)]
+                move = float((12 * np.log2(pitch / np.median(pitch))).std())
+                with torch.no_grad(): quality = float(judge(torch.from_numpy((x * 32767).astype('int16'))[None]))
+                like = float(face(x) @ anchor)
+                pace = len(spoken(line).split()) / len(x) * 16000 * 60
+                aim, spread = (125, 3.5) if line.get('calm') else (150, 5)
+                score = quality + 2 * like - .6 * wrong - .008 * abs(pace - aim) - .15 * abs(move - spread)
+                take = dict(take=path, score=round(score, 2), wrong=wrong, quality=round(quality, 2), like=round(like, 2), move=round(move, 1), pitch=round(float(np.median(pitch))), pace=round(pace), words=words)
+                if wrong: take['heard'] = ' '.join(w[0] for w in words)
+                if not best or score > best['score']: best = take
+            chosen.append(best)
+            print(room, i, {k: v for k, v in best.items() if k != 'words'}, flush=True)
+        json.dump(chosen, open(f'{work}/{room}.pick.json', 'w'))
 
 
-# ---- The sound of an old broadcast -------------------------------------------------------------
-def eq(x, lift=3.0):
-    """Band-limit to about 110 Hz - 6.5 kHz with a gentle lift around 2.6 kHz, where words are clearest."""
-    f = np.fft.rfftfreq(len(x) + SR, 1 / SR) + 1e-6
-    curve = 1 / np.sqrt(1 + (110 / f) ** 6) / np.sqrt(1 + (f / 6500) ** 10) * db(lift * np.exp(-(np.log2(f / 2600) / .8) ** 2))
-    return np.fft.irfft(np.fft.rfft(x, len(x) + SR) * curve, len(x) + SR)[:len(x)]
+# ---- Pauses ------------------------------------------------------------------------------------
+def quiet_runs(x):
+    hop = SR // 200
+    e = np.sqrt([np.mean(x[i:i + 2 * hop] ** 2) for i in range(0, len(x), hop)])
+    still, runs, start = e < e.max() * .025, [], None
+    for i, s in enumerate(list(still) + [False]):
+        if s and start is None: start = i
+        if not s and start is not None:
+            if i - start > 16: runs.append((start * hop, min(len(x), i * hop)))
+            start = None
+    return runs
 
 
-def compress(x, ratio=2.2, below=8):
-    """Light levelling: anything above (speech level - below) dB is turned down."""
+def paced(x, line, words):
+    """Trim the ends and set the pauses between sentences."""
+    loud = np.flatnonzero(np.abs(x) > db(-42) * np.abs(x).max())
+    x[max(0, loud[-1] + SR // 8):] = 0
+    x = x[:loud[-1] + SR // 7].copy()
+    ask = {}
+    heard, text = [plain(w[0]).replace(' ', '') for w in words], line['text']
+    for phrase, secs in line.get('beats', {}).items():  # find the asked-for place by its share of the words
+        if phrase not in text: raise SystemExit(f'Not in the line: {phrase}')
+        share = len(text[:text.index(phrase) + len(phrase)].split()) / len(text.split())
+        last = plain(phrase).split()[-1]
+        near = [k for k, w in enumerate(heard) if w == last] or range(len(heard))
+        k = min(near, key=lambda k: abs((k + 1) / len(heard) - share))
+        ask[words[k][2]] = secs
+    runs, out, at = quiet_runs(x), [], 0
+    put = {min(range(len(runs)), key=lambda r: abs(sum(runs[r]) / 2 / SR - t)): s for t, s in ask.items()} if runs else {}
+    for r, (a, b) in enumerate(runs):
+        if a < SR * .05 or b >= len(x) - 1: continue
+        length = put.get(r, min((b - a) / SR, .75))
+        gap, mid = int(length * SR), (a + b) // 2
+        keep = min(gap, b - a) // 2
+        out += [x[at:a + keep], np.zeros(max(0, gap - 2 * keep))]
+        at = b - keep
+    x = np.concatenate(out + [x[at:]])
+    start = max(0, np.flatnonzero(np.abs(x) > db(-42) * np.abs(x).max())[0] - SR // 40)
+    x = x[start:]
+    return x * np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (SR * .006))
+
+
+def stretch(x, pace, tmp):
+    if pace == 1: return x
+    import soundfile as sf
+    sf.write(tmp, x, SR, subtype='FLOAT')
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', tmp, '-af', f'atempo={pace}', '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+
+
+# ---- The sound of a 1940s studio broadcast -----------------------------------------------------
+# Level by band, in dB under the strongest: between a network broadcast and a later stage recording.
+BANDS = dict(zip((60, 100, 150, 250, 400, 630, 1000, 1600, 2500, 3500, 4500, 5500, 7000, 9000),
+                 (-10, -3, -2, 0, 0, -5, -3, -8, -11, -15, -24, -37, -52, -66)))
+STUDIO = {60: -12, 120: 0, 3500: 0, 5000: -10, 7000: -35, 9000: -60}
+NOISE = {60: -20, 150: -6, 400: 0, 1500: 0, 4000: -6, 5500: -22, 9000: -60}
+
+
+def eq(x, points):
+    n = len(x) + SR
+    f = np.log2(np.maximum(np.fft.rfftfreq(n, 1 / SR), 1))
+    return np.fft.irfft(np.fft.rfft(x, n) * db(np.interp(f, np.log2(list(points)), list(points.values()))), n)[:len(x)]
+
+
+def balance(x):
+    power, f = np.abs(np.fft.rfft(x)) ** 2, np.fft.rfftfreq(len(x), 1 / SR)
+    level = {c: 10 * np.log10(power[(f > c / 1.19) & (f < c * 1.19)].mean() + 1e-12) for c in BANDS}
+    return {c: v - max(level.values()) for c, v in level.items()}
+
+
+def broadcast(x):
+    """Turn the voice towards BANDS: forward middle, soft top."""
+    for _ in range(3):
+        now = balance(x)
+        x = eq(x, {c: float(np.clip(BANDS[c] - now[c], -30, 12)) for c in BANDS})
+    return x
+
+
+def compress(x, ratio=2.4, below=9):
     hop = SR // 200
     env = np.sqrt([np.mean(x[i:i + 2 * hop] ** 2) for i in range(0, len(x), hop)]) + 1e-6
     over = np.maximum(0, 20 * np.log10(env / (np.percentile(env, 90) * db(-below)))) * (1 - 1 / ratio)
     g, gain = 0.0, []
     for o in over:
-        g += (o - g) * (.45 if o > g else .035)
+        g += (o - g) * (.4 if o > g else .03)
         gain.append(-g)
     return x * db(np.interp(np.arange(len(x)), np.arange(len(gain)) * hop, gain))
 
 
-def room(x, wet, seconds=.5):
-    """A small hall: a few early reflections and a short dark tail."""
-    rng = np.random.default_rng(7)
-    t = np.arange(int(SR * seconds)) / SR
-    ir = np.convolve(rng.standard_normal(len(t)), np.ones(5) / 5, 'same') * np.exp(-t * 11) * np.minimum(1, t / .02)
-    for ms, a in ((13, 5), (21, 4), (34, 3)): ir[int(SR * ms / 1000)] += a
-    ir /= np.sqrt(np.sum(ir ** 2))
+def level(x):
+    return np.sqrt(np.mean(x[np.abs(x) > .02 * np.abs(x).max()] ** 2))
+
+
+def studio(x, wet=.05):
+    """The short, dead sound of a small studio."""
+    rng, t = np.random.default_rng(7), np.arange(int(SR * .28)) / SR
+    ir = np.convolve(rng.standard_normal(len(t)), np.ones(6) / 6, 'same') * np.exp(-t * 22) * np.minimum(1, t / .008)
+    ir /= np.sqrt((ir ** 2).sum())
     n = len(x) + len(ir)
     return x + wet * np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
 
 
 def surface(n):
-    """Faint record surface: soft hiss and a few tiny ticks."""
-    rng = np.random.default_rng(3)
-    ticks = np.zeros(n)
-    at = rng.integers(0, n, max(1, int(n / SR * 2.5)))
+    """Soft hiss and a few ticks, faded at both ends."""
+    rng, ticks = np.random.default_rng(3), np.zeros(n)
+    at = rng.integers(0, n, max(1, int(n / SR * .8)))
     ticks[at] = rng.uniform(-1, 1, len(at)) ** 3
-    return eq(rng.standard_normal(n), 0) * db(-61) + eq(ticks, 0) * db(-24)
+    k = np.arange(n)
+    return (eq(rng.standard_normal(n), NOISE) * db(-47) + eq(ticks, NOISE) * db(-27)) * np.minimum(1, np.minimum(k, k[::-1]) / (SR * .4))
 
 
-def level(x):
-    """Speech level: RMS of the louder half-overlapped 50 ms windows."""
-    e = np.array([np.mean(x[i:i + 1200] ** 2) for i in range(0, max(1, len(x) - 1200), 600)])
-    return np.sqrt(e[e > e.max() * .01].mean())
-
-
-# ---- Music: original motif, additive synthesis -------------------------------------------------
-hz = lambda note: 440 * 2 ** ((note - 69) / 12)
-clock = lambda d: np.arange(int(SR * d)) / SR
-
-
-def vibes(f, d, decay=1.6):
-    t = clock(d + 1.2)
-    y = sum(a * np.exp(-t * k * decay) * np.sin(2 * np.pi * f * r * t) for r, a, k in ((1, 1, 1), (4, .22, 2.6), (10, .04, 9)) if f * r < 9000)
-    return y * (1 - .28 * (1 + np.sin(2 * np.pi * 5.4 * t)) / 2) * np.minimum(1, t / .003) * np.minimum(1, (t[-1] - t) / .3)
-
-
-def celesta(f, d):
-    t = clock(d + .8)
-    return .8 * sum(a * np.exp(-t * k) * np.sin(2 * np.pi * f * r * t) for r, a, k in ((1, 1, 3), (2, .3, 4), (4.1, .16, 9))) * np.minimum(1, t / .002) * np.minimum(1, (t[-1] - t) / .2)
-
-
-def reed(f, d):
-    t = clock(d + .1)
-    ph = 2 * np.pi * f * t + .06 * np.minimum(1, t / .4) * np.sin(2 * np.pi * 5 * t)
-    y = sum(a * np.sin(k * ph) for k, a in ((1, 1), (2, .05), (3, .3), (5, .1), (7, .04)))
-    return .55 * y * np.minimum(1, t / .05) * np.minimum(1, (t[-1] - t) / .12)
-
-
-def bass(f, d):
-    t = clock(d + .1)
-    ph = 2 * np.pi * f * (t + .0012 * (1 - np.exp(-t * 40)))
-    return 1.1 * sum(np.sin(k * ph) * np.exp(-t * (1.6 + k)) / k ** 1.1 for k in range(1, 7)) * np.minimum(1, t / .006) * np.minimum(1, (t[-1] - t) / .06)
-
-
-def brush(d, tap):
-    t = clock(d)
-    noise = eq(np.random.default_rng(int(d * 1000)).standard_normal(len(t)), 6)
-    return noise * (.22 * np.exp(-t * 22) if tap else .07 * np.sin(np.pi * t / t[-1]) ** 2)
-
-
-# Chords and melody are in semitones above the key note, times in beats. S is the late swung quaver.
-S = 2 / 3
-SWING = dict(chords=[(0, 0, (4, 7, 9)), (2, 9, (1, 7, 11)), (4, 2, (5, 9, 16 - 12)), (6, 7, (5, 11, 16 - 12)), (8, 0, (4, 7, 9)), (12, 0, (4, 7, 9))], walk=(0, 4, 9, 4, 2, 5, 7, 11, 12, 9, 7, 4, 0))
-TUNES = {   # melody: (beat, length, note)
-    'stroll': dict(SWING, lead=8, tune=[(0, S, 16), (S, 1, 19), (1 + S, .4, 21), (2, S, 23), (2 + S, 1, 19), (3 + S, .4, 16), (4, S, 17), (4 + S, .4, 21), (5, S, 24), (5 + S, 1, 28), (6 + S, .4, 23), (7, S, 21), (7 + S, 2.5, 19)]),
-    'skip': dict(SWING, lead=8, tune=[(S, .4, 21), (1, S, 19), (1 + S, .4, 16), (2, 1, 13), (3, S, 16), (3 + S, 1.2, 21), (5, S, 21), (5 + S, .4, 17), (6, S, 16), (6 + S, .4, 17), (7, S, 23), (7 + S, 2.5, 26)]),
-    'night': dict(lead=5, chords=[(0, 0, (3, 7, 14)), (2, 5, (3, 9, 12)), (4, 0, (3, 7, 10)), (6, 5, (3, 9, 12)), (8, 0, (4, 7, 9))], walk=(0, None, 5, None, 0, None, 5, None, 0),
-                  tune=[(0, 1.5, 22), (1 + S, .4, 19), (2, 1.5, 21), (3 + S, .4, 14), (4, 3, 15)]),
-    'plain': dict(lead=4, chords=[(0, 0, (4, 7)), (2, 9, (4, 12)), (3, 5, (9, 12)), (4, 0, (4, 7))], walk=(0, None, 9, 5, 0, None, None),
-                  tune=[(0, 1.5, 16), (1.5, .5, 14), (2, 1, 12), (3, 1, 9), (4, 3, 7)])}
-SCORES = {  # room: key (MIDI note), beats a minute, tune, lead instruments, brushes
-    'entrance': (60, 118, 'stroll', (vibes,), True), 'laurens': (65, 112, 'skip', (reed,), True),
-    'nightschool': (57, 84, 'night', (celesta,), False), 'tamassee': (62, 122, 'stroll', (reed, celesta), True),
-    'denmark': (58, 64, 'plain', (reed,), False), 'airbase': (63, 126, 'skip', (vibes,), True),
-    'century': (55, 108, 'stroll', (celesta,), True), 'campus': (67 - 12, 120, 'skip', (vibes, celesta), True),
-    'today': (60, 118, 'stroll', (vibes, reed, celesta), True)}
-
-
-def play(score, closing=False):
-    """Return (music, seconds before the voice may enter)."""
-    key, bpm, name, leads, brushes = score
-    beat, tune = 60 / bpm, TUNES[name]
-    full = len(leads) > 2
-    out = np.zeros(int(SR * 12))
-
-    def add(sound, at, gain):
-        i = int(at * beat * SR)
-        out[i:i + len(sound)] += gain * sound[:max(0, len(out) - i)]
-
-    if closing:
-        if name == 'plain': chords, melody = [(0, 5, (9, 12)), (1, 0, (4, 7))], [(0, 1, 9), (1, 1.6, 7)]
-        elif name == 'night': chords, melody = [(0, 5, (3, 9)), (1, 0, (4, 7, 9))], [(0, S, 21), (S, .4, 17), (1, 1.8, 16)]
-        elif full: chords, melody = [(0, 2, (5, 9, 4)), (2, 7, (5, 11, 4)), (4, 0, (4, 7, 14, 9))], [(0, S, 17), (S, .4, 21), (1, S, 24), (1 + S, .4, 28), (2, S, 26), (2 + S, .4, 23), (3, 1, 21), (4, 2.4, 24)]
-        else: chords, melody = [(0, 2, (5, 9)), (1, 7, (5, 11, 4)), (2, 0, (4, 7, 9))], [(0, S, 21), (S, .4, 17), (1, S, 16), (1 + S, .4, 23), (2, 2, 19)]
-        roots = {at: r for at, r, _ in chords}
-    else:
-        chords, melody = tune['chords'], tune['tune']
-        roots = {i: r for i, r in enumerate(tune['walk']) if r is not None}
-    for at, d, note in melody:
-        for i, inst in enumerate(leads): add(inst(hz(key + note + (12 if inst is celesta and note < 24 else 0)), d * beat), at, .5 / (1 + .5 * i))
-    ends = [c[0] for c in chords[1:]] + [chords[-1][0] + (3 if closing else 1)]
-    for (at, _, notes), end in zip(chords, ends):
-        for n in notes: add(reed(hz(key + n), (end - at) * beat * .94), at, .1)
-        if brushes and not closing:                    # light off-beat chords
-            for n in notes: add(vibes(hz(key + n), .05, 7), at + 1, .16)
-    for at, r in roots.items():
-        add(bass(hz(key - 24 + (r + 12 if key - 24 + r < 34 else r)), beat * (2.4 if at == max(roots) else .95 if brushes else 1.8)), at, .55)
-    if brushes:
-        for b in range(int(max(roots)) + (0 if closing else 1)):
-            add(brush(beat, False), b, 1); add(brush(.18, True), b + (0 if b % 2 else S), 1)
-    if closing and full: add(brush(.3, True), 4, 1.6)
-    end = int(((chords[-1][0] * beat) + (2.2 if name == 'plain' else 1.9 if full else 1.4)) * SR) if closing else len(out)
-    out = out[:end] * np.minimum(1, np.arange(end)[::-1] / (SR * (1.1 if closing else .1)))
-    return room(eq(out, 1), .35, .7), tune['lead'] * beat
-
-
-# ---- Put a room together -----------------------------------------------------------------------
-def loudness(path):
+def measure(path):
     log = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', log)[-1])
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', log)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', log)[-1])
 
 
-def produce(tts, lines, score, guide, mp3, wav):
-    calm = score[2] == 'plain'
-    said, starts = speak(tts, guide, lines, calm)
-    voice = compress(eq(said))
-    voice *= db(-19) / level(voice)
-    voice = np.tanh(voice * 1.6) / 1.6                  # soft valve-like saturation
-    voice = room(np.concatenate([voice, np.zeros(SR // 2)]), .11)
+def save(x, mp3, wav, target=-18):
+    import soundfile as sf
+    sf.write(wav, x, SR, subtype='FLOAT')
+    gain = target - measure(wav)[0]
+    for _ in range(2):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', f'volume={gain}dB,aresample=192000,alimiter=limit=0.76:level=false:attack=3:release=80,aresample=44100',
+                        '-ac', '1', '-b:a', '96k', '-map_metadata', '-1', mp3], check=True)
+        got = measure(mp3)
+        gain += target - got[0]
+    return got
 
-    music, lead = play(score)
-    tag, _ = play(score, closing=True)
-    lead += .12
-    tag_at = lead + len(said) / SR + (.7 if calm else .4)
-    mix = np.zeros(int(SR * tag_at) + len(tag) + SR // 5)
-    at = np.arange(len(music)) / SR
-    volume = np.interp(at, [0, lead - .8, lead - .05, lead + 3, lead + 5], [0, 0, -26, -32, -90])   # duck, then gone
-    bar = music[:int(lead * SR)]
-    gain = db(-23 - (3 if score[2] in ('night', 'plain') else 0)) / level(bar)
-    n = min(len(mix), len(music))
-    mix[:n] += (music * gain * db(volume))[:n]
-    mix[int(SR * tag_at):][:len(tag)] += tag * gain
-    i = int(SR * lead)
-    mix[i:i + len(voice)] += voice[:len(mix) - i]
-    mix += surface(len(mix)) * np.minimum(1, np.minimum(np.arange(len(mix)), np.arange(len(mix))[::-1]) / (SR * .4))
 
-    sf.write(wav, mix, SR, subtype='FLOAT')
-    change = -18 - loudness(wav)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', f'volume={change}dB,aresample=44100,alimiter=limit=0.8:level=false:attack=3:release=60',
-                    '-ac', '1', '-b:a', '80k', '-map_metadata', '-1', mp3], check=True)
-    return {'length': round(len(mix) / SR, 2), 'lines': [[round(lead + s, 2), l] for s, l in zip(starts, lines)]}
+def mix(work, rooms):
+    import music, soundfile as sf
+    for room in rooms:
+        parts, starts, t = [], [], 0
+        for line, best in zip(LINES[room], json.load(open(f'{work}/{room}.pick.json'))):
+            x = paced(sf.read(best['take'])[0], line, best['words'])
+            x = stretch(x / level(x) * db(-21 if line.get('calm') else -20), line.get('pace', 1), f'{work}/tmp.wav')
+            rest = np.zeros(int(SR * line.get('after', .75)))
+            starts.append(t / SR)
+            parts += [x, rest]
+            t += len(x) + len(rest)
+        voice = compress(broadcast(np.concatenate(parts[:-1])))
+        voice = np.tanh(voice / level(voice) * db(-19) * 2) / 2
+        sting, lead = music.opening(room)
+        tag = eq(music.closing(room), STUDIO) * db(-1)
+        sting = eq(sting * db(np.interp(np.arange(len(sting)) / SR, [lead - .35, lead + .1], [0, -13])), STUDIO) * db(-1)
+        i = int(lead * SR)
+        j = i + len(voice) + int(SR * LINES[room][-1].get('after', .75))
+        out = np.zeros(max(j + len(tag) + SR // 4, len(sting)))
+        out[:len(sting)] += sting
+        out[i:i + len(voice)] += voice
+        out[j:j + len(tag)] += tag
+        out = studio(out) + surface(len(out))
+        got = save(out, f'{ROOT}/assets/audio/{room}.mp3', f'{work}/tmp.wav')
+        json.dump({'length': round(len(out) / SR, 2), 'lines': [[round(lead + s, 2), l['text']] for s, l in zip(starts, LINES[room])]}, open(f'{work}/{room}.cue.json', 'w'))
+        spoken_words = sum(len(l['text'].split()) for l in LINES[room])
+        print(f'{room}: {len(out) / SR:.1f} s, voice {len(voice) / SR:.1f} s, {spoken_words / len(voice) * SR * 60:.0f} words a minute, {got[0]} LUFS, peak {got[1]} dBTP', flush=True)
+
+
+def cues(work):
+    data = {room: json.load(open(f'{work}/{room}.cue.json')) for room in LINES}
+    with open(f'{ROOT}/js/cues.js', 'w') as f:
+        f.write('// Written by tools/make_audio.py: [start second, sentence]\nexport default ' + json.dumps(data, indent=1, ensure_ascii=False) + ';\n')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3: sys.exit(__doc__)
-    if sys.argv[1] == '--cues':
-        cues = {k: json.load(open(f'{sys.argv[2]}/{k}.json')) for k in LINES}
-        with open(f'{ROOT}/js/cues.js', 'w') as f:
-            f.write('// Written by tools/make_audio.py: [start second, sentence]\nexport default ' + json.dumps(cues, indent=1) + ';\n')
-        sys.exit()
-    import soundfile as sf
-    from kokoro_onnx import Kokoro
-    samples = sys.argv[1] == '--samples'
-    model, work = sys.argv[2:4] if samples else sys.argv[1:3]
-    os.makedirs(work, exist_ok=True)
-    tts = Kokoro(f'{model}/kokoro-v1.0.onnx', f'{model}/voices-v1.0.bin')
-    if samples:
-        for g in GUIDES:
-            produce(tts, LINES['entrance'][:2], SCORES['entrance'], g, f'{work}/guide-{g}.mp3', f'{work}/guide-{g}.wav')
-            os.remove(f'{work}/guide-{g}.wav')
-        sys.exit()
-    for name in sys.argv[3:] or LINES:
-        cue = produce(tts, LINES[name], SCORES[name], 'a', f'{ROOT}/assets/audio/{name}.mp3', f'{work}/{name}.wav')
-        json.dump(cue, open(f'{work}/{name}.json', 'w'))
-        print(name, cue['length'], flush=True)
+    step, args = (sys.argv[1:2] or [''])[0], sys.argv[2:]
+    if step in ('takes', 'pick') and len(args) > 1: {'takes': takes, 'pick': pick}[step](args[0], args[1], args[2:] or list(LINES))
+    elif step == 'mix' and args: mix(args[0], args[1:] or list(LINES))
+    elif step == 'cues' and args: cues(args[0])
+    else: sys.exit(__doc__)
