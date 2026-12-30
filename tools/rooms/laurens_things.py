@@ -232,7 +232,7 @@ def pillow(w, h, t, m, key=None):
         g = grid(P, m, U if s > 0 or key else None); boxuv(g) if not (s > 0 or key) else None
         if (g.data.polygons[n * n // 2].normal.z > 0) != (s > 0): g.data.flip_normals()
         o.append(g)
-    e = [((a * w / 2) * (1 - .06 * (1 - b * b)), (b * h / 2) * (1 - .06 * (1 - a * a)), 0) for a, b in [(-1 + i / 5, -1) for i in range(10)] + [(1, -1 + i / 5) for i in range(10)] + [(1 - i / 5, 1) for i in range(10)] + [(-1, 1 - i / 5) for i in range(10)]]; o.append(tube(e, .005, M['bred'], 6, closed=True)); return o
+    e = [((a * w / 2) * (1 - .06 * (1 - b * b)), (b * h / 2) * (1 - .06 * (1 - a * a)), 0) for a, b in [(-1 + i / 2, -1) for i in range(4)] + [(1, -1 + i / 2) for i in range(4)] + [(1 - i / 2, 1) for i in range(4)] + [(-1, 1 - i / 2) for i in range(4)]]; o.append(tube(e, .005, M['bred'], 6, closed=True)); return o
 def footstool():
     m, o = M['ebony'], []; w, d = .20, .145
     for a in (-1, 1):
@@ -243,11 +243,11 @@ def footstool():
     return o
 def table_cloth(r, z, drop=.24):
     """Plush cloth on a round table: flat on top, soft folds over the edge, a silk fringe below."""
-    n, o = 120, []; g = random.Random(3); F = 13; ph = [g.uniform(-.25, .25) for _ in range(F + 1)]
+    n, o = 84, []; g = random.Random(3); F = 13; ph = [g.uniform(-.25, .25) for _ in range(F + 1)]
     def pt(t, a):
         if t <= 1: return (r * t * cos(a), r * t * sin(a), z + .004)
         u = t - 1; fold = sin(a * F + .6 * sin(a * 2 + 1)) * .5 + .5 * sin(a * F * 2 + 1.7 + sin(a * 3)) * .3; q = r + .010 * min(1, u * 6) + (.012 + .030 * fold) * min(1, u * 1.5); dz = .010 * (1 - math.exp(-u * 14)) + (drop - .010) * u ** 1.05; dz *= 1 + .05 * sin(a * 4 + .5); return (q * cos(a), q * sin(a), z + .004 - dz)
-    T = [0, .3, .6, .85, .96, 1.0, 1.03, 1.07, 1.13, 1.2, 1.3, 1.42, 1.55, 1.7, 1.85, 2.0]; P = [[pt(t, i / n * tau) for i in range(n + 1)] for t in T]; s = .5; U = [[((r * min(t, 1) + drop * max(0, t - 1)) * cos(i / n * tau) / s, (r * min(t, 1) + drop * max(0, t - 1)) * sin(i / n * tau) / s) for i in range(n + 1)] for t in T]; c = grid(P, M['plush'], U)
+    T = [0, .08, .16, .24, .32, .40, .48, .56, .64, .72, .80, .88, .95, 1.0, 1.03, 1.07, 1.13, 1.2, 1.3, 1.42, 1.55, 1.7, 1.85, 2.0]; P = [[pt(t, i / n * tau) for i in range(n + 1)] for t in T]; s = .5; U = [[((r * min(t, 1) + drop * max(0, t - 1)) * cos(i / n * tau) / s, (r * min(t, 1) + drop * max(0, t - 1)) * sin(i / n * tau) / s) for i in range(n + 1)] for t in T]; c = grid(P, M['plush'], U)
     c.data.flip_normals() if c.data.polygons[0].normal.z < 0 else None; o.append(c); o.append(strip(P[-1], .055)); return o
 def doily(w, z, turn=0, sag=None):
     n = 10; return move(grid([[((i / n - .5) * w, (j / n - .5) * w, .0025 + .0012 * sin(i * 1.7) * sin(j * 1.3)) for i in range(n + 1)] for j in range(n + 1)], M['lace'], [[(i / n, j / n) for i in range(n + 1)] for j in range(n + 1)]), (0, 0, z), turn)
@@ -269,18 +269,24 @@ def album():
     for k, q in ((.018, .003), (.034, .0016)): o.append(rim([(-w / 2 + k, -d / 2 + k, h), (w / 2 - k, -d / 2 + k, h), (w / 2 - k, d / 2 - k, h), (-w / 2 + k, d / 2 - k, h)], [(0, 0), (.0004, .0012), (q, .0012), (q + .0004, 0)], M['gilt'], (0, 0, 1)))
     for s in (-1, 1): o += [box((w / 2 - .022, s * .085 - .011, h - .001), (w / 2 + .004, s * .085 + .011, h + .0025), M['brass'], .001), box((w / 2 + .0005, s * .085 - .011, .012), (w / 2 + .0035, s * .085 + .011, h + .002), M['brass'], .001), box((w / 2 - .016, s * .085 - .011, -.0), (w / 2 + .0035, s * .085 + .011, .012), M['brass'], .001)]
     o.append(lathe([(0, h), (.030, h), (.029, h + .003), (.022, h + .0025), (.018, h + .005), (0, h + .006)], M['gilt'], (0, 0, 0), 28)); return o
+def link(r, e, w, n, t):   # one chain link: a flat ring, three-sided in section
+    c, v, f = [r - e, r + w - e * .3, r + w + e * .3, r + e, r - w + e * .3, r - w - e * .3], [], []
+    for p in c: d = (p - r).normalized(); v += [p + n * t, p + d * t * 1.2, p - n * t - d * t * .4]
+    for i in range(6):
+        for k in range(3): a, b = 3 * i, 3 * ((i + 1) % 6); f.append((a + k, b + k, b + (k + 1) % 3, a + (k + 1) % 3))
+    return boxuv(obj('link', v, f, M['brass'], True, coll='vx'))
 def hanging_lamp(z):
     """Brass kerosene lamp on three chains under a white glass shade; the ring hangs at height z."""
     b, o = M['brass'], []; T = room['tall']; o.append(lathe([(0, T - .036), (.07, T - .036), (.065, T - .05), (.03, T - .062), (.012, T - .085), (0, T - .088)], b, seg=32)); o.append(lathe([(0, z + .62), (.05, z + .62), (.075, z + .60), (.07, z + .605), (.02, z + .645), (.008, z + .67), (0, z + .67)], b, seg=30)); o.append(tube([(0, 0, z + .66), (0, 0, T - .08)], .005, b, 8))
     R_ = .185; o.append(lathe([(R_ - .004, z), (R_ + .006, z), (R_ + .008, z + .012), (R_ + .002, z + .02), (R_ - .004, z + .018), (R_ - .004, z)], b, seg=48)); o.append(lathe([(R_ - .002, z + .017), (R_ * .97, z + .05), (R_ * .86, z + .10), (R_ * .64, z + .142), (R_ * .40, z + .165), (.05, z + .185), (.052, z + .20)], M['opal'], seg=48))
     for i in range(3):
-        a = i * tau / 3 + .5; c, s = cos(a), sin(a); o.append(tube([(R_ * c, R_ * s, z + .01), ((R_ + .022) * c, (R_ + .022) * s, z + .03), ((R_ + .010) * c, (R_ + .010) * s, z + .055)], .004, b, 8)); p, q = V(((R_ + .010) * c, (R_ + .010) * s, z + .055)), V((.045 * c, .045 * s, z + .61)); n = 26
-        for k in range(n): t = (k + .5) / n; e = (q - p) / n; x = (q - p).normalized(); y = V((0, 0, 1)).cross(x).normalized(); w = y if k % 2 else x.cross(y); r = p + (q - p) * t; o.append(tube([r - e * .62, r + w * .0042, r + e * .62, r - w * .0042], .0011, b, 4, closed=True))
+        a = i * tau / 3 + .5; c, s = cos(a), sin(a); o.append(tube([(R_ * c, R_ * s, z + .01), ((R_ + .022) * c, (R_ + .022) * s, z + .03), ((R_ + .010) * c, (R_ + .010) * s, z + .055)], .004, b, 8)); p, q = V(((R_ + .010) * c, (R_ + .010) * s, z + .055)), V((.045 * c, .045 * s, z + .61)); n = 22
+        for k in range(n): t = (k + .5) / n; e = (q - p) / n; x = (q - p).normalized(); y = V((0, 0, 1)).cross(x).normalized(); w = y if k % 2 else x.cross(y); r = p + (q - p) * t; o.append(link(r, e * .62, w * .0042, x.cross(w), .0012))
         o.append(tube([(R_ * c, R_ * s, z + .006), (.12 * c, .12 * s, z - .045), (.062 * c, .062 * s, z - .035)], .0045, b, 8))
     o.append(lathe([(0, z - .125), (.006, z - .125), (.010, z - .112), (.005, z - .102), (.022, z - .094), (.052, z - .075), (.068, z - .045), (.064, z - .018), (.034, z - .002), (.032, z + .006), (0, z + .006)], b, seg=36)); o.append(lathe([(.028, z + .006), (.034, z + .012), (.033, z + .030), (.012, z + .036), (0, z + .036)], b, seg=26))
     for i in range(36): a = i / 36 * tau; c, s = cos(a) * (R_ + .003), sin(a) * (R_ + .003); o.append(lathe([(0, 0), (.0045, -.008), (.006, -.034), (0, -.052)], M['crystal'], (c, s, z - .004), 5))
     o.append(lathe([(.024, z + .034), (.032, z + .058), (.036, z + .078), (.030, z + .105), (.022, z + .135), (.021, z + .25)], M['chimney'], seg=26, coll='glass')); return o
-def fern(at, k=1.0, n=46):
+def fern(at, k=1.0, n=42):
     """Boston fern: arching fronds with paired leaflets."""
     g = random.Random(21); v, f = [], []
     for i in range(n):

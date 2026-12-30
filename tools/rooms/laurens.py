@@ -61,8 +61,8 @@ for e in (-1, 1):   # the warp ends, lying on the boards
     n = 34; o = things.grid([[(-1.7 + 3.4 * i / n + .006 * math.sin(i * 2.3) * k, e * (2.548 + .075 * k + .008 * math.sin(i * 1.7) * k), .009 - .0065 * k) for i in range(n + 1)] for k in (0, 1)], M['wool'], [[(3.4 * i / n / .3, .99 - .98 * k) for i in range(n + 1)] for k in (0, 1)], False)
     if o.data.polygons[0].normal.z < 0: o.data.flip_normals()
 # furniture
-scan('vintage_grandfather_clock_01', (-3.18, 3.42, 0), math.radians(90 - 45 + 0), 1.02, 9000, block=True)
-sofa = scan('Sofa_01', (-2.92, 0, 0), math.radians(90), .95, 13000, block=True, tint=(.42, .50, .36)); armchair = scan('ArmChair_01', (2.32, -1.72, 0), math.radians(118), .92, 10000, block=True, tint=(.10, .022, .024)); side = scan('GreenChair_01', (2.12, 1.5, 0), math.radians(-58), .95, 9000, block=True)
+scan('vintage_grandfather_clock_01', (-3.18, 3.42, 0), math.radians(90 - 45 + 0), 1.02, 6500, block=True)
+sofa = scan('Sofa_01', (-2.92, 0, 0), math.radians(90), 0.95, 13000, block=True, tint=(.42, .50, .36)); armchair = scan('ArmChair_01', (2.32, -1.72, 0), math.radians(118), .92, 10000, block=True, tint=(.10, .022, .024)); side = scan('GreenChair_01', (2.12, 1.5, 0), math.radians(-58), .95, 9000, block=True)
 scan('side_table_tall_01', (2.72, -2.36, 0), 0, .78, 3000, block=True); TZ, TR = .744, .52; scan('round_wooden_table_01', (0, 0, 0), 0, .74, 5000); solid(-.5, -.5, .5, .5)
 def pick(name, parts, at, turn=0, scale=1, tris=None, drop=()):
     """Some pieces of a scanned set, standing on `at`. drop: materials to leave out (candle flames)."""
@@ -74,8 +74,8 @@ def pick(name, parts, at, turn=0, scale=1, tris=None, drop=()):
     if tris: [(apply(o), o.__setitem__('bake', 'vx')) for o in keep]
     q = [v.co for o in keep for v in o.data.vertices]; lo, hi = [[f(p[k] for p in q) for k in range(3)] for f in (min, max)]; return move(keep, at, turn, scale, ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]))
 # mantel: a plush scarf, the clock, vases and two candlesticks
-MZ = 1.219; things.mantel_scarf(B - .238, -.93, .93, 1.215); scan('mantel_clock_01', (B - .115, 0, MZ), math.radians(-90), 1.25, 6000)
-for s in (-1, 1): scan('antique_ceramic_vase_01', (B - .12, s * .76, MZ), s, .30 / .55, 3500); pick('brass_candleholders', [0], (B - .12, s * .43, MZ), s * .7, .68, 1500, ('flame',))
+MZ = 1.219; things.mantel_scarf(B - .238, -.93, .93, 1.215); scan('mantel_clock_01', (B - .115, 0, MZ), math.radians(-90), 1.25, 4500)
+for s in (-1, 1): scan('antique_ceramic_vase_01', (B - .12, s * .76, MZ), s, .30 / .55, 2200); pick('brass_candleholders', [0], (B - .12, s * .43, MZ), s * .7, .68, 1500, ('flame',))
 # hearth
 move(things.fire_tools(), (2.86, .79, .025), .5); move(things.scuttle(), (2.86, -.70, .025), 1.9, .82); move(things.footstool(), (2.02, -.98, 0), .5)
 # needlework and lace on the seats
@@ -85,7 +85,7 @@ f = V(fr(118)); things.over(armchair, V((2.32, -1.72, .80)) - f * .24, al(118), 
 for x, y_, a, t, w in ((-2.84, -.52, 1.72, 1.12, .40), (-2.83, .50, 1.40, 1.2, .38)):
     c = things.pillow(w, w, .13, M['needle']); [setattr(o, 'matrix_basis', Matrix.Translation((x, y_, .585)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(t, 4, 'X') @ o.matrix_basis) for o in c]
 # the centre table: plush cloth, lace, lamp, stereoscope with its cards, album
-things.table_cloth(TR, TZ); Z = TZ + .0055; move(things.doily(.40, Z, .25), (0, .16, 0)); lp = pick('vintage_oil_lamp', [0, 2], (0, .22, Z + .002), .6, .86, 6000)
+things.table_cloth(TR, TZ); Z = TZ + .0055; move(things.doily(.40, Z, .25), (0, .16, 0)); lp = pick('vintage_oil_lamp', [0, 2], (0, .22, Z + .002), .6, .86, 4500)
 lamp((0, .22, Z + .425), 13, (1, .52, .20), .012, 'lamp', .042)
 move(things.stereoscope(), (.30, -.17, Z + .001), 1.0); move(things.album(), (-.27, -.09, Z + .001), .28)
 for i, (k, x, y_, a) in enumerate((('card2', .005, -.335, .24), ('card1', .03, -.350, -.06))): things.card(k, (x, y_, Z + .0012 + i * .0016), a)
@@ -93,15 +93,15 @@ for i, (k, x, y_, a) in enumerate((('card2', .005, -.335, .24), ('card1', .03, -
 things.hanging_lamp(2.13); lamp((0, 0, 2.13 + .075), 46, (1, .60, .30), .03, 'lamp', .05); lamp((0, 0, 2.02), 26, (1, .60, .30), .10, 'lamp', 0)
 # parlor organ against the far wall
 move(things.organ(), (-1.75, L - .036, 0)); solid(-2.42, L - .72, -1.08, L); move(things.bun_stool(), (-1.62, 2.98, 0), .3); solid(-1.84, 2.78, -1.40, 3.2)
-things.over([box((-2.16, L - .43, 1.10), (-1.34, L - .04, 1.2255), walnut, 0)], (-1.75, L - .25, 1.16), (1, 0, 0), (0, -1, 0), .52, 42, 128, M['lace'], n=(12, 8)); pick('brass_vase_03', [0], (-2.12, L - .19, 1.226), .4, 1.05, 2600)
+things.over([box((-2.16, L - .43, 1.10), (-1.34, L - .04, 1.2255), walnut, 0)], (-1.75, L - .25, 1.16), (1, 0, 0), (0, -1, 0), .52, 42, 128, M['lace'], n=(12, 8)); pick('brass_vase_03', [0], (-2.12, L - .19, 1.226), .4, 1.05, 1500)
 # bookcase in the corner by the entry
 move(things.bookcase(), (H - .036, -3.20, 0), math.radians(-90)); solid(H - .42, -3.85, H, -2.55)
-pick('tea_set_01', [0, 4], (2.70, -2.33, .5945), .5, 1, 3600)
+pick('tea_set_01', [0, 4], (2.70, -2.33, .5945), .5, 1, 2200)
 # by the window: a rocker with a shawl, knitting, a plant; a child's blocks and slate on the floor
-scan('potted_plant_02', (-3.02, -3.45, 0), 1.0, .95, 9000, block=True); rock = scan('Rockingchair_01', (-2.32, -2.62, 0), math.radians(127), .98, 9000, block=True)
+scan('potted_plant_02', (-3.02, -3.45, 0), 1.0, .95, 7000, block=True); rock = scan('Rockingchair_01', (-2.32, -2.62, 0), math.radians(127), .98, 6500, block=True)
 f = V(fr(127)); sh, P = things.over(rock, V((-2.32, -2.62, .74)) - f * .25, al(127), f, .46, -14, 205, mat('shawl', 'hessian_230', .30, (.34, .27, .36), 1), wave=.007, n=(30, 36), tile=.3, hug=9)
 for row in (P[0], P[-1]): things.strip(row, .07, 'wool', .22)
-pick('wicker_basket_01', [0], (-1.62, -3.12, 0), .5, .92, 7000); wools = [mat('wool ' + k, 'hessian_230', .12, c, 1) for k, c in (('madder', (.55, .13, .09)), ('indigo', (.13, .20, .34)), ('cream', (1.25, 1.1, .85)))]
+pick('wicker_basket_01', [0], (-1.62, -3.12, 0), .5, .92, 5000); wools = [mat('wool ' + k, 'hessian_230', .12, c, 1) for k, c in (('madder', (.55, .13, .09)), ('indigo', (.13, .20, .34)), ('cream', (1.25, 1.1, .85)))]
 for i, (m, x, y_, z, q) in enumerate(((wools[0], -1.70, -3.12, .068, .056), (wools[1], -1.58, -3.17, .064, .052), (wools[2], -1.565, -3.055, .066, .050))): things.yarn(q, m, (x, y_, z), i + 3)
 for a, b in (((-1.77, -3.05, .075), (-1.50, -3.10, .215)), ((-1.74, -3.20, .08), (-1.50, -3.03, .20))): tube([a, b], .0022, M['steel'], 6); lathe([(0, -.006), (.005, -.004), (.006, 0), (.005, .004), (0, .006)], ebony, b, 10)
 for c, x, y_, z, a in (('ABC', -2.16, -1.20, 0, .3), ('CDE', -2.105, -1.215, 0, -.15), ('EHA', -2.135, -1.21, .0425, .55), ('BDH', -1.98, -1.10, 0, 1.0), ('DAC', -2.02, -1.31, 0, .1)): things.block(c, (x, y_, z), a)
@@ -141,11 +141,17 @@ for y_ in wy:
     tube([(-H + .15, y_ - .95, 3.17), (-H + .15, y_ + .95, 3.17)], .017, brass); [lathe([(0, -.03), (.02, -.025), (.028, 0), (.02, .025), (0, .03)], brass, (-H + .15, y_ + s * .96, 3.17), 20) for s in (-1, 1)]; cloth('L', y_, .98, 1.86, 3.06, lace, 8, .012, .05, 1)
 # pictures: hung from the rail
 framed('courthouse', 'laurensCourt', 'R', 0, 2.02, gilt, mount, w=1.05, off=.34, border=.07)
-framed('laurens', 'laurensAir', 'B', 2.05, 2.02, ebony, mount, w=.98); framed('uncle', 'dial', 'B', -1.75, 1.98, gilt, mount, h=.86); framed('college', 'laurensVanderbilt', 'L', 0, 1.95, ebony, mount, h=.80)
-framed('house', 'laurensHouse', 'R', 2.30, 1.99, gilt, mount, w=.95); framed('library', 'laurensLibrary', 'L', -3.29, 1.98, ebony, mount, w=.74); framed('school', 'laurensSchool', 'F', 2.02, 1.96, ebony, mount, w=1.12)
+framed('laurens', 'laurensAir', 'B', 2.05, 2.02, ebony, mount, w=.98); framed('uncle', 'dial', 'B', -1.75, 1.98, gilt, mount, h=.86); framed('college', 'entranceYoung', 'L', 0, 1.84, gilt, mount, h=.34, border=.13)
+framed('house', 'laurensHouse', 'R', 2.30, 1.99, gilt, mount, w=.95); framed('vanderbilt', 'laurensVanderbilt', 'F', -2.74, 1.98, ebony, mount, h=.72); framed('library', 'laurensLibrary', 'F', -1.50, 1.98, ebony, mount, w=.88)
+room['anchors']['vanderbilt']['view'] = {'from': three((-2.12, -1.72, 1.66)), 'to': three((-2.12, -L, 1.80))}   # the tour names both universities in one breath, so it shows both pictures
+room['anchors']['college']['view']= {'from': three((-2.38, 0, 1.62)), 'to': three((-H, 0, 1.76))}; framed('school', 'laurensSchool', 'F', 2.02, 1.96, ebony, mount, w=1.12)
 anchor('desk', (dx, dy, dh + .12), (0, -1, 0), 1.35, .5, view=(1.15, 1.75, 1.62), to=(dx - .02, dy, .86), hit=(1.4, 1.3, .9))
 anchor('organ', (-1.75, 3.62, .66), (0, -1, 0), 1.26, 1.2, view=(-.62, 1.72, 1.55), to=(-1.72, 3.6, .80), hit=(1.3, 1.3, .7)); anchor('stereo', (.16, -.10, .87), (0, -1, 0), .4, .25, view=(.50, -1.05, 1.32), to=(.10, -.10, .85), hit=(.34, .26, .42))
+for o in [o for o in bpy.data.objects if o.name.startswith('cloth') and o.data.materials[0] in (lace, velvet)]: m = o.modifiers.new('d', 'DECIMATE'); m.ratio = .55; m.use_collapse_triangulate = True; apply(o); o['bake'] = 'vx'
+for o in bpy.data.objects:   # mouldings, panels and curtains lie in even light: fewer points will do
+    k = o.name.split('.')[0]
+    if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and (k == 'sweep' or k in ('box', 'cloth') and o.data.materials[0] in (walnut, velvet, lace)): o['fine'] = .26
 room['stand'] = {'p': [.55, 3.2], 'yaw': 0}
 V0 = {'enter': ((.5, -3.7, 1.62), (.2, 1, 1.35), 75), 'fire': ((-.9, -1.7, 1.55), (3.2, .5, 1.2), 62), 'desk': ((.9, 1.5, 1.5), (dx, dy, .95), 52), 'window': ((2.6, -1.0, 1.5), (-3.4, .7, 1.4), 68),
-      'stereo': ((.50, -1.05, 1.32), (.10, -.10, .85), 42), 'organ': ((-.62, 1.72, 1.55), (-1.72, 3.6, .80), 50), 'corner': ((-.5, -.6, 1.6), (3.2, -3.0, 1.0), 62), 'sewing': ((-.6, -1.4, 1.5), (-2.4, -2.5, .6), 60), 'back': ((-.6, 3.4, 1.62), (.3, -3.5, 1.2), 78), 'mantel': ((2.0, .1, 1.55), (3.2, 0, 1.15), 60), 'hearth': ((1.6, .0, 1.0), (2.9, 0, .3), 72), 'fern': ((1.2, 2.4, 1.5), (3.2, 2.1, 1.25), 62), 'slope': ((1.9, 2.5, 1.35), (2.05, 3.3, .78), 58), 'music': ((-1.5, 2.85, 1.35), (-1.75, 3.6, .85), 60), 'page': ((-1.75, 3.0, 1.15), (-1.75, 3.6, 1.02), 36), 'sofa': ((-1.3, -.9, 1.35), (-3.0, .05, .6), 56), 'blocks': ((-1.4, -1.9, .9), (-2.15, -1.15, .05), 40), 'books': ((2.2, -3.0, 1.45), (3.2, -3.2, 1.2), 62)}
+      'stereo': ((.50, -1.05, 1.32), (.10, -.10, .85), 42), 'organ': ((-.62, 1.72, 1.55), (-1.72, 3.6, .80), 50), 'corner': ((-.5, -.6, 1.6), (3.2, -3.0, 1.0), 62), 'sewing': ((-.6, -1.4, 1.5), (-2.4, -2.5, .6), 60), 'back': ((-.6, 3.4, 1.62), (.3, -3.5, 1.2), 78), 'mantel': ((2.0, .1, 1.55), (3.2, 0, 1.15), 60), 'hearth': ((1.6, .0, 1.0), (2.9, 0, .3), 72), 'fern': ((1.2, 2.4, 1.5), (3.2, 2.1, 1.25), 62), 'slope': ((1.9, 2.5, 1.35), (2.05, 3.3, .78), 58), 'music': ((-1.5, 2.85, 1.35), (-1.75, 3.6, .85), 60), 'unis': ((-2.12, -1.72, 1.66), (-2.12, -4, 1.92), 68), 'grad': ((-2.05, 0, 1.74), (-3.5, 0, 1.84), 60), 'page': ((-1.75, 3.0, 1.15), (-1.75, 3.6, 1.02), 36), 'sofa': ((-1.3, -.9, 1.35), (-3.0, .05, .6), 56), 'blocks': ((-1.4, -1.9, .9), (-2.15, -1.15, .05), 40), 'books': ((2.2, -3.0, 1.45), (3.2, -3.2, 1.2), 62)}
 finish(V0)
