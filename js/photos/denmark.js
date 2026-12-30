@@ -20,16 +20,6 @@ export default {
   "license": "No known restrictions",
   "url": "https://www.loc.gov/item/2017800747/"
  },
- "denmarkBooks": {
-  "file": "assets/photos/denmarkBooks.jpg",
-  "kind": "then",
-  "date": "1940",
-  "caption": "A teacher and pupils share a book in a segregated rural school, Creek County, Oklahoma.",
-  "alt": "A teacher leans on a desk beside a blackboard while two students bend over one open book",
-  "by": "Russell Lee, Farm Security Administration, Library of Congress",
-  "license": "No known restrictions",
-  "url": "https://www.loc.gov/item/2017785181/"
- },
  "denmarkChurch": {
   "file": "assets/photos/denmarkChurch.jpg",
   "kind": "then",
@@ -49,5 +39,35 @@ export default {
   "by": "Frances Benjamin Johnston, Library of Congress",
   "license": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/98503043/"
+ },
+ "denmarkSeneca": {
+  "file": "assets/photos/denmarkSeneca.jpg",
+  "kind": "then",
+  "date": "1931",
+  "caption": "“1931 Seneca Opportunity School Pupils”.",
+  "alt": "About fifty Black men and women, the students of the Seneca Opportunity School, in white summer dresses, shirts and ties, seated and standing in rows before a brick school building",
+  "by": "From George M. Smith, The Opportunity Schools and the Founder Wil Lou Gray, 2000, page 6",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/778ceb39-7eee-4669-a75c-890272253403/content"
+ },
+ "denmarkStateHouse": {
+  "file": "assets/photos/denmarkStateHouse.jpg",
+  "kind": "then",
+  "date": "1935",
+  "caption": "“1935 State House Pilgrimage for Negro Adult School Students”.",
+  "alt": "A great crowd of Black adult students in hats, suits and dresses fills the wide steps of the South Carolina State House below its tall columns",
+  "by": "From George M. Smith, The Opportunity Schools and the Founder Wil Lou Gray, 2000, page 7",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/778ceb39-7eee-4669-a75c-890272253403/content"
+ },
+ "denmarkSenecaHall": {
+  "file": "assets/photos/denmarkSenecaHall.jpg",
+  "kind": "then",
+  "date": "Dated 1931 in the caption, 1945 beside the picture",
+  "caption": "“1931 Seneca Opportunity School”.",
+  "alt": "Two brick school buildings with a bell turret and a two-storey porch; a man in a dark coat stands in front, reading a sheet of paper",
+  "by": "Bruce Bell. From George M. Smith, The Opportunity Schools and the Founder Wil Lou Gray, 2000, page 20",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/778ceb39-7eee-4669-a75c-890272253403/content"
  }
 };

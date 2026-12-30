@@ -139,15 +139,15 @@ move(o + sl, (lx, ly, 0), 0); solid(lx - .33, ly - .26, lx + .33, ly + .28); b =
 for q in b: q.matrix_basis = Matrix.Translation((lx, ly, 1.085)) @ Matrix.Rotation(-.30, 4, 'X') @ Matrix.Translation((0, .03, .023)) @ q.matrix_basis
 
 # ---------- chairs in rows ----------
-oakc = (.66, .30, .15); first = scan('painted_wooden_chair_02', (1.42, -2.92, 0), math.pi + .03, .80, 1900, tint=oakc); chairs = []
-for j, y in enumerate((-2.92, -2.00, -1.08, -.16)):
-    for i, x in enumerate((1.42, 2.04, 2.66, 3.28)):
+oakc = (.66, .30, .15); first = scan('painted_wooden_chair_02', (1.42, -2.80, 0), math.pi + .03, .80, 1900, tint=oakc); chairs = []
+for j, y in enumerate((-2.80, -1.88, -.96)):
+    for i, x in enumerate((1.42, 2.04, 2.66, 3.28, .80)):
         if i or j: twin(first, (x + R.uniform(-.03, .03), y + R.uniform(-.05, .05), 0), R.uniform(-.09, .09) + (.32 if (i, j) == (0, 2) else 0))
-    solid(1.18, y - .30, 3.55, y + .28)
+    solid(.56, y - .30, 3.55, y + .28)
 def hymnal(x, y, a, c=1, n=1):
     for i in range(n): move(closed(.142, .205, .023, covers[c]), (x + R.uniform(-.006, .006), y + R.uniform(-.006, .006), .470 + i * .0235), a + R.uniform(-.12, .12))
-for x, y, a, c, n in ((2.66, -1.04, .3, 1, 1), (2.05, -2.90, -.2, 1, 2), (1.43, -.14, .1, 1, 1), (3.27, -.12, -.35, 3, 1), (2.03, -1.10, 1.2, 1, 1), (3.29, -1.98, .15, 1, 1), (1.44, -1.96, -.12, 3, 1), (2.68, -2.90, .5, 1, 1)): hymnal(x, y, a, c, n)
-openbook(2.05, -.13, .470, .12, cover=covers[1], k=.72)
+for x, y, a, c, n in ((2.66, -.93, .3, 1, 1), (2.05, -2.78, -.2, 1, 2), (.81, -.94, .1, 1, 1), (3.27, -.94, -.35, 3, 1), (2.03, -1.86, 1.2, 1, 1), (3.29, -1.86, .15, 1, 1), (1.44, -1.84, -.12, 3, 1), (2.68, -2.78, .5, 1, 1), (.80, -2.78, .2, 1, 1)): hymnal(x, y, a, c, n)
+openbook(1.43, -.93, .470, .12, cover=covers[1], k=.72)
 
 # ---------- the reading table ----------
 tx, ty, tw, tl, th = -2.42, .12, .98, 2.50, .765
@@ -231,11 +231,11 @@ def hat(u, m, tilt):
     for q in o: q.matrix_basis = Matrix.Translation(W('R', u, .058, 1.70)) @ Matrix.Rotation(-math.pi / 2 - tilt, 4, 'Y') @ Matrix.Scale(1.12, 4, (0, 1, 0)) @ q.matrix_basis
 hat(pegs[1], fel, .22); hat(pegs[4], mat('straw', 'hessian_230', .25, (1.05, .95, .74), 1), .18)
 scan('potted_plant_01', (-H - .06, 2.52, z0 + .002), .4, .42, 3500)
-framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'denmarkWright', 'B', pcx, 1.96, ebony, leafm, h=.76, border=.08)   # the founder's place: over the piano, facing the room
+framed('voorhees', 'voorheesThen', 'R', 1.44, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'denmarkWright', 'B', pcx, 1.96, ebony, leafm, h=.76, border=.08)   # the founder's place: over the piano, facing the room
 
 
 # ---------- pictures of other rooms and other classes ----------
-framed('adultclass', 'denmarkClass', 'R', -1.15, 1.94, ebony, leafm, w=1.16, border=.08); framed('tuskegee', 'denmarkTuskegee', 'B', -1.40, 1.93, ebony, leafm, w=.86, border=.055); framed('books', 'denmarkBooks', 'L', 1.45, 1.93, ebony, leafm, h=.70, border=.06); framed('church', 'denmarkChurch', 'F', 2.35, 1.93, ebony, leafm, w=1.22, border=.08)
+framed('seneca', 'denmarkSeneca', 'R', -.44, 1.92, ebony, leafm, w=1.25, border=.08); framed('senecahall', 'denmarkSenecaHall', 'R', -1.90, 1.92, ebony, leafm, w=.88, border=.06); framed('statehouse', 'denmarkStateHouse', 'F', 1.74, 1.95, ebony, leafm, w=1.12, border=.08); framed('tuskegee', 'denmarkTuskegee', 'B', -1.40, 1.93, ebony, leafm, w=.86, border=.055); framed('adultclass', 'denmarkClass', 'L', 1.45, 1.90, ebony, leafm, w=.80, border=.055); framed('church', 'denmarkChurch', 'F', 3.26, 1.95, ebony, leafm, w=.98, border=.07)
 anchor('lesson', W('B', (bx0 + bx1) / 2, .03, (bz0 + bz1) / 2), (0, -1, 0), bx1 - bx0, bz1 - bz0, view=((bx0 + bx1) / 2 - .15, 1.25, 1.62), to=((bx0 + bx1) / 2, L, 1.70), hit=(2.7, 1.15, .14))
 
 # ---------- the industrial school: a joiner's bench under its tool board, a sewing machine at the window ----------
@@ -295,7 +295,7 @@ wool = mat('coat wool', 'poly_wool_herringbone', .4, (.36, .27, .21), 1); navy =
 horn = black; things.coat('R', pegs[2], 1.735, wool, 1.02, .21, 2, button=horn); things.coat('R', pegs[5], 1.735, navy, 1.08, .20, 6, button=horn); things.coat('R', pegs[0], 1.735, tan, .92, .19, 9, button=horn)
 things.umbrella(dict(silk=black, cane=boxwood), (3.86, -4.62, 0), (4.13, -4.70, .86))
 o = scan('wooden_broom', (0, 0, 0), 0, 1, 2600)
-for q in o: q.matrix_basis = Matrix.Translation((1.02, -4.60, .004)) @ Matrix.Rotation(rad_ := math.radians(-7.5), 4, 'X') @ Matrix.Rotation(.05, 4, 'Z') @ q.matrix_basis if False else Matrix.Translation((1.06, -4.55, .004)) @ Matrix.Rotation(math.radians(7.0), 4, 'X') @ q.matrix_basis
+for q in o: q.matrix_basis = Matrix.Translation((1.02, -4.60, .004)) @ Matrix.Rotation(rad_ := math.radians(-7.5), 4, 'X') @ Matrix.Rotation(.05, 4, 'Z') @ q.matrix_basis if False else Matrix.Translation((-3.80, -4.55, .004)) @ Matrix.Rotation(math.radians(7.0), 4, 'X') @ q.matrix_basis
 scan('wooden_bucket_01', (1.62, -4.56, 0), .8, .62, 2200)
 
 for o in bpy.data.objects:
