@@ -82,7 +82,7 @@ export const rooms = [
     ],
   },
   { // A brick industrial-school hall of the 1930s
-    id: 'denmark', year: '1936', title: 'A Door That Opened Separately', page: '1936: A Door That Opened Separately | Wil Lou Gray Virtual Tour', short: 'Voorhees', len: 12, swatch: '#96513f', ambient: .44, spot: .9, warm: '#ffe6c8', airColor: '#fff3e6', pic: 1, ink, board: cream, frame: 'black', track: false, crown: true, base: .22, fine: true,
+    id: 'denmark', year: '1934', title: 'A Door That Opened Separately', page: '1934: A Door That Opened Separately | Wil Lou Gray Virtual Tour', short: 'Voorhees', len: 12, swatch: '#96513f', ambient: .44, spot: .9, warm: '#ffe6c8', airColor: '#fff3e6', pic: 1, ink, board: cream, frame: 'black', track: false, crown: true, base: .22, fine: true,
     wall: { mat: 'brick', color: '#f3e4da', text: 'Explore the history of segregation in South Carolina’s adult education system and how Voorhees in Denmark became the Opportunity School for Black men and women.' },
     trim: '#efe7d8', floor: { mat: 'oakfloor', color: '#f0dcc0' }, ceiling: { mat: 'beadboard', color: '#f2ead9' },
     pendants: { kind: 'globe', drop: 1, power: .9, color: '#ffe2b4', at: [[-3.4, 2.6], [-3.4, -2.6], [3.4, 2.6], [3.4, -2.6]] },
