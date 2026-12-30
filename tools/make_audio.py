@@ -116,8 +116,8 @@ def pick(models, work, rooms):
                 with torch.no_grad(): quality = float(judge(torch.from_numpy((x * 32767).astype('int16'))[None]))
                 like = float(face(x) @ anchor)
                 pace = len(spoken(line).split()) / len(x) * 16000 * 60
-                aim, spread = (140, 3.5) if line.get('calm') else (170, 5.5)
-                score = quality + 2 * like - .6 * wrong - .008 * abs(pace - aim) - .15 * abs(move - spread)
+                aim, spread = (135, 3.5) if line.get('calm') else (160, 5.5)
+                score = quality + 2 * like - .6 * wrong - .014 * abs(pace - aim) - .28 * abs(move - spread)
                 take = dict(take=path, score=round(score, 2), wrong=wrong, quality=round(quality, 2), like=round(like, 2), move=round(move, 1), pitch=round(float(np.median(pitch))), pace=round(pace), words=words)
                 if wrong: take['heard'] = ' '.join(w[0] for w in words)
                 if not best or score > best['score']: best = take
