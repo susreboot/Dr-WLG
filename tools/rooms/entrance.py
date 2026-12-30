@@ -2,27 +2,11 @@
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import kit, ornament
+from entrance_things import *
 start('entrance', 8, 8, 4.2, ambience='vestibule', exposure=1.9, first=True); H, L, T = 4, 4, 4.2; art = f'{CACHE}/art'; os.makedirs(art, exist_ok=True)
 sky('ballawley_park', 5, turn=math.radians(301.5), view_exposure=1.0, tint=(1, .96, .90)); sun((.74, .30, -.232), 70, (1, .83, .60), 1.0)
 
 # ---------- drawn surfaces ----------
-def tube(pts, r, material, seg=10, coll='vx', closed=False, k=5):
-    """Round bar along a smooth curve through pts. Same as the kit's, built straight as a mesh because this room has hundreds."""
-    P = [V(p) for p in pts]; n = len(P); C = []; k = 1 if n == 2 else k; seg = max(5, seg)
-    for i in range(n if closed else n - 1):
-        a, b = P[i], P[(i + 1) % n]; o_, e = P[i - 1] if closed or i else a * 2 - b, P[(i + 2) % n] if closed or i + 2 < n else b * 2 - a
-        for j in range(k): t = j / k; C.append(.5 * (2 * a + (b - o_) * t + (2 * o_ - 5 * a + 4 * b - e) * t * t + (3 * a - o_ - 3 * b + e) * t ** 3))
-    if not closed: C.append(P[-1])
-    m = len(C); D = [(C[(i + 1) % m] - C[i - 1]) if closed or 0 < i < m - 1 else (C[1] - C[0] if i == 0 else C[-1] - C[-2]) for i in range(m)]; D = [d.normalized() for d in D]; x = D[0].orthogonal().normalized(); v, f, uv = [], [], []; sz = MATS[material.name][0]; run = R.random()
-    for i in range(m):
-        x = (x - D[i] * x.dot(D[i])).normalized(); y = D[i].cross(x); v += [C[i] + (x * math.cos(q * math.tau / seg) + y * math.sin(q * math.tau / seg)) * r for q in range(seg)]
-    for i in range(m if closed else m - 1):
-        j = (i + 1) % m; ln = (C[j] - C[i]).length
-        for q in range(seg): z = (q + 1) % seg; f.append((i * seg + q, i * seg + z, j * seg + z, j * seg + q)); c = math.tau * r / seg / sz; uv += [(run, q * c), (run, (q + 1) * c), (run + ln / sz, (q + 1) * c), (run + ln / sz, q * c)]
-        run += ln / sz
-    if not closed: f += [tuple(range(seg))[::-1], tuple(range((m - 1) * seg, m * seg))]; uv += [(0, 0)] * (2 * seg)
-    if MATS[material.name][1] == 'v': uv = [(b, a) for a, b in uv]
-    o = obj('tube', v, f, material, True, uv, coll); o.data.set_sharp_from_angle(angle=math.radians(50)); return o
 def slab_marble(name, base, dark, light, seed, S=1024):
     """Pale veined marble: long slanting veins that split and heal, soft clouds, no blotches."""
     p = {m: f'{art}/{name}_{m}.png' for m in 'dr'}
@@ -35,7 +19,7 @@ def slab_marble(name, base, dark, light, seed, S=1024):
 def noise(n, cells, r, o=4): return ornament.noise(n, n, cells, r, o)
 def chequer(S=2048, k=6):
     """k x k marble squares, every one cut from another part of the block, with hair joints and a worn polish."""
-    out = {m: f'{art}/chequer_{m}.png' for m in 'dnr'}
+    out = {m: f'{art}/chequer2_{m}.png' for m in 'dnr'}
     if all(os.path.exists(p) for p in out.values()): return out
     a = np.asarray(Image.open(ornament.marble(art, 'pale', '#cdc3b0', '#8d8375', .75, 21, 2048)['d']), np.float32); b = np.asarray(Image.open(ornament.marble(art, 'black', '#1d1e1f', '#a9a396', .55, 33, 2048)['d']), np.float32)
     r = np.random.default_rng(4); e = np.linspace(0, S, k + 1).round().astype(int); d = np.zeros((S, S, 3), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1; ro = np.zeros((S, S), np.float32)
@@ -44,15 +28,15 @@ def chequer(S=2048, k=6):
             h, w = e[i + 1] - e[i], e[j + 1] - e[j]; src = a if (i + j) % 2 else b; y, x = r.integers(0, 2048 - 400, 2); q = np.rot90(src[y:y + 400, x:x + 400], r.integers(4)); d[e[i]:e[i + 1], e[j]:e[j + 1]] = q[:h, :w] * r.uniform(.90, 1.06) * (1, r.uniform(.985, 1.01), r.uniform(.95, 1.01)); n[e[i]:e[i + 1], e[j]:e[j + 1], :2] = r.integers(-1, 2, 2) / 127; ro[e[i]:e[i + 1], e[j]:e[j + 1]] = r.uniform(-.03, .03) + (0 if (i + j) % 2 else -.02)
     g = np.zeros((S, S), bool)
     for q in e[:-1]: g[q:q + 2] = g[:, q:q + 2] = True
-    wear = noise(S, 3, r, 5); fine = noise(S, 40, r, 3); d[g] = d[g] * .25 + np.array((58, 52, 44)) * .75; d *= (1 + wear * .10)[..., None]
+    m = Image.fromarray(np.zeros((S, S), np.uint8)); q = __import__('PIL.ImageDraw', fromlist=['Draw']).Draw(m)   # chipped corners and two old cracks
+    for _ in range(11): x, y = e[r.integers(1, k)], e[r.integers(1, k)]; a, b = r.choice((-1, 1), 2); l = r.uniform(7, 19, 3); q.polygon([(x, y), (x + a * l[0], y), (x + a * l[2] * .5, y + b * l[2] * .45), (x, y + b * l[1])], fill=255)
+    for i, j in ((1, 3), (4, 1)):
+        x, y = float(e[j]), e[i] + r.uniform(.25, .75) * S / k; pts = [(x, y)]
+        while x < e[j + 1]: x = min(x + r.uniform(12, 34), float(e[j + 1])); y += r.normal(-4, 7); pts.append((x, y))
+        q.line(pts, fill=200, width=2)
+    chip = np.asarray(m, np.float32)[..., None] / 255; d = d * (1 - chip * .75) + np.array((96, 88, 76)) * chip * .75; wear = noise(S, 3, r, 5); fine = noise(S, 40, r, 3); d[g] = d[g] * .25 + np.array((58, 52, 44)) * .75; d *= (1 + wear * .10)[..., None]
     Image.fromarray(d.clip(0, 255).astype(np.uint8)).save(out['d']); Image.fromarray(((n * .5 + .5) * 255).round().astype(np.uint8)).save(out['n'])
-    z = (.25 + ro + wear * .16 + fine * .05).clip(.12, .6); z[g] = .8; Image.fromarray(np.dstack([np.full((S, S), 255.), z * 255, np.zeros((S, S))]).astype(np.uint8)).save(out['r']); return out
-def bronze_maps(S=1024):
-    """Old bell metal: brown skin, brighter where hands and weather rubbed it, a breath of green in the hollows."""
-    out = {m: f'{art}/bellmetal_{m}.png' for m in 'dr'}
-    if all(os.path.exists(p) for p in out.values()): return out
-    r = np.random.default_rng(8); a, b, c, st = noise(S, 3, r, 7), noise(S, 5, r, 7), noise(S, 90, r, 3), np.repeat(r.normal(0, 1, (S, 1)), S, 1); t = (.45 + a * .55 + c * .22 + st * .03).clip(0, 1)[..., None]; col = np.array((98, 71, 44)) * (1 - t) + np.array((158, 118, 70)) * t; g = ((b - .34) * 2.0 + c * .2).clip(0, .18)[..., None]; col = col * (1 - g) + np.array((82, 94, 74)) * g
-    Image.fromarray(col.clip(0, 255).astype(np.uint8)).save(out['d']); Image.fromarray(np.dstack([np.full((S, S), 255.), (.36 - a * .14 + c * .14 + st * .02 + g[..., 0] * .5).clip(.2, .9) * 255, np.full((S, S), 255.)]).astype(np.uint8)).save(out['r']); return out
+    z = (.25 + ro + wear * .16 + fine * .05).clip(.12, .6); z = (z + chip[..., 0] * .5).clip(0, 1); z[g] = .8; Image.fromarray(np.dstack([np.full((S, S), 255.), z * 255, np.zeros((S, S))]).astype(np.uint8)).save(out['r']); return out
 def leaf_maps(S=512):
     p = f'{art}/palmleaf_d.png'
     if not os.path.exists(p):
@@ -72,9 +56,11 @@ def dial(S=512):
 chq = mat('chequer marble', files=chequer(), size=2.64, res=2048); pale = mat('pale marble', files=slab_marble('dado marble', '#cfc8ba', '#7f7a70', '#e2ddd2', 14), size=1.5, rough=.40); black = mat('hearth marble', files=ornament.marble(art, amount=.35, vein='#9a9588'), size=.9, rough=.3)
 wallp = mat('buff plaster', 'painted_plaster_wall', 3.2, (.94, .93, .80), 1, nscale=.4); cream = mat('cream plaster', 'painted_plaster_wall', 2.6, (1.30, 1.22, 1.06), .9, nscale=.4); ceil = mat('ceiling plaster', 'painted_plaster_wall', 2.6, (1.30, 1.23, 1.10), 1, nscale=.5)
 oak = mat('dark oak', 'dark_wood', 1.5, (.24, .36, .35), .60, grain='u', nscale=.7); glass = mat('window glass', color=(.97, .985, .97), rough=.02, glass=True)
-brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); bronze = mat('dark bronze', color=(.23, .145, .075), rough=.38, metal=1.0); bellm = mat('bell metal', files=bronze_maps(), size=.8, metal=1.0, color=(.86, .80, .76)); iron = mat('cast iron', color=(.006, .0057, .0054), rough=.62, metal=0)
+brass = mat('brass', color=(.78, .50, .20), rough=.28, metal=1.0); bronze = mat('dark bronze', color=(.23, .145, .075), rough=.38, metal=1.0); iron = mat('cast iron', color=(.006, .0057, .0054), rough=.62, metal=0)
 gilt = mat('gilt', color=(.60, .39, .15), rough=.36, metal=1.0); mount = mat('mount board', 'white_plaster_02', .8, (1.25, 1.2, 1.05), 1, nscale=.15); opal = mat('opal glass', color=(.86, .82, .74), rough=.18, emissive=(1.9, 1.45, .92), thin=.7); silver = mat('radiator paint', 'painted_plaster_wall', 1.0, (.88, .82, .70), .55, nscale=.25)
 leaf = mat('palm leaf', files=leaf_maps(), size=.3, rough=.42, thin=.45, res=512); stem = mat('palm stem', color=(.13, .15, .05), rough=.6); soil = mat('soil', 'burned_ground_01', .5, (.6, .5, .42), 1); mat_ = mat('coir', 'hessian_230', .35, (.42, .30, .17), 1); leafm = mat('old paper', 'rough_plaster_03', .6, (1.5, 1.32, 1.0), 1, nscale=.12)
+
+things = materials(art)
 
 # ---------- helpers that work on a wall ----------
 INV = {k: V(v) for k, v in INTO.items()}
@@ -174,11 +160,6 @@ round3('B', 0, 1.48, .035, [(0, 2.60), (.010, 2.605), (.014, 2.62), (.03, 2.635)
 for s in (-1, 1):
     x = s * .66; pf = [(0, 0), (.03, .0), (.045, .02), (.038, .05), (.042, .10), (.075, .155), (.085, .17), (.085, .19), (0, .19)]; v = [W('B', x + a * .035, .035 + p[0], 2.42 + p[1]) for a in (-1, 1) for p in pf]; k = len(pf); f = [(i, i + 1, i + 1 + k, i + k) for i in range(k - 1)] + [list(range(k)), list(range(k, 2 * k))[::-1]]; o = obj('bracket', v, f, oak, coll='vx'); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); boxuv(o)
 face = mat('civic dial', files=dial(), size=1, rough=.45, res=512); cz = 3.04
-def standing(o, at, n=(0, -1, 0)):
-    """Turns a lathed piece so that its axis points along n."""
-    M = Matrix.Translation(at) @ V(n).to_track_quat('Z', 'Y').to_matrix().to_4x4()
-    for x in (o if isinstance(o, list) else [o]): x.matrix_basis = M @ x.matrix_basis
-    return o
 standing(lathe([(0, 0), (.235, 0), (.240, .01), (.240, .045), (.228, .062), (.212, .066), (.204, .058), (.200, .045)], bronze, seg=56), W('B', 0, 0, cz)); r_ = .203; n = 48
 obj('dial', [W('B', 0, .046, cz)] + [W('B', r_ * math.sin(i / n * math.tau), .046, cz + r_ * math.cos(i / n * math.tau)) for i in range(n)], [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], face, uvs=[q for i in range(n) for q in ((.5, .5), (.5 + .5 * math.sin(i / n * math.tau), .5 + .5 * math.cos(i / n * math.tau)), (.5 + .5 * math.sin((i + 1) / n * math.tau), .5 + .5 * math.cos((i + 1) / n * math.tau)))], coll='vx')
 def hand(a, l, w, d): s, c = math.sin(a), math.cos(a); return obj('hand', [W('B', s * q + c * p, d, cz + c * q - s * p) for p, q in ((-w, -.03), (w, -.03), (w * .5, l), (-w * .5, l))], [(0, 1, 2, 3)], iron, coll='vx')
@@ -260,32 +241,29 @@ top = hung('lesson', 'lesson', 'B', -2.53, 2.12, oak, .085, OGEE, w=1.34)
 if top: picture_light('B', -2.53, top[0] + .004, .60, 5)
 top = hung('names', 'names', 'R', 0, 2.10, oak, .075, FLAT, w=.94)
 if top: plate('R', 0, top[1], .034); picture_light('R', 0, top[0] + .004, .48, 4)
-top = hung('young', 'gray1903', 'R', bay, 2.12, aged, .075, OGEE, slip=False, h=.92)
-if top: picture_light('R', bay, top[0] + .004, .44, 4)
-def bx(c, lo, hi, m, b=.004, **k): return box([c[i] + lo[i] for i in range(3)], [c[i] + hi[i] for i in range(3)], m, b, **k)
+top = hung('star', 'entranceStar', 'R', bay, 2.20, oak, .085, OGEE, h=1.24)
+if top: picture_light('R', bay, top[0] + .004, .56, 5)
+top = hung('evening', 'entranceEvening', 'F', -2.53, 2.20, oak, .085, FLAT, w=1.26)
+if top: picture_light('F', -2.53, top[0] + .004, .56, 5)
+top = hung('lamplit', 'entranceLamplit', 'F', 2.53, 2.20, oak, .085, FLAT, w=1.26)
+if top: picture_light('F', 2.53, top[0] + .004, .56, 5)
 
 # ---------- the bell ----------
-bx_, by_ = 2.02, .02; PH = .58; c = (bx_, by_, 0); hw = .40
-for lo, hi, m in (((-hw - .03, -hw + .05, 0), (hw + .03, hw - .05, .10), oak), ((-hw, -hw + .08, .10), (hw, hw - .08, PH - .04), oak), ((-hw - .035, -hw + .045, PH - .04), (hw + .035, hw - .045, PH), black)): bx(c, lo, hi, m, .008 if m is oak else .006)
-for s in (-1, 1):
-    y_ = by_ + s * (hw - .08); q = [(bx_ - hw + .07, y_, .16), (bx_ + hw - .07, y_, .16), (bx_ + hw - .07, y_, PH - .10), (bx_ - hw + .07, y_, PH - .10)]; up = V((0, s, 0)); sweep(q, [(a * 1.2, b * 1.3) for a, b in PANEL], oak, up=up, closed=True, side=1 if up.cross(V((1, 0, 0))).z > 0 else -1)
-    x_ = bx_ + s * hw; q = [(x_, by_ - hw + .15, .16), (x_, by_ + hw - .15, .16), (x_, by_ + hw - .15, PH - .10), (x_, by_ - hw + .15, PH - .10)]; up = V((s, 0, 0)); sweep(q, [(a * 1.2, b * 1.3) for a, b in PANEL], oak, up=up, closed=True, side=1 if up.cross(V((0, 1, 0))).z > 0 else -1)
-pv = PH + .70
-for s in (-1, 1):   # cast iron side frames
-    x_ = bx_ + s * .345; bx((x_, by_, PH), (-.034, -.25, 0), (.034, .25, .022), iron, .006)
-    for k in (-1, 1): sweep([(x_, by_ + k * .225, PH + .02), (x_, by_ + k * .185, PH + .15), (x_, by_ + k * .12, PH + .36), (x_, by_ + k * .055, PH + .56), (x_, by_ + k * .030, pv - .02)], [(-.018, -.013), (-.018, .013), (.018, .013), (.018, -.013), (-.018, -.013)], iron, up=(1, 0, 0)); [standing(lathe([(0, 0), (.013, 0), (.013, .008), (0, .010)], iron, seg=6), (x_, by_ + k * .235, PH + .022), (0, 0, 1))]
-    bx((x_, by_, PH + .25), (-.010, -.155, -.013), (.010, .155, .013), iron, .004); standing(lathe([(0, -.022), (.040, -.022), (.044, -.016), (.044, .016), (.040, .022), (0, .022)], iron, seg=28), (x_, by_, pv), (1, 0, 0))
-def moving(o, name, p):
-    for x in (o if isinstance(o, list) else [o]): x['move'] = name; x['pivot'] = p; x['fine'] = .05
-P = (bx_, by_, pv); mz = pv - .555; prof = [(0, .425), (.085, .420), (.118, .395), (.130, .35), (.137, .28), (.148, .20), (.168, .13), (.196, .075), (.222, .03), (.236, .004), (.246, 0), (.256, .006), (.258, .018), (.250, .040), (.238, .056), (.236, .062), (.232, .062), (.229, .069), (.223, .072), (.200, .112), (.181, .160), (.168, .215), (.160, .275), (.1575, .300), (.1605, .304), (.1605, .311), (.1555, .315), (.1545, .322), (.1575, .326), (.1575, .332), (.1525, .336), (.150, .365), (.143, .395), (.126, .420), (.098, .436), (.060, .444), (0, .446)]
-moving(lathe(prof, bellm, (bx_, by_, mz), 72), 'bell', P)
-yk = [lathe([(0, 0), (.062, 0), (.066, .010), (.060, .022), (.040, .030), (.036, .055), (0, .06)], iron, (bx_, by_, mz + .440), 32), standing(lathe([(0, -.375), (.016, -.375), (.018, -.37), (.018, .37), (.016, .375), (0, .375)], iron, seg=18), P, (1, 0, 0))]
-yk.append(sweep([(bx_ - .30, by_, pv - .004), (bx_ - .22, by_, pv + .012), (bx_ - .12, by_, pv + .010), (bx_ - .06, by_, pv - .03), (bx_ + .06, by_, pv - .03), (bx_ + .12, by_, pv + .010), (bx_ + .22, by_, pv + .012), (bx_ + .30, by_, pv - .004)], [(-.026, -.030), (.026, -.030), (.032, 0), (.026, .030), (-.026, .030), (-.032, 0), (-.026, -.030)], iron)); yk.append(box((bx_ - .05, by_ - .045, mz + .488), (bx_ + .05, by_ + .045, pv + .01), iron, .012))
-yk.append(tube([(bx_ + .375, by_, pv), (bx_ + .40, by_ - .03, pv + .01), (bx_ + .405, by_ - .20, pv + .035), (bx_ + .405, by_ - .30, pv + .03)], .011, iron, 10)); moving(yk, 'bell', P)
-ck = [lathe([(0, 0), (.012, .002), (.034, .020), (.042, .046), (.034, .072), (.016, .092), (.010, .11), (.009, .36), (.012, .40), (0, .41)], iron, (bx_, by_, mz + .005), 28)]; moving(ck, 'clapper', P); room['move'] = {'bell': {'axis': [1, 0, 0]}, 'clapper': {'axis': [1, 0, 0], 'amp': .38}}
-rope = mat('rope', 'hessian_230', .12, (.95, .80, .55), 1); q = V((bx_ + .405, by_ - .295, pv + .03)); tube([q + V((.012, 0, 0)), q + V((0, 0, .014)), q + V((-.012, 0, 0)), q + V((0, 0, -.014))], .006, rope, 8, closed=True); tube([q - V((0, 0, .012)), q + V((.002, -.002, -.22)), q + V((.004, -.012, -.44)), (bx_ + .412, by_ - .315, PH + .10)], .0065, rope, 8)
-lathe([(0, -.115), (.010, -.112), (.016, -.10), (.013, -.085), (.011, -.05), (.015, -.02), (.017, 0), (.012, .012), (.008, .018), (0, .018)], oak, (bx_ + .412, by_ - .315, PH + .10), 20)
+bx_, by_ = 2.02, .02; PH = .58; rope = mat('rope', 'hessian_230', .05, (.95, .80, .55), 1); bell(bx_, by_, PH, things['stand iron'], oak, black, brass, rope)
 solid(bx_ - .50, by_ - .45, bx_ + .50, by_ + .45); anchor('bell', (bx_, by_, 1.05), (-.6, -.8, 0), .6, .7, view=(bx_ - 1.02, by_ - 1.62, 1.55), to=(bx_ - .02, by_, 1.02), hit=(1.0, 1.35, .9))
+
+# ---------- visitors' table under the class picture ----------
+gx, gy, tw, td, th = -2.53, 3.62, 1.36, .60, .77; table(gx, gy, tw, td, th, oak, (gx - .30, gx + .30), brass); solid(gx - tw / 2, gy - td / 2 - .02, gx + tw / 2, 4)
+curl(gx - .02, gy - .055, th, .56, .37, things['calf'], things['guest book pages'], turn=.05); pen((gx + .30, gy - .13, th + .001), .9); inkstand((gx + .39, gy + .05, th), brass, -.16); blotter((gx + .47, gy - .17, th), .55); desk_lamp((gx + .13, gy + .185, th), brass, 1.8)
+tube([(gx - .02, gy + .125, th + .021), (gx - .020, gy, th + .0165), (gx - .010, gy - .15, th + .0145), (gx - .003, gy - .238, th + .010), (gx + .003, gy - .262, th + .0025), (gx + .012, gy - .285, th + .0015)], .0016, things['red cloth'], 5)
+standing_frame(gx - .50, gy + .10, th, .115, .1414, aged, card, 'entranceYoung', 'young', view=(gx - .40, 2.72, 1.30), to=(gx - .49, gy + .10, th + .12)); anchor('guestbook', (gx - .02, gy - .06, th + .02), (0, -1, 0), .56, .40, view=(gx + .12, 2.66, 1.60), to=(gx + .06, gy - .02, .84), hit=(.62, .12, .42))
+
+# ---------- a glazed case of school things under the portrait ----------
+cx, cy, cw, cd, ch, gh = 2.36, 3.64, 1.24, .56, .74, .29; table(cx, cy, cw, cd, ch, oak); x0, x1, y0, y1 = cx - cw / 2 + .02, cx + cw / 2 - .02, cy - cd / 2 + .02, cy + cd / 2 - .02; vitrine(x0, y0, x1, y1, ch, gh, brass, things['linen']); tube([(x0 + .03, y0 + .024, ch + gh - .020), (x1 - .03, y0 + .024, ch + gh - .020)], .009, brass, 10); panel_light((cx, y0 + .030, ch + gh - .032), cw - .12, .012, 1.6, (1, .80, .54)); solid(cx - cw / 2, cy - cd / 2 - .02, cx + cw / 2, 4); zf = ch + .0125
+slate((cx - .40, cy + .02, zf + .030), .10, things['slate one'], .34); box((cx - .50, cy + .085, zf), (cx - .30, cy + .105, zf + .055), things['maple'], .003, 0); slate((cx + .40, cy - .115, zf), -.16, things['slate two']); curl(cx - .06, cy - .10, zf, .30, .205, things['red cloth'], things['primer pages'], .009, turn=-.07)
+book(.135, .195, .021, things['green cloth'], (cx + .13, cy + .13, zf), 1.45); book(.125, .180, .018, things['blue cloth'], (cx + .135, cy + .125, zf + .0212), 1.62); pail((cx + .43, cy + .115, zf), .5); hand_bell((cx - .135, cy + .13, zf), brass); ruler((cx - .36, cy - .195, zf), .04)
+for q in ((.215, -.075, .5), (.235, -.10, .8)): tube([(cx + q[0], cy + q[1], zf + .0032), (cx + q[0] + .085 * math.cos(q[2]), cy + q[1] - .085 * math.sin(q[2]), zf + .0032)], [.0030, .0024], things['nickel'], 8)
+anchor('case', (cx, cy, ch + .12), (0, -1, 0), 1.2, .4, view=(cx - .16, 2.36, 1.60), to=(cx - .02, cy - .02, ch + .07), hit=(cw, gh + .05, cd))
 
 # ---------- bench, radiators, palm, umbrella stand ----------
 def bench(w=1.75):
@@ -298,11 +276,7 @@ def bench(w=1.75):
         q([(.02, 0), (.02, .30), (.02, .64)], .055, .055); q([(.44, 0), (.43, .30), (.45, .55), (.53, 1.0)], .06, .055); q([(-.05, .60), (-.055, .635), (-.03, .665), (.05, .672), (.25, .66), (.47, .665)], .035, .065); o.append(box((x - .022, .04, .10), (x + .022, .43, .16), oak, .004, 1)); o.append(box((x - .02, .04, .36), (x + .02, .43, .42), oak, .004, 1))
     return o
 b = bench(); move(b, (H - .66, bay - .02, 0), -math.pi / 2); solid(H - .75, bay - .95, H, bay + .95)
-def paper(at, turn):
-    o = []
-    for k, (dx, dy, a) in enumerate(((0, 0, 0), (.006, .004, .03))): p = box((-.15, -.20, .002 + k * .006), (.15, .20, .007 + k * .006), leafm, .002, 1); move(p, (dx, dy, 0), a); o.append(p)
-    return move(o, at, turn)
-paper((H - .47, bay + .42, .452), 1.9)
+hat((H - .46, bay + .50, .452), 1.9, things['hat felt'], things['ribbon']); [book(.13, .19, .024, things[k], (H - .47 + d, bay - .56 + d, z), a) for k, d, z, a in (('green cloth', 0, .452, .3), ('red cloth', .006, .4765, .42))]
 def radiator(side, u, n=13, h=.60, d0=.075):
     p = .062
     for i in range(n):
@@ -331,13 +305,23 @@ def palm(x, y, z0, k=1.0, n=13):
     return o
 pot = mat('green glaze', color=(.035, .085, .055), rough=.13); px_, py_ = -3.24, 1.27
 lathe([(0, 0), (.16, 0), (.165, .012), (.15, .03), (.155, .05), (.195, .12), (.222, .22), (.222, .30), (.205, .37), (.20, .385), (.222, .40), (.228, .415), (.220, .43), (.200, .43), (.195, .38), (0, .38)], pot, (px_, py_, 0), 56); lathe([(.20, .385), (.12, .40), (0, .405)], soil, (px_, py_, 0), 24); palm(px_, py_, .39, .95); solid(px_ - .3, py_ - .3, px_ + .3, py_ + .3)
+tips = hall_tree(-3.50, -3.50, things['cherry'], brass)
+a, b, t = tips[0]; hat((a[0] + .01, a[1], a[2] - .075), t, things['hat felt'], things['ribbon'], tilt=0); a, b, t = tips[2]; hat((a[0], a[1], a[2] - .060), t, things['straw'], things['ribbon'], 'boater')
+a, b, t = tips[1]; coat((-3.50 + .135 * math.cos(t), -3.50 + .135 * math.sin(t), 1.66), t + math.pi / 2, things['coat wool'])
+cuspidor((3.72, 1.02, 0), brass); extinguisher(W, 3.30, .62, brass, things['copper']); solid(3.55, .85, 4, 1.19)
+scan('vintage_suitcase', (3.62, 1.40, 0), .10, tris=6000, tint=(1.0, .62, .40))
+for y in (-bay, 0, bay): blind(W, y, ww, z1, (.34, .30, .42)[round(y / bay) + 1], brass, oak); sash_fittings(W, y, z0, (z0 + z1) / 2, ww, brass)
+for s in (-1, 1):
+    for z in (.30, 1.15, 2.00): hinge(W, 'F', s * (AR - .008), fd + .004, z, brass); hinge(W, 'R', -DR + s * (dw - .002), .026, z, brass)
+switch(W, 'B', .915, 1.32, brass)
 ux, uy = 2.35, -3.62; lathe([(0, .01), (.125, .01), (.125, 0), (.135, 0), (.138, .012), (.125, .03), (.118, .05), (.118, .53), (.126, .55), (.130, .565), (.126, .58), (.118, .585), (.112, .56), (.112, .04), (0, .04)], brass, (ux, uy, 0), 48); solid(ux - .16, uy - .3, ux + .16, uy + .16); silk = mat('umbrella silk', 'poly_wool_herringbone', .3, (.06, .06, .07), .7, nscale=.3)
 for dx, dy, tx, ty, h, m in ((-.03, .02, -.085, .06, .92, iron), (.05, -.02, .09, .03, .88, oak)):
     a, b = V((ux + dx * .8, uy + dy, .05)), V((ux + tx * 1.05, uy + ty, h)); d = (b - a).normalized(); lathe([(0, 0), (.006, .0), (.010, .08), (.020, .20), (.030, .45), (.031, .62), (.024, .70), (.010, .74), (0, .745)], silk, (0, 0, 0), 14).matrix_basis = Matrix.Translation(a) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); side = V((1, .4, 0)).normalized(); tube([a + d * .7, b, b + d * .045 + side * .022, b + d * .035 + side * .062, b - d * .015 + side * .072], .009, m, 8)
-box((-.95, -3.86, 0), (.95, -2.92, .014), mat_, .004, 0, 'lm')
+x0, x1, y0, y1 = -.95, .95, -3.80, -2.92; box((x0, y0, 0), (x1, y1, .010), mat_, .003, 0, 'lm'); rim(x0, y0, x1, y1, 0, [(-.004, .0100), (.003, .0135), (.012, .0125), (.020, .006), (.026, 0)], brass)   # coir in a brass surround
+for i in range(43): y = y0 + .02 + i * .02; sweep([(x0 + .004, y, .0098), (x1 - .004, y, .0098)], [(-.007, 0), (-.003, .0035), (.003, .0035), (.007, 0)], mat_)
 
 for o in bpy.data.objects:   # long mouldings need fewer points of light than things on the floor
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'cream plaster': .34, 'dark oak': .30, 'radiator paint': .26, 'pale marble': .24, 'palm stem': .30, 'dark bronze': .30}.get(o.data.materials[0].name, .14)
 room['stand'] = {'p': [-.15, 2.7], 'yaw': 0}
-V0 = {'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-1.6, .9, 1.6), (4, 1.35, 1.75), 72), 'lesson': ((-2.53, 2.35, 2.05), (-2.53, 4, 2.05), 72), 'names': ((2.70, 0, 2.05), (4, 0, 2.05), 72), 'corner': ((.9, .75, 1.65), (3.55, 3.5, 1.85), 74)}
+V0 = {'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-1.6, .9, 1.6), (4, 1.35, 1.75), 72), 'lesson': ((-2.53, 2.35, 2.05), (-2.53, 4, 2.05), 72), 'names': ((2.70, 0, 2.05), (4, 0, 2.05), 72), 'corner': ((.9, .75, 1.65), (3.55, 3.5, 1.5), 74), 'book': ((gx + .12, 2.66, 1.6), (gx + .06, gy, .84), 58), 'case': ((cx - .16, 2.36, 1.6), (cx - .02, cy, .81), 58), 'young': ((gx - .40, 2.72, 1.30), (gx - .49, gy + .1, th + .12), 40), 'tree': ((-1.9, -1.6, 1.6), (-3.4, -3.5, 1.2), 62), 'left': ((1.2, -1.2, 1.6), (-3.2, 3.2, 1.3), 74), 'bench': ((2.2, 1.6, 1.5), (3.8, 2.4, .6), 70), 'wheel': ((3.1, -1.1, 1.5), (bx_ + .2, by_, 1.0), 50)}
 finish(V0)
