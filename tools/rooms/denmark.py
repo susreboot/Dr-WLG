@@ -235,12 +235,12 @@ framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border
 
 
 # ---------- pictures of other rooms and other classes ----------
-framed('adultclass', 'denmarkClass', 'R', -1.15, 1.94, ebony, leafm, w=1.16, border=.08); framed('books', 'denmarkBooks', 'B', -1.275, 1.93, ebony, leafm, h=.66, border=.055); framed('church', 'denmarkChurch', 'F', 2.35, 1.93, ebony, leafm, w=1.22, border=.08)
-anchor('lesson', W('B', (bx0 + bx1) / 2, .03, (bz0 + bz1) / 2), (0, -1, 0), bx1 - bx0, bz1 - bz0, view=((bx0 + bx1) / 2 - .15, 1.75, 1.62), to=((bx0 + bx1) / 2, L, 1.70), hit=(2.7, 1.15, .14))
+framed('adultclass', 'denmarkClass', 'R', -1.15, 1.94, ebony, leafm, w=1.16, border=.08); framed('tuskegee', 'denmarkTuskegee', 'B', -1.40, 1.93, ebony, leafm, w=.86, border=.055); framed('books', 'denmarkBooks', 'L', 1.45, 1.93, ebony, leafm, h=.70, border=.06); framed('church', 'denmarkChurch', 'F', 2.35, 1.93, ebony, leafm, w=1.22, border=.08)
+anchor('lesson', W('B', (bx0 + bx1) / 2, .03, (bz0 + bz1) / 2), (0, -1, 0), bx1 - bx0, bz1 - bz0, view=((bx0 + bx1) / 2 - .15, 1.25, 1.62), to=((bx0 + bx1) / 2, L, 1.70), hit=(2.7, 1.15, .14))
 
 # ---------- the industrial school: a joiner's bench under its tool board, a sewing machine at the window ----------
 steel = mat('tool steel', color=(.42, .41, .39), rough=.34, metal=1.0); beech = mat('bench beech', 'wood_table_worn', 1.1, (1.45, 1.42, 1.22), 1.0, grain='u'); pine = mat('planed pine', 'cherry_veneer', .8, (1.25, 1.45, .92), 1.3, grain='v', nscale=.4); endgrain = mat('end grain', color=(.40, .25, .12), rough=.85); boxwood = mat('boxwood', color=(.56, .38, .13), rough=.45); rosewood = mat('rosewood', color=(.085, .036, .022), rough=.4)
-japan = mat('black japan', color=(.012, .012, .013), rough=.20); gilt = gold; belt = mat('belt leather', color=(.13, .07, .035), rough=.7); thread = mat('thread', color=(.55, .52, .45), rough=.9); shav = mat('shavings', color=(.76, .55, .32), rough=.8, thin=.45); hole = mat('hole', color=(.02, .015, .01), rough=1)
+japan = mat('black japan', color=(.012, .012, .013), rough=.20); gilt = gold; belt = rosewood; thread = leafm; shav = mat('shavings', color=(.76, .55, .32), rough=.8, thin=.45); hole = black
 M = dict(beech=beech, end=endgrain, steel=steel, brass=brass, dark=hole, pine=pine, pinedark=endgrain, dark2=rosewood, boxwood=boxwood, japan=japan, gilt=gilt, oak=tabletop, belt=belt, thread=thread)
 Bx, By, Bh = H - .33, 3.36, .84; q90 = -math.pi / 2; move(things.bench(M), (Bx, By, 0), q90); solid(Bx - .41, By - .77, H, By + .77)
 def on(o, along, deep, z=0, turn=0):
@@ -268,10 +268,10 @@ def nail(u, z, d=.05): tube([W('R', u, .012, z), W('R', u, d, z + .004)], .0032,
 hang('handsaw_wood', By + .44, TR - .16, 0, .045, 1800, 1, math.pi / 2); nail(By + .40, TR + .06, .07); hang('handsaw_wood', By + .20, TR - .16, 0, .045, 1800, .88, math.pi / 2); nail(By + .17, TR + .06, .07)
 hang('vintage_hand_drill', By - .06, TR - .17, 0, .095, 3000, .82); nail(By - .06, TR + .06, .10); hang('wooden_hammer_01', By - .27, TR - .09, math.pi / 2, .040, 1500, 1); nail(By - .245, TR + .015, .06); nail(By - .295, TR + .015, .06)
 for i, u in enumerate((By - .46, By - .53, By - .60)): hang('flathead_screwdriver', u, TR - .03 - .015 * i, 0, .042, 700, (.95, .80, .66)[i], math.pi); [nail(u + e, TR + .05, .06) for e in (-.013, .013)]
-anchor('trades', (Bx, By, 1.15), (-1, 0, 0), 1.5, 1.2, view=(1.55, 2.55, 1.66), to=(Bx - .02, By, 1.22), hit=(.75, 1.9, 1.6))
+anchor('trades', (Bx, By, 1.15), (-1, 0, 0), 1.5, 1.2, view=(1.55, 2.55, 1.66), to=(Bx - .02, By, 1.10), hit=(.75, 1.9, 1.6))
 
 sx, sy = -3.44, 2.82; move(things.sewing(M), (sx, sy, 0), math.pi / 2); solid(sx - .23, sy - .47, sx + .23, sy + .47)
-print_ = mat('calico', files=denmark_art.calico(art), size=.16, rough=.9, thin=.10, res=512); cot = mat('feed cotton', 'rough_linen', .5, (1.5, 1.32, 1.02), 1, thin=.15, nscale=.5)
+print_ = mat('calico', files=denmark_art.calico(art), size=.16, rough=.9, thin=.10, res=512); cot = shade_
 def swing(p): return (sx - p[1], sy + p[0], p[2])   # from the machine's own axes to the room
 things.drape([swing(p) for p in ((-.17, .13, .813), (-.17, .06, .811), (-.17, -.02, .8105), (-.18, -.06, .809), (-.19, -.12, .777), (-.19, -.20, .770), (-.20, -.226, .745), (-.20, -.236, .62), (-.205, -.240, .47), (-.21, -.236, .36))], .32, print_, .013, 4, out=(1, 0, 0), across=(0, 1, 0))
 for i, (w_, d_, m_) in enumerate(((.24, .19, cot), (.23, .18, print_), (.24, .185, cot))): move(box((-w_ / 2, -d_ / 2, 0), (w_ / 2, d_ / 2, .020), m_, .0085), (sx - .09, sy + .325, .765 + .0205 * i), .06 * i)
@@ -287,13 +287,13 @@ tube([W('L', mu - .30, .022, mz + mh / 2 + .012), W('L', mu, .012, mz + mh / 2 +
 fx, fy = 2.78, 4.36; lathe([(0, .690), (.225, .690), (.232, .696), (.234, .706), (.228, .714), (0, .715)], tabletop, (fx, fy, 0), 48); lathe([(.05, .690), (.07, .682), (.040, .66), (.024, .62), (.030, .56), (.022, .50), (.036, .36), (.044, .28), (.030, .235), (.046, .22), (.046, .17), (.028, .155), (0, .15)], tabletop, (fx, fy, 0), 26)
 for i in range(3): a = i / 3 * math.tau + .5; u = V((math.cos(a), math.sin(a), 0)); c = V((fx, fy, 0)); tube([c + u * .03 + V((0, 0, .20)), c + u * .11 + V((0, 0, .185)), c + u * .18 + V((0, 0, .09)), c + u * .235 + V((0, 0, .016))], .0155, tabletop, 9)
 solid(fx - .22, fy - .22, fx + .22, L)
-F = dict(stem=mat('stems', color=(.10, .19, .05), rough=.6), leafy=mat('garden leaves', color=(.075, .17, .045), rough=.55, thin=.4), zinnia=mat('zinnia red', color=(.56, .055, .045), rough=.7, thin=.35), zinnia2=mat('zinnia pink', color=(.72, .20, .30), rough=.7, thin=.35), coral=mat('zinnia coral', color=(.78, .24, .10), rough=.7, thin=.35), susan=mat('susan gold', color=(.80, .43, .03), rough=.7, thin=.35), eye=mat('flower eye', color=(.075, .035, .016), rough=.95))
+F = dict(stem=(gl := mat('garden leaves', color=(.075, .17, .045), rough=.55, thin=.4)), leafy=gl, zinnia=mat('zinnia red', color=(.56, .055, .045), rough=.7, thin=.35), zinnia2=mat('zinnia pink', color=(.72, .20, .30), rough=.7, thin=.35), susan=mat('susan gold', color=(.80, .43, .03), rough=.7, thin=.35), eye=rosewood)
 scan('ceramic_vase_04', (fx - .03, fy + .02, .715), .6, .60, 2600); things.bouquet(F, (fx - .03, fy + .02, .715 + .20), 13, 3, .15, .105); pile(fx + .13, fy - .08, .715, ((.13, .18, .02, 1, .4),))
 
 # ---------- coats, an umbrella, broom and pail by the door ----------
 wool = mat('coat wool', 'poly_wool_herringbone', .4, (.36, .27, .21), 1); navy = mat('coat navy', 'poly_wool_herringbone', .4, (.13, .16, .26), 1); tan = mat('coat tan', 'rough_linen', .5, (.75, .55, .36), 1, nscale=.6)
-horn = mat('horn button', color=(.05, .032, .02), rough=.35); things.coat('R', pegs[2], 1.735, wool, 1.02, .21, 2, button=horn); things.coat('R', pegs[5], 1.735, navy, 1.08, .20, 6, button=horn); things.coat('R', pegs[0], 1.735, tan, .92, .19, 9, button=horn)
-things.umbrella(dict(silk=mat('umbrella silk', color=(.018, .018, .022), rough=.55), cane=mat('cane', color=(.30, .15, .05), rough=.4)), (3.86, -4.62, 0), (4.13, -4.70, .86))
+horn = black; things.coat('R', pegs[2], 1.735, wool, 1.02, .21, 2, button=horn); things.coat('R', pegs[5], 1.735, navy, 1.08, .20, 6, button=horn); things.coat('R', pegs[0], 1.735, tan, .92, .19, 9, button=horn)
+things.umbrella(dict(silk=black, cane=boxwood), (3.86, -4.62, 0), (4.13, -4.70, .86))
 o = scan('wooden_broom', (0, 0, 0), 0, 1, 2600)
 for q in o: q.matrix_basis = Matrix.Translation((1.02, -4.60, .004)) @ Matrix.Rotation(rad_ := math.radians(-7.5), 4, 'X') @ Matrix.Rotation(.05, 4, 'Z') @ q.matrix_basis if False else Matrix.Translation((1.06, -4.55, .004)) @ Matrix.Rotation(math.radians(7.0), 4, 'X') @ q.matrix_basis
 scan('wooden_bucket_01', (1.62, -4.56, 0), .8, .62, 2200)

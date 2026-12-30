@@ -140,7 +140,7 @@ def bouquet(M, at, n=11, seed=3, top=.17, spread=.105):
     """Zinnias and black-eyed Susans from the garden, cut short for a vase."""
     r = _r.Random(seed); o = []; at = V(at)
     for i in range(n):
-        a, q = i * 2.399 + r.uniform(-.2, .2), math.sqrt((i + .4) / n); e = at + V((math.cos(a) * q * spread, math.sin(a) * q * spread, top * (1.05 - .42 * q * q) + r.uniform(-.012, .012))); m = at + (e - at) * .5 + V((0, 0, .025)); o.append(tube([at - V((0, 0, .05)), m, e], .0016, M['stem'], 5, k=4)); nrm = ((e - at) * .8 + V((0, 0, .06 + .05 * r.random()))).normalized(); zin = i % 3 != 1; rows = ((15, .030, .25), (12, .024, .55), (8, .016, .95)) if zin else ((13, .036, .12),); col = M[('zinnia', 'coral', 'zinnia2')[i % 3]] if zin else M['susan']; v, f = [], []
+        a, q = i * 2.399 + r.uniform(-.2, .2), math.sqrt((i + .4) / n); e = at + V((math.cos(a) * q * spread, math.sin(a) * q * spread, top * (1.05 - .42 * q * q) + r.uniform(-.012, .012))); m = at + (e - at) * .5 + V((0, 0, .025)); o.append(tube([at - V((0, 0, .05)), m, e], .0016, M['stem'], 5, k=4)); nrm = ((e - at) * .8 + V((0, 0, .06 + .05 * r.random()))).normalized(); zin = i % 3 != 1; rows = ((15, .030, .25), (12, .024, .55), (8, .016, .95)) if zin else ((13, .036, .12),); col = M[('zinnia', 'susan', 'zinnia2')[i % 3]] if zin else M['susan']; v, f = [], []
         for cnt, ln, up in rows:
             for k in range(cnt):
                 b = k / cnt * math.tau + r.uniform(-.09, .09); u, t = V((math.cos(b), math.sin(b), 0)), V((-math.sin(b), math.cos(b), 0)); L_ = ln * r.uniform(.88, 1.08); s = len(v)

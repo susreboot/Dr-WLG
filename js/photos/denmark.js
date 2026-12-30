@@ -39,5 +39,15 @@ export default {
   "by": "Historic American Buildings Survey, Library of Congress",
   "license": "No known restrictions on U.S. Government images",
   "url": "https://www.loc.gov/item/sc0775/"
+ },
+ "denmarkTuskegee": {
+  "file": "assets/photos/denmarkTuskegee.jpg",
+  "kind": "then",
+  "date": "1902",
+  "caption": "History class, Tuskegee Institute, Tuskegee, Alabama.",
+  "alt": "A full classroom of young Black men and women on wooden benches at Tuskegee Institute; the lesson fills the blackboard behind them",
+  "by": "Frances Benjamin Johnston, Library of Congress",
+  "license": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/98503043/"
  }
 };
