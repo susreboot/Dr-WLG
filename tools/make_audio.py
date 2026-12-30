@@ -25,7 +25,8 @@ SR = 24000
 db = lambda x: 10 ** (x / 20)
 
 # Spelling for the ear only; captions keep the real text.
-SAY = [('Wil Lou', 'Will Lou'), ('3300', 'thirty-three hundred'), ('March 10,', 'March tenth,'), ('B-25', 'B twenty-five')]
+SAY = [('Wil Lou', 'Will Lou'), ('3300', 'thirty-three hundred'), ('March 10,', 'March tenth,'), ('B-25', 'B twenty-five'),
+       ('Oconee', 'Oh-cone-ee'), ('Tamassee', 'Tuh-massy'), ('Erskine', 'Erskin')]
 MODELS = {
     'base': ('Qwen/Qwen3-TTS-12Hz-1.7B-Base', 'config.json generation_config.json merges.txt vocab.json tokenizer_config.json preprocessor_config.json '
              'speech_tokenizer/config.json speech_tokenizer/configuration.json speech_tokenizer/preprocessor_config.json speech_tokenizer/model.safetensors model.safetensors'),
@@ -71,7 +72,7 @@ def takes(models, work, rooms, count=2, batch=3):
 
 # ---- Choosing ----------------------------------------------------------------------------------
 NUM = {'29th': 'twenty ninth', '10th': 'tenth', '1st': 'first'}
-SAME = [('lawrence', 'laurens'), ('will lou', 'wil lou'), ('erskin ', 'erskine ')]
+SAME = [('lawrence', 'laurens'), ('will lou', 'wil lou'), ('erskin ', 'erskine '), ('oh cone ee', 'oconee'), ('tuh massy', 'tamassee')]
 plain = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' ').replace('%', ' percent'))
 
 
