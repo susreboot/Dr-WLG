@@ -25,9 +25,9 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   }
 
   /* ----- pictures: decoded off the main thread, shared by address ----- */
-  let done = 0, total = 0, moved = performance.now(); const count = p => { total++; return p.finally(() => { done++; moved = performance.now(); }); };
+  let done = 0, total = 0, again = ''; /* a retry needs an address of its own: the browser and three.js both hang a second request onto one that is stuck */ const count = p => { total++; return p.finally(() => done++); };
   async function image(url, { max = 0, flip = false } = {}) {
-    const q = await fetch(url); if (!q.ok) throw Error('missing ' + url); const blob = await q.blob(), o = { imageOrientation: flip ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }; let b = await createImageBitmap(blob, o);
+    const q = await fetch(url + again); if (!q.ok) throw Error('missing ' + url); const blob = await q.blob(), o = { imageOrientation: flip ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }; let b = await createImageBitmap(blob, o);
     if (max && b.width > max) { b.close(); b = await createImageBitmap(blob, { ...o, resizeWidth: max, resizeQuality: 'high' }); } return b;
   }
   function texture(url, { srgb = false, repeat = false, mips = true, ...o } = {}) {
@@ -41,12 +41,12 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
 
   /* ----- one room ----- */
   async function build(r) {
-    const dir = BASE + r.id + '/', names = Object.entries(r.materials || {}), attempt = r.attempt = (r.attempt || 0) + 1;
-    const [model, light, flame, env, view, ...maps] = await Promise.all([
-      count(gltf.loadAsync(dir + 'room.glb')), texture(dir + 'light.webp', { mips: false, max: small ? 2048 : 0 }), r.flame ? texture(dir + 'light_flame.webp', { mips: false, max: small ? 2048 : 0 }) : null,
-      count(hdr.loadAsync(dir + 'env.hdr')).catch(() => null), r.windows?.length ? texture(dir + 'view.webp', { srgb: true, mips: false, max: small ? 2048 : 0 }) : null,
-      ...names.map(async ([, m]) => ({ d: await surface(m.d, true), n: await surface(m.n), r: await surface(m.r) }))]);
-    if (attempt !== r.attempt) return jobs.get(r); r.built = true; // a second attempt overtook this one
+    const dir = BASE + r.id + '/', names = Object.entries(r.materials || {}), attempt = r.attempt = (r.attempt || 0) + 1, sign = p => Promise.resolve(p).finally(() => { r.moved = performance.now(); }); r.moved = performance.now();
+    const [model, light, flame, env, view, ...maps] = await Promise.all([ // sign: this room is getting on
+      count(gltf.loadAsync(dir + 'room.glb' + again)), texture(dir + 'light.webp', { mips: false, max: small ? 2048 : 0 }), r.flame ? texture(dir + 'light_flame.webp', { mips: false, max: small ? 2048 : 0 }) : null,
+      count(hdr.loadAsync(dir + 'env.hdr' + again)).catch(() => null), r.windows?.length ? texture(dir + 'view.webp', { srgb: true, mips: false, max: small ? 2048 : 0 }) : null,
+      ...names.map(([, m]) => Promise.all([surface(m.d, true), surface(m.n), surface(m.r)]).then(([d, n, r]) => ({ d, n, r })))].map(sign));
+    if (r.built) { while (!r.ready && !r.failed) await new Promise(q => setTimeout(q, 200)); return; } r.built = attempt; // of two attempts the faster one builds the room
     r.textures = [light, flame, view].filter(Boolean); r.u.uLight.value = light; r.u.uFlame.value = flame || light; aim(r);
     if (env) { tame(env, r); env.mapping = THREE.EquirectangularReflectionMapping; r.env = pmrem.fromEquirectangular(env).texture; env.dispose(); }
     await wait();
@@ -123,7 +123,7 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
       const [day, fire] = grid(e, e.board ? 8 : 5, 4), own = { uLight: { value: day }, uFlame: { value: fire }, uGloss: { value: .15 } }; let m, face = new THREE.PlaneGeometry(a.w, a.h);
       if (e.then) {
         const [t, n] = await Promise.all([e.then, e.now].map(q => q && photos[q] ? texture(photos[q].file, { srgb: true, flip: true }) : null)); if (!t) return void (r.exhibits = r.exhibits.filter(q => q !== e), r.group.remove(k));
-        m = bake(new THREE.MeshStandardMaterial({ roughness: .09, envMap: r.env || null }), 'GRID', r.u, own, { flame: !!r.flame }); const mix = dissolve(m, t, n, a.w / a.h); if (n) { e.mix = mix; pictures.push(e); }
+        m = bake(new THREE.MeshStandardMaterial({ roughness: .09, envMap: r.env || null }), 'GRID', r.u, own, { flame: !!r.flame }); for (const q of [t, n]) if (q) { q.anisotropy = Math.min(small ? 8 : 16, renderer.capabilities.getMaxAnisotropy()); r.textures.push(q); } const mix = dissolve(m, t, n, a.w, a.h); if (n) { e.mix = mix; pictures.push(e); }
       } else { const b = board(a.w, a.h, small); Object.assign(k.userData, b); m = bake(new THREE.MeshStandardMaterial({ map: b.texture, roughness: 1, transparent: true, depthWrite: false, envMap: r.env || null }), 'GRID', r.u, own, { flame: !!r.flame }); movers.push({ r, update: b.update }); }
       const s = new THREE.Mesh(face, m); s.position.z = .002; s.renderOrder = 1; k.add(s); k.userData.face = s;
     }
@@ -176,12 +176,12 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
       r.wanted = false;
     });
   }
-  const load = r => { if (!jobs.has(r)) jobs.set(r, build(r).catch(e => { console.error(r.id, e); r.failed = !r.ready; })); return jobs.get(r); };
-  const stalled = () => performance.now() - moved > 8000;
+  const load = r => { if (!jobs.has(r)) { const p = build(r), n = r.attempt; jobs.set(r, p.catch(e => { console.error(r.id, e); if (n === (r.built || r.attempt)) r.failed = !r.ready; })); } return jobs.get(r); };
+  const stalled = r => performance.now() - r.moved > 8000;
   /** For a visitor who has waited long: fetch again what failed or got stuck. A load that is merely slow goes on. */
   function retry(r) {
-    if (r.ready) { if (r.asleep) wake(r); return; } if (r.built || !r.failed && !stalled()) return;
-    for (const [url, p] of cache) if (!p.good) cache.delete(url); r.failed = false; moved = performance.now(); jobs.delete(r); load(r);
+    if (r.ready) { if (r.asleep) wake(r); return; } if (r.built || !r.failed && !stalled(r)) return;
+    for (const [url, p] of cache) if (!p.good) cache.delete(url); r.failed = false; again = '?try=' + (r.attempt + 1); jobs.delete(r); load(r); again = '';
   }
   const dark = (z, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(DOOR * 2 + .1, DOORH + .1), mat); m.position.set(0, DOORH / 2, z); m.renderOrder = 3; scene.add(m); return m; }, ink = () => new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide, transparent: true });
   const veils = rooms.slice(0, -1).map(r => dark(r.z1 - WALL / 2, ink())); // between rooms, until the next one is there
