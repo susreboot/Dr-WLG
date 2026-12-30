@@ -39,5 +39,25 @@ export default {
   "by": "Photographer not recorded; from the school’s website",
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/wp-content/uploads/2019/08/willougray_photo63.jpg"
+ },
+ "campusAir": {
+  "file": "assets/photos/campusAir.jpg",
+  "kind": "then",
+  "date": "Published 1989",
+  "caption": "The campus from the air. From the school’s handbook “Wil Lou Gray Opportunity School”, 1989, page 8.",
+  "alt": "Colour photograph from the air: low buildings with red-brown roofs, curved paths, lawns and parking areas, with pine woods all round.",
+  "by": "Photographer not recorded; from the school’s handbook, South Carolina State Library",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/entities/publication/a6742468-d01d-48e6-aa19-f7bb57287eff"
+ },
+ "campusOld": {
+  "file": "assets/photos/campusOld.jpg",
+  "kind": "then",
+  "date": "1947",
+  "caption": "“1947 New Permanent Campus.” From George M. Smith, “The Opportunity Schools and The Founder Wil Lou Gray”, 2000, page 26.",
+  "alt": "Black-and-white view from the air over rows of long, low buildings among trees, with a tall chimney and open fields behind.",
+  "by": "Photographer not recorded; from George M. Smith’s history, published by the school in 2000, South Carolina State Library",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/entities/publication/692bf2f4-cdf6-4e9e-94dd-2b10045e40b0"
  }
 };

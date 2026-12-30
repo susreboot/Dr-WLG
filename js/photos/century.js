@@ -20,16 +20,6 @@ export default {
   "license": "No known restrictions on images made by the U.S. Government",
   "url": "https://www.loc.gov/item/sc0098/"
  },
- "centuryDepot": {
-  "file": "assets/photos/centuryDepot.jpg",
-  "kind": "then",
-  "date": "1979",
-  "caption": "Greyhound bus depot, Columbia. John Margolies Roadside America photograph archive.",
-  "alt": "A blue and cream streamlined bus station with a tall Greyhound sign and a curved wall of glass blocks",
-  "by": "John Margolies, Library of Congress",
-  "license": "No known restrictions on publication",
-  "url": "https://www.loc.gov/item/2017702694/"
- },
  "centuryLobby": {
   "file": "assets/photos/centuryLobby.jpg",
   "kind": "then",
@@ -39,5 +29,25 @@ export default {
   "by": "Historic American Buildings Survey, Library of Congress",
   "license": "No known restrictions on images made by the U.S. Government",
   "url": "https://www.loc.gov/item/sc0098/"
+ },
+ "centuryGray1960": {
+  "file": "assets/photos/centuryGray1960.jpg",
+  "kind": "then",
+  "date": "1960",
+  "caption": "Wil Lou Gray.",
+  "alt": "Portrait photograph of Wil Lou Gray in 1960, with white hair, dark-rimmed glasses and a lace dress",
+  "by": "Photographer not recorded; from George M. Smith, The Opportunity Schools and The Founder Wil Lou Gray, published by the school in 2000, page 1",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "http://hdl.handle.net/10827/5777"
+ },
+ "centuryPortrait": {
+  "file": "assets/photos/centuryPortrait.jpg",
+  "kind": "then",
+  "date": "1986",
+  "caption": "Artist Michael Del Priore with the State House portrait of Wil Lou Gray.",
+  "alt": "A man in a white jacket stands beside a large framed painting of Wil Lou Gray, seated with an open book, on an easel",
+  "by": "Photographer not recorded; from George M. Smith, The Opportunity Schools and The Founder Wil Lou Gray, published by the school in 2000, page 11",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "http://hdl.handle.net/10827/5777"
  }
 };
