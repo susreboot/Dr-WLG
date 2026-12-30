@@ -31,6 +31,7 @@ export default {
   "url": "https://www.loc.gov/item/2018674390/"
  },
  "nightschoolMap": {
+  "what": "Historic map",
   "file": "assets/photos/nightschoolMap.jpg",
   "kind": "then",
   "date": "1883",
@@ -41,6 +42,7 @@ export default {
   "url": "https://www.loc.gov/item/2013593124/"
  },
  "nightschoolPaper": {
+  "what": "Historic newspaper",
   "file": "assets/photos/nightschoolPaper.jpg",
   "kind": "then",
   "date": "March 31, 1915",

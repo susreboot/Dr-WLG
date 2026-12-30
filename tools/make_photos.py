@@ -46,16 +46,17 @@ def ready(im, key, size=2048):
     grey = grey or key in GREY
     if grey: y = ImageOps.autocontrast(im.convert('L'), cutoff=(.4, .25)); y = y.filter(ImageFilter.UnsharpMask(60, 16, 0)); im = ImageOps.colorize(y, (20, 17, 15), (248, 243, 232), (133, 125, 114))
     return im.filter(ImageFilter.UnsharpMask(1.3, 70 if k < 1 else 110, 2)), grey
+WHAT = {}
 src, room, out = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, {}
-if room:   # a list of {key, kind, date, caption, alt, by, license, url, crop?: [l, t, r, b], grey?: true}
+if room:   # a list of {key, kind, date, caption, alt, by, license, url, crop?: [l, t, r, b], grey?: true, what?: 'Historic map'}
     L = json.load(open(f'{ROOT}/tools/photos/{room}.json')); P = [tuple(q[k] for k in 'key kind date caption alt by license url'.split()) for q in L]
-    CROP.update({q['key']: q['crop'] for q in L if q.get('crop')}); GREY |= {q['key'] for q in L if q.get('grey')}
+    CROP.update({q['key']: q['crop'] for q in L if q.get('crop')}); WHAT = {q['key']: q['what'] for q in L if q.get('what')}; GREY |= {q['key'] for q in L if q.get('grey')}
 os.makedirs(f'{ROOT}/assets/photos', exist_ok=True)
 for key, kind, date, caption, alt, by, licence, url in P:
     f = next((f'{src}/{key}.{e}' for e in ('tif', 'jpg', 'jpeg', 'png', 'JPG', 'webp', 'img') if os.path.exists(f'{src}/{key}.{e}')), None)
     if not f: print('missing', key); continue
     im, grey = ready(Image.open(f), key); im.save(f'{ROOT}/assets/photos/{key}.jpg', quality=86, optimize=True, progressive=True); print(key, im.size, 'black and white' if grey else 'colour')
-    out[key] = dict(file=f'assets/photos/{key}.jpg', kind=kind, date=date, caption=caption, alt=alt, by=by, license=licence, url=url)
+    out[key] = dict(what=WHAT[key], **{}) if key in WHAT else {}; out[key] |= dict(file=f'assets/photos/{key}.jpg', kind=kind, date=date, caption=caption, alt=alt, by=by, license=licence, url=url)
 where = f'js/photos/{room or "first"}.js'
 open(f'{ROOT}/{where}', 'w').write('// Written by tools/make_photos.py\nexport default ' + json.dumps(out, indent=1, ensure_ascii=False) + ';\n')
 print(len(out), 'photos')

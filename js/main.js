@@ -15,7 +15,7 @@ const turn = (a, b, t) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d 
 const EYE = 1.62, body = document.body.classList;
 
 /* ---------- the exhibition as plain text: always there, 3D or not ---------- */
-function credit(k) { const p = photos[k]; return el('p', { className: 'credit' }, `${p.kind === 'now' ? 'Present-day photograph' : 'Historic photograph'}: ${p.caption} ${p.by}. ${p.license}. `, el('a', { href: p.url, textContent: 'Source', target: '_blank', rel: 'noopener' })); }
+function credit(k) { const p = photos[k]; return el('p', { className: 'credit' }, `${p.what || (p.kind === 'now' ? 'Present-day photograph' : 'Historic photograph')}: ${p.caption} ${p.by}. ${p.license}. `, el('a', { href: p.url, textContent: 'Source', target: '_blank', rel: 'noopener' })); }
 {
   const cat = $('catalogue-body');
   for (const r of plan) {
