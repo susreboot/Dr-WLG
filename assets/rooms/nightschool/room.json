@@ -248,7 +248,7 @@
     1.0
    ],
    "w": 1.02,
-   "h": 0.6802,
+   "h": 0.6798,
    "view": {
     "from": [
      2.15,
@@ -792,6 +792,16 @@
    "metal": 0.0,
    "normalScale": 0.15
   },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "small_wooden_table_01": {
    "d": "small_wooden_table_01_diff.webp",
    "r": "small_wooden_table_01_arm.webp",
@@ -959,6 +969,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 0.12298,
- "flameScale": 1.35638
+ "lightScale": 0.12355,
+ "flameScale": 1.35316
 }
