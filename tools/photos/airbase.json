@@ -17,16 +17,6 @@
   ]
  },
  {
-  "key": "airbaseNow",
-  "kind": "now",
-  "date": "2006",
-  "caption": "Columbia Metropolitan Airport on an aerial map picture.",
-  "alt": "The runways of Columbia Metropolitan Airport seen from straight above",
-  "by": "U.S. Geological Survey",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Columbia_Metropolitan_Airport_-_South_Carolina.jpg"
- },
- {
   "key": "airbaseMachines",
   "kind": "then",
   "date": "July 1943",
