@@ -85,38 +85,38 @@
    "p": [
     4.487,
     1.9,
-    1.95
+    2.15
    ],
    "n": [
     -1.0,
     0.0,
     -0.0
    ],
-   "w": 2.56,
+   "w": 2.5,
    "h": 1.44,
    "view": {
     "from": [
      1.45,
      1.62,
-     2.3
+     2.5
     ],
     "to": [
      4.5,
-     1.72,
-     1.95
+     1.78,
+     2.15
     ]
    },
    "hit": [
     0.2,
     1.44,
-    2.56
+    2.5
    ]
   },
   "week": {
    "p": [
     4.486,
-    1.72,
-    -1.62
+    1.75,
+    -1.75
    ],
    "n": [
     -1.0,
@@ -129,18 +129,179 @@
     "from": [
      1.45,
      1.62,
-     -1.32
+     -1.45
     ],
     "to": [
      4.5,
      1.7,
-     -1.62
+     -1.75
     ]
    },
    "hit": [
     0.2,
     1.34,
     2.7
+   ]
+  },
+  "shop": {
+   "p": [
+    4.49,
+    2.05,
+    0.25
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.8,
+   "h": 0.5332,
+   "view": {
+    "from": [
+     3.06,
+     2.05,
+     0.25
+    ],
+    "to": [
+     4.49,
+     2.05,
+     0.25
+    ]
+   }
+  },
+  "auto": {
+   "p": [
+    4.49,
+    1.345,
+    0.25
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.8,
+   "h": 0.533,
+   "view": {
+    "from": [
+     3.06,
+     1.345,
+     0.25
+    ],
+    "to": [
+     4.49,
+     1.345,
+     0.25
+    ]
+   }
+  },
+  "jrotc": {
+   "p": [
+    4.49,
+    1.8,
+    -3.72
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 0.98,
+   "h": 0.6527,
+   "view": {
+    "from": [
+     2.817,
+     1.8,
+     -3.72
+    ],
+    "to": [
+     4.49,
+     1.8,
+     -3.72
+    ]
+   }
+  },
+  "colleges": {
+   "p": [
+    -1.4,
+    1.74,
+    5.49
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 1.1,
+   "h": 0.6188,
+   "view": {
+    "from": [
+     -1.4,
+     1.74,
+     3.655
+    ],
+    "to": [
+     -1.4,
+     1.74,
+     5.49
+    ]
+   }
+  },
+  "front": {
+   "p": [
+    -2.7,
+    1.74,
+    5.49
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w": 0.9,
+   "h": 0.6294,
+   "view": {
+    "from": [
+     -2.7,
+     1.74,
+     3.925
+    ],
+    "to": [
+     -2.7,
+     1.74,
+     5.49
+    ]
+   }
+  },
+  "trades": {
+   "p": [
+    4.18,
+    0.55,
+    -1.75
+   ],
+   "n": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "w": 2.3,
+   "h": 0.5,
+   "view": {
+    "from": [
+     2.55,
+     1.62,
+     -1.63
+    ],
+    "to": [
+     4.22,
+     0.9,
+     -1.73
+    ]
+   },
+   "hit": [
+    0.62,
+    0.95,
+    2.36
    ]
   },
   "classroom": {
@@ -196,9 +357,33 @@
   ],
   [
    4.02,
-   -4.69,
+   -4.33,
    4.5,
-   -3.41
+   -3.09
+  ],
+  [
+   3.64,
+   -3.49,
+   4.1,
+   -3.21
+  ],
+  [
+   3.9,
+   -2.95,
+   4.5,
+   -0.55
+  ],
+  [
+   4.26,
+   -0.32,
+   4.5,
+   0.56
+  ],
+  [
+   3.3,
+   -5.3,
+   4.5,
+   -4.36
   ],
   [
    -3.611,
@@ -249,28 +434,28 @@
    1.828
   ],
   [
-   -3.509,
-   -0.707,
-   -2.789,
-   0.183
+   -3.251,
+   -0.718,
+   -2.531,
+   0.172
   ],
   [
-   -2.305,
-   -0.725,
-   -1.585,
-   0.165
+   -2.511,
+   -0.709,
+   -1.791,
+   0.181
   ],
   [
-   -0.956,
-   -0.74,
-   -0.236,
-   0.15
+   -0.739,
+   -0.718,
+   -0.019,
+   0.172
   ],
   [
-   0.265,
-   -0.724,
-   0.985,
-   0.166
+   0.0,
+   -0.733,
+   0.72,
+   0.157
   ],
   [
    -3.75,
@@ -285,10 +470,28 @@
    5.5
   ],
   [
-   -4.401,
-   -5.347,
-   -3.559,
-   -4.493
+   1.98,
+   4.78,
+   2.52,
+   5.5
+  ],
+  [
+   2.76,
+   4.98,
+   3.24,
+   5.5
+  ],
+  [
+   -3.62,
+   -5.5,
+   -3.18,
+   -4.9
+  ],
+  [
+   -4.501,
+   -5.327,
+   -3.659,
+   -4.473
   ],
   [
    -2.75,
@@ -599,6 +802,201 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
+  "black plastic": {
+   "color": [
+    0.022,
+    0.022,
+    0.024
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "camo": {
+   "d": "today-camo_d.webp",
+   "n": "today-camo_n.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "bench top": {
+   "d": "today-bench-top_d.webp",
+   "n": "today-bench-top_n.webp",
+   "r": "today-bench-top_r.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "pine": {
+   "d": "oak_veneer_01_1k_d.webp",
+   "n": "oak_veneer_01_1k_n.webp",
+   "r": "oak_veneer_01_1k_r.webp",
+   "color": [
+    1.75,
+    2.15,
+    3.0
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 0.4
+  },
+  "tan leather": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    1.5,
+    1.1,
+    0.75
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "black leather": {
+   "d": "brown_leather_1k_d.webp",
+   "n": "brown_leather_1k_n.webp",
+   "r": "brown_leather_1k_r.webp",
+   "color": [
+    0.3,
+    0.62,
+    1.5
+   ],
+   "rough": 0.75,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "beret wool": {
+   "color": [
+    0.018,
+    0.02,
+    0.03
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "gilt": {
+   "color": [
+    0.8,
+    0.58,
+    0.2
+   ],
+   "rough": 0.22,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "cast iron": {
+   "color": [
+    0.16,
+    0.15,
+    0.145
+   ],
+   "rough": 0.55,
+   "metal": 0.8,
+   "normalScale": 1.0
+  },
+  "safety lens": {
+   "color": [
+    0.93,
+    0.96,
+    0.97
+   ],
+   "rough": 0.05,
+   "metal": 0.0,
+   "normalScale": 1.0,
+   "glass": true
+  },
+  "plasterboard": {
+   "color": [
+    0.7,
+    0.68,
+    0.62
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "grey laminate": {
+   "color": [
+    0.05,
+    0.051,
+    0.056
+   ],
+   "rough": 0.42,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "clear plastic": {
+   "color": [
+    0.7,
+    0.78,
+    0.82
+   ],
+   "rough": 0.14,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "cut paper": {
+   "color": [
+    0.82,
+    0.77,
+    0.63
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "green backing": {
+   "color": [
+    0.0356,
+    0.1301,
+    0.0865
+   ],
+   "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "yellow border": {
+   "color": [
+    0.76,
+    0.5,
+    0.1
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "blue card": {
+   "color": [
+    0.16,
+    0.27,
+    0.42
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "painter tape": {
+   "color": [
+    0.055,
+    0.21,
+    0.47
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
   "flag us": {
    "d": "today-flag-us_d.webp",
    "color": [
@@ -634,25 +1032,25 @@
    "metal": 0.0,
    "normalScale": 1.0
   },
-  "mission panel": {
-   "d": "today-mission-panel_d.webp",
+  "today papers": {
+   "d": "today-today-papers_d.webp",
    "color": [
     1,
     1,
     1
    ],
-   "rough": 0.55,
+   "rough": 0.8,
    "metal": 0.0,
    "normalScale": 1.0
   },
-  "whiteboard": {
-   "d": "today-whiteboard_d.webp",
+  "today cards": {
+   "d": "today-today-cards_d.webp",
    "color": [
     1,
     1,
     1
    ],
-   "rough": 0.22,
+   "rough": 0.75,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -665,6 +1063,26 @@
     1
    ],
    "rough": 1,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "photo mount": {
+   "color": [
+    0.83,
+    0.82,
+    0.79
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "normalScale": 1.0
+  },
+  "mount core": {
+   "color": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "rough": 0.9,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -685,19 +1103,6 @@
    "d": "potted_plant_02_pot_diff.webp",
    "r": "potted_plant_02_pot_rough.webp",
    "n": "potted_plant_02_pot_nor_gl.webp",
-   "color": [
-    1,
-    1,
-    1
-   ],
-   "rough": 1.0,
-   "metal": 1.0,
-   "normalScale": 1.0
-  },
-  "potted_plant_04": {
-   "d": "potted_plant_04_diff.webp",
-   "r": "potted_plant_04_arm.webp",
-   "n": "potted_plant_04_nor_gl.webp",
    "color": [
     1,
     1,
@@ -728,6 +1133,123 @@
    "normalScale": 1.0,
    "double": true
   },
+  "watering_can_metal_01 scan": {
+   "d": "watering_can_metal_01_diff_512.webp",
+   "n": "watering_can_metal_01_nor_gl_512.webp",
+   "r": "watering_can_metal_01_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "trowel_01 scan": {
+   "d": "trowel_01_diff_512.webp",
+   "n": "trowel_01_nor_gl_512.webp",
+   "r": "trowel_01_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "garden_gloves_01 scan": {
+   "d": "garden_gloves_01_diff_512.webp",
+   "n": "garden_gloves_01_nor_gl_512.webp",
+   "r": "garden_gloves_01_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "cross_pein_hammer scan": {
+   "d": "cross_pein_hammer_diff_512.webp",
+   "n": "cross_pein_hammer_nor_gl_512.webp",
+   "r": "cross_pein_hammer_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "measuring_tape_01 scan": {
+   "d": "measuring_tape_01_diff_512.webp",
+   "n": "measuring_tape_01_nor_gl_512.webp",
+   "r": "measuring_tape_01_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "Drill_01 scan": {
+   "d": "Drill_01_diff_512.webp",
+   "n": "Drill_01_nor_gl_512.webp",
+   "r": "Drill_01_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "combination_wrench scan": {
+   "d": "combination_wrench_diff_512.webp",
+   "n": "combination_wrench_nor_gl_512.webp",
+   "r": "combination_wrench_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "ratchet_wrench scan": {
+   "d": "ratchet_wrench_diff_512.webp",
+   "n": "ratchet_wrench_nor_gl_512.webp",
+   "r": "ratchet_wrench_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "metal_toolbox scan": {
+   "d": "metal_toolbox_diff_512.webp",
+   "n": "metal_toolbox_nor_gl_512.webp",
+   "r": "metal_toolbox_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
   "SchoolChair_01": {
    "d": "SchoolChair_01_diff.webp",
    "r": "SchoolChair_01_arm.webp",
@@ -751,16 +1273,6 @@
    "metal": 0.6,
    "normalScale": 1.0
   },
-  "black plastic": {
-   "color": [
-    0.022,
-    0.022,
-    0.024
-   ],
-   "rough": 0.5,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
   "stationery_supplies": {
    "d": "stationery_supplies_diff.webp",
    "r": "stationery_supplies_arm.webp",
@@ -772,6 +1284,30 @@
    ],
    "rough": 1.0,
    "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "fire_alarm scan": {
+   "d": "fire_alarm_diff_512.webp",
+   "n": "fire_alarm_nor_gl_512.webp",
+   "r": "fire_alarm_arm_512.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normalScale": 1.0
+  },
+  "exit sign": {
+   "d": "today-exit-sign_d.webp",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
    "normalScale": 1.0
   },
   "potted_plant_01_leaves": {
@@ -802,6 +1338,6 @@
   }
  },
  "last": true,
- "lightScale": 14.07059,
+ "lightScale": 14.71527,
  "flameScale": 1
 }
