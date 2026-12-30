@@ -87,7 +87,7 @@ async function start() {
     if (Math.abs(b - a) > 1) return cut(b, to); // no marching through room after room
     if (s) { const z = s > 0 ? rooms[a].z1 : rooms[a].z0; go(0, z + s * .7); go(0, z - s * (.7 + WALL)); } go(to.pos.x, to.pos.z);
     const list = pts.map(([x, z]) => V(x, 0, z)).filter((p, i, l) => !i || p.distanceTo(l[i - 1]) > .02), curve = list.length > 2 ? new THREE.CatmullRomCurve3(list, false, 'centripetal') : new THREE.LineCurve3(list[0], list[1] || list[0].clone().setY(1e-4)), len = curve.getLength();
-    flight = { from, to, curve, t: 0, dur: calm ? .01 : clamp(1.1 + len * .42, 1.5, 9) * slow, far: s !== 0 || len > 3.2 && list.length > 2, len }; stride = 0; push = 0;
+    flight = { from, to, curve, t: 0, dur: calm ? .01 : clamp(1.1 + len * .42, 1.5, 9) * slow, far: s !== 0, len }; stride = 0; push = 0;
   }
   // Too far to walk, or the room is still on its way: close the eyes for a moment
   function cut(i, to = poseRoom(i)) { flight = null; jump = { i, to, t: 0, waited: 0 }; $('stuck').hidden = true; world.load(rooms[i]); }
@@ -139,7 +139,8 @@ async function start() {
   function open(e, { quiet } = {}) {
     if (e.room !== rooms[roomIx]) { roomIx = rooms.indexOf(e.room); sound.bed(e.room.ambience); } openEx = e; held = quiet !== true; hush(); aside(false); $('p-title').textContent = e.title; $('p-date').textContent = e.date || ''; $('p-text').replaceChildren(...e.text.map(t => el('p', { textContent: t }))); $('p-credit').replaceChildren(...[e.then, e.now].filter(k => k && photos[k]).map(credit));
     $('morph').hidden = !e.mix; if (e.mix) { e.touch = 0; e.clock = 0; e.mix.value = 0; dial.value = 0; const y = k => photos[k].date; $('m-then').textContent = y(e.then); $('m-now').textContent = y(e.now); }
-    $('p-act').replaceChildren(...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; if (e.board) $('name').value = e.typed || ''; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
+    const parts = e.room.exhibits.filter(q => q.part === (e.part || e.id)), at = parts.indexOf(e), step = (text, q) => el('button', { className: 'solid', textContent: text, onclick: () => open(q) });
+    $('p-act').replaceChildren(...(parts.length ? e.part ? [step(at < parts.length - 1 ? 'Next placard' : 'Back to the first', parts[(at + 1) % parts.length])] : [step('Read the first placard', parts[0])] : []), ...(e.action ? [el('button', { className: 'solid', textContent: e.action[0], onclick: () => e.action[1](e, sound) })] : [])); $('write').hidden = !e.board; if (e.board) $('name').value = e.typed || ''; panel.hidden = false; panel.scrollTop = 0; body.add('open'); shiftGoal = panelW() / 2; if (!quiet) { touringPause(); panel.focus({ preventScroll: true }); } fly(poseExhibit(e, true)); marks();
   }
   function close(back = true) { if (!openEx) return; openEx = null; panel.hidden = true; body.remove('open'); shiftGoal = 0; if (back) fly(poseRoom(roomIx)); marks(); }
   $('p-close').onclick = () => { close(); };
@@ -149,7 +150,7 @@ async function start() {
   const nav = $('rooms'), tabs = rooms.map((r, i) => { const b = el('button', { onclick: () => goRoom(i) }, el('i'), el('b', { textContent: r.year }), el('span', { textContent: r.short })); b.firstChild.style.background = r.swatch; nav.append(b); return b; });
   function marks() {
     tabs.forEach((b, i) => { b.setAttribute('aria-current', i === roomIx ? 'true' : 'false'); if (i === roomIx && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); });
-    $('chips').replaceChildren(...rooms[roomIx].exhibits.map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('w-name').textContent = rooms[roomIx].title;
+    $('chips').replaceChildren(...rooms[roomIx].exhibits.filter(e => !e.part).map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e || openEx?.part === e.id)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('w-name').textContent = rooms[roomIx].title; document.title = rooms[roomIx].page || rooms[roomIx].title;
   }
   function goRoom(i, slow) { i = clamp(i, 0, rooms.length - 1); const was = touring; close(false); held = false; lastShot = null; voice.pause(); sound.duck(false); arrive(i); fly(poseRoom(i), slow); loaded = -1; caption(''); if (was) narrateSoon(i); }
   $('prev').onclick = () => goRoom(roomIx - 1); $('next').onclick = () => goRoom(roomIx + 1);
@@ -176,7 +177,7 @@ async function start() {
   /* ----- pointer ----- */
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), view = $('view'); let hover = null, chalk = null;
   const cast = ev => { const b = view.getBoundingClientRect(); pt.set((ev.clientX - b.left) / b.width * 2 - 1, 1 - (ev.clientY - b.top) / b.height * 2); ray.setFromCamera(pt, camera); return ray; };
-  const found = ev => cast(ev).intersectObjects(world.pick.filter(o => { const r = o.userData.exhibit.room; return r.ready && r.group.visible && Math.abs(rooms.indexOf(r) - roomAt(me.pos.z)) < 1; }))[0];
+  const found = ev => cast(ev).intersectObjects(world.pick.filter(o => { const r = o.userData.exhibit.room; return r.ready && r.group.visible && Math.abs(rooms.indexOf(r) - roomAt(me.pos.z)) < 1; })).reduce((a, h) => !a || h.object.userData.exhibit.part && !a.object.userData.exhibit.part ? h : a, null); // a placard before the table it stands on
   const hitBoard = ev => openEx?.board ? cast(ev).intersectObject(openEx.object.userData.face)[0]?.uv : null;
   view.onpointerdown = ev => { view.setPointerCapture(ev.pointerId); const uv = hitBoard(ev); if (uv) { chalk = uv; return; } drag = { x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, moved: false }; };
   view.onpointermove = ev => {
