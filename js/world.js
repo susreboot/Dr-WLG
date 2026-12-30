@@ -25,27 +25,28 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   }
 
   /* ----- pictures: decoded off the main thread, shared by address ----- */
-  let done = 0, total = 0; const count = p => { total++; return p.finally(() => done++); };
+  let done = 0, total = 0, moved = performance.now(); const count = p => { total++; return p.finally(() => { done++; moved = performance.now(); }); };
   async function image(url, { max = 0, flip = false } = {}) {
     const q = await fetch(url); if (!q.ok) throw Error('missing ' + url); const blob = await q.blob(), o = { imageOrientation: flip ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }; let b = await createImageBitmap(blob, o);
     if (max && b.width > max) { b.close(); b = await createImageBitmap(blob, { ...o, resizeWidth: max, resizeQuality: 'high' }); } return b;
   }
   function texture(url, { srgb = false, repeat = false, mips = true, ...o } = {}) {
-    if (!cache.has(url)) cache.set(url, count(image(url, o)).then(b => {
+    if (!cache.has(url)) { const p = count(image(url, o)).then(b => {
       const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      t.generateMipmaps = mips; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = mips ? aniso : 1; t.needsUpdate = true; return t;
-    }).catch(e => { console.warn(e.message); return null; }));
+      t.generateMipmaps = mips; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = mips ? aniso : 1; t.needsUpdate = true; p.good = true; return t;
+    }).catch(e => { console.warn(e.message); return null; }); cache.set(url, p); }
     return cache.get(url);
   }
   const surface = (f, srgb) => f ? texture(SURF + f, { srgb, repeat: true, max: small ? 512 : 0 }) : null;
 
   /* ----- one room ----- */
   async function build(r) {
-    const dir = BASE + r.id + '/', names = Object.entries(r.materials || {});
+    const dir = BASE + r.id + '/', names = Object.entries(r.materials || {}), attempt = r.attempt = (r.attempt || 0) + 1;
     const [model, light, flame, env, view, ...maps] = await Promise.all([
       count(gltf.loadAsync(dir + 'room.glb')), texture(dir + 'light.webp', { mips: false, max: small ? 2048 : 0 }), r.flame ? texture(dir + 'light_flame.webp', { mips: false, max: small ? 2048 : 0 }) : null,
       count(hdr.loadAsync(dir + 'env.hdr')).catch(() => null), r.windows?.length ? texture(dir + 'view.webp', { srgb: true, mips: false, max: small ? 2048 : 0 }) : null,
       ...names.map(async ([, m]) => ({ d: await surface(m.d, true), n: await surface(m.n), r: await surface(m.r) }))]);
+    if (attempt !== r.attempt) return jobs.get(r); r.built = true; // a second attempt overtook this one
     r.textures = [light, flame, view].filter(Boolean); r.u.uLight.value = light; r.u.uFlame.value = flame || light; aim(r);
     if (env) { tame(env, r); env.mapping = THREE.EquirectangularReflectionMapping; r.env = pmrem.fromEquirectangular(env).texture; env.dispose(); }
     await wait();
@@ -170,12 +171,18 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   function doze(here) {
     const now = performance.now();
     rooms.forEach((r, i) => {
-      if (!r.all || !r.ready) return; if (Math.abs(i - here) < 2 || r.group.visible || !r.seen) r.seen = now;
+      if (!r.all || !r.ready) return; if (Math.abs(i - here) < 2 || r.group.visible || r.wanted || !r.seen) r.seen = now;
       if (r.asleep) { if (Math.abs(i - here) < 2 || r.wanted) wake(r); } else if (now - r.seen > 5000) { r.asleep = true; const used = new Set(rooms.flatMap(q => q !== r && q.all && (!q.asleep || q.waking) ? [...q.all] : [])); for (const t of r.all) if (!used.has(t)) t.dispose(); }
       r.wanted = false;
     });
   }
-  const load = r => { if (!jobs.has(r)) jobs.set(r, build(r).catch(e => { console.error(r.id, e); r.failed = true; })); return jobs.get(r); };
+  const load = r => { if (!jobs.has(r)) jobs.set(r, build(r).catch(e => { console.error(r.id, e); r.failed = !r.ready; })); return jobs.get(r); };
+  const stalled = () => performance.now() - moved > 8000;
+  /** For a visitor who has waited long: fetch again what failed or got stuck. A load that is merely slow goes on. */
+  function retry(r) {
+    if (r.ready) { if (r.asleep) wake(r); return; } if (r.built || !r.failed && !stalled()) return;
+    for (const [url, p] of cache) if (!p.good) cache.delete(url); r.failed = false; moved = performance.now(); jobs.delete(r); load(r);
+  }
   const dark = (z, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(DOOR * 2 + .1, DOORH + .1), mat); m.position.set(0, DOORH / 2, z); m.renderOrder = 3; scene.add(m); return m; }, ink = () => new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide, transparent: true });
   const veils = rooms.slice(0, -1).map(r => dark(r.z1 - WALL / 2, ink())); // between rooms, until the next one is there
   for (const [r, z, s] of rooms.length ? [[rooms[0], rooms[0].z0, 1], [rooms.at(-1), rooms.at(-1).z1, -1]] : []) if (!r.windows?.some(w => Math.abs(w.p[0]) < 1 && Math.abs(w.p[2] + r.zc - z) < .4)) dark(z + s * .12, new THREE.MeshBasicMaterial({ color: 0x060504, side: THREE.DoubleSide })); // nothing beyond the first and the last door, unless they are glazed
@@ -193,15 +200,19 @@ export async function openWorld(renderer, scene, { rooms: all, photos, small }) 
   if (glassFloor) { glassFloor.rotation.x = -Math.PI / 2; glassFloor.updateMatrixWorld(true); inv.copy(glassFloor.matrixWorld).invert(); const t = glassFloor.getRenderTarget().texture; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; mirror.map.value = t; }
 
   return {
-    rooms, pick, pictures, load: r => load(r).then(() => r.asleep ? wake(r) : null), start: first => { const n = rooms.length, order = [...rooms.keys()].sort((a, b) => (Math.abs(a - first) - Math.abs(b - first)) || b - a); return order.slice(0, Math.min(2, n)).map(i => rooms[i]); },
-    async rest(from) { while (rooms.some(r => !jobs.has(r))) { const at = from(), next = rooms.map((r, i) => [r, i > at ? i - at : (at - i) * 2 + 1]).filter(([r]) => !jobs.has(r)).sort((a, b) => a[1] - b[1])[0]; await load(next[0]); await new Promise(q => setTimeout(q, small ? 400 : 120)); } },
+    rooms, pick, pictures, retry, stalled, load: r => load(r).then(() => r.asleep ? wake(r) : null), start: first => { const n = rooms.length, order = [...rooms.keys()].sort((a, b) => (Math.abs(a - first) - Math.abs(b - first)) || b - a); return order.slice(0, Math.min(2, n)).map(i => rooms[i]); },
+    async rest(from) { while (rooms.some(r => !jobs.has(r))) { const at = from(), next = rooms.map((r, i) => [r, i > at ? i - at : (at - i) * 2 + 1]).filter(([r]) => !jobs.has(r)).sort((a, b) => a[1] - b[1])[0]; await Promise.race([load(next[0]), new Promise(q => setTimeout(q, 60000))]); /* one that hangs must not keep the others */ await new Promise(q => setTimeout(q, small ? 400 : 120)); } },
     get progress() { return total ? done / total : 0; }, setup(rt, cam) { target = rt; camera = cam; },
     cull, reflect(cam, r, on) { mirror.on.value = 0; if (!glassFloor || !on || !r.shiny) return; mirror.map.value = null; const seen = rooms.filter(q => q !== r && q.group.visible); for (const q of seen) q.group.visible = false; glassFloor.onBeforeRender(renderer, scene, cam); for (const q of seen) q.group.visible = true; mirror.map.value = glassFloor.getRenderTarget().texture; mirror.matrix.value.copy(glassFloor.material.uniforms.textureMatrix.value).multiply(inv); mirror.on.value = 1; },
     mirrorSize(w, h) { glassFloor?.getRenderTarget().setSize(w, h); },
-    update(t, dt, calm, here, beat) {
+    update(t, dt, calm, here, beat, lit) {
       for (const m of movers) if (m.r.group.visible) m.update(t, dt, calm, m.r === rooms[here] ? beat : null); for (const r of rooms) r.u.uFlick.value = r.flick;
       const u = rooms[here].exhibits.find(e => e.id === 'bell')?.object?.userData; if (u?.swing) { u.phase = (u.phase || 0) + dt * 9; u.swing = Math.max(0, u.swing - dt * .28); if (!u.swing) u.phase = 0; }
       veils.forEach((v, i) => { const open = rooms[i].ready && rooms[i + 1].ready && !rooms[i].asleep && !rooms[i + 1].asleep; if (!open) v.material.opacity = 1; else v.material.opacity = Math.max(0, v.material.opacity - dt / .9); v.visible = v.material.opacity > 0; });
+      for (const r of rooms) { // the lamp over an open photograph: it sinks before it moves to the next one
+        const l = r.u.uLamp.value, e = lit?.room === r && lit.then ? lit : null; if (e && l.w <= 0) { r.lampAt = e; l.set(e.p.x, e.p.y, e.p.z, 1e-4); r.u.uLampAt.value.set(e.n.x, e.n.z, e.size[0] / 2, e.size[1] / 2); }
+        if (l.w > 0) { r.lampUp = clamp((r.lampUp || 0) + dt * (e && e === r.lampAt ? .8 : -1.1), 0, 1); l.w = r.lampUp * r.lampUp * (3 - 2 * r.lampUp); }
+      }
       doze(here);
     },
     /** Can a visitor stand here? */

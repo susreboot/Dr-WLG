@@ -144,7 +144,7 @@ export const rooms = [
   },
   { // A classroom at the school now
     id: 'today', year: 'Today', title: 'The mission goes on', short: 'West Columbia today', len: 18, swatch: '#e9e2cf', ambient: .74, spot: .5, warm: '#fff8ee', airColor: '#fbfcff', pic: 1.02, frame: 'oak', base: .12, track: false, fine: true,
-    wall: { mat: 'block', color: '#f7f2e4' }, wain: { h: 1, mat: 'block', color: '#5f9a83' }, ink: '#1c1a19', trim: '#f2efe6', floor: { mat: 'vinyl', color: '#cfc9ba' }, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-6.6, -2.2, 2.2, 6.6].flatMap(z => [[-3, z], [3, z]]), trofferPower: .6,
+    wall: { mat: 'block', color: '#f7f2e4', text: 'The school Gray founded is still at work in West Columbia. Its students are 16 to 19 now. They live on campus, study for the GED and make a new start. The question she asked is still the school’s motto.' }, wain: { h: 1, mat: 'block', color: '#5f9a83' }, ink: '#1c1a19', trim: '#f2efe6', floor: { mat: 'vinyl', color: '#cfc9ba' }, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-6.6, -2.2, 2.2, 6.6].flatMap(z => [[-3, z], [3, z]]), trofferPower: .6,
     windows: [win('L', 5.2, 4.4, 1.15, 3.95, { view: 'pines', cols: 4, sun: 1.8, power: 2 }), win('L', -.6, 4.4, 1.15, 3.95, { view: 'pines', cols: 4, sun: 1.8, power: 2 })], stand: [0, 1.2], shots: ['mission', 'classroom', 'week', 'week', 'board', 'board'],
     things: [[P => P.bookcase(2.4, 1.2, 31), 6.47, 0, 6.6, -Q, 1, 1.3], [P => P.plant(1.1, 3), 5.9, 0, 4.6, 0, 1, .7], [P => P.plant(1, 6), -5.8, 0, -7.6, 0, 1, .7]],
     key: { from: [-5.6, 4.9, 3], to: [-1.8, .4, 1.4], fill: [2, 4.8, 3], fillTo: [-2.4, .6, 1], power: 88 },

@@ -23,7 +23,7 @@ varying vec3 vWp;
 `;
 const FRAG = `
 varying vec3 vWp;
-uniform float uFlick, uGloss, uTop; uniform vec2 uScale, uMean; uniform vec3 uMin, uMax, uProbe; uniform vec4 uSun, uWin[${LIGHTS}], uFire[${LIGHTS}];
+uniform float uFlick, uGloss, uTop; uniform vec2 uScale, uMean; uniform vec3 uLampLight, uMin, uMax, uProbe; uniform vec4 uSun, uLamp, uLampAt, uWin[${LIGHTS}], uFire[${LIGHTS}];
 #if defined( BK_LM ) || defined( BK_GRID )
   centroid varying vec2 vBk; uniform sampler2D uLight, uFlame;
 #endif
@@ -86,6 +86,11 @@ vec3 day = vec3( 0. ), fire = vec3( 0. );
   #endif
 #endif
 vec3 baked = day + fire * uFlick;
+if ( uLamp.w > 0. ) { // a gallery lamp turned up over the open photograph: full on the picture, a little on its mount and frame. uLampAt: normal x and z, half width, half height
+  vec3 d = vWp - uLamp.xyz; vec2 q = max( abs( vec2( d.x * uLampAt.y - d.z * uLampAt.x, d.y ) ) - uLampAt.zw, 0. ); float out_ = length( q );
+  float pool = ( out_ < .004 ? 1. : .5 * exp( - out_ * 7. ) ) * ( 1. - smoothstep( .12, .25, abs( d.x * uLampAt.x + d.z * uLampAt.y ) ) );
+  baked = mix( baked, uLampLight * max( 1., dot( baked, vec3( .2126, .7152, .0722 ) ) / uLampLight.y ), .88 * uLamp.w * pool );
+}
 irradiance += baked * PI;
 #ifndef BK_GLASS
 if ( uSun.w > 0. ) { // the glint of the sun. Only sunlit spots are this much brighter than the rest of the room, so the bake tells where it falls.
@@ -129,7 +134,7 @@ if ( uSun.w > 0. ) { // the glint of the sun. Only sunlit spots are this much br
 /** What all materials of one room share. */
 export function roomUniforms(r) {
   return {
-    uFlick: { value: 1 }, uTop: { value: 7 / r.exposure }, uScale: { value: new THREE.Vector2(r.lightScale || 1, r.flameScale || 1) }, uMean: { value: new THREE.Vector2(1, 0) }, uSun: { value: r.sun ? new THREE.Vector4(...new THREE.Vector3(...r.sun.dir).normalize().negate().toArray(), 1) : new THREE.Vector4() }, uGloss: { value: 1 },
+    uFlick: { value: 1 }, uTop: { value: 7 / r.exposure }, uLamp: { value: new THREE.Vector4( 0, 0, 0, 0 ) }, uLampAt: { value: new THREE.Vector4( 0, 1, 1, 1 ) }, uLampLight: { value: new THREE.Vector3( 1, .955, .88 ).multiplyScalar( .85 / r.exposure ) }, uScale: { value: new THREE.Vector2(r.lightScale || 1, r.flameScale || 1) }, uMean: { value: new THREE.Vector2(1, 0) }, uSun: { value: r.sun ? new THREE.Vector4(...new THREE.Vector3(...r.sun.dir).normalize().negate().toArray(), 1) : new THREE.Vector4() }, uGloss: { value: 1 },
     uMin: { value: new THREE.Vector3(-r.half, 0, r.z1) }, uMax: { value: new THREE.Vector3(r.half, r.top, r.z0) }, uProbe: { value: new THREE.Vector3(0, 1.5, r.zc) },
     uWin: { value: none() }, uFire: { value: none() }, uLight: { value: null }, uFlame: { value: null },
   };
@@ -174,7 +179,10 @@ export function dissolve(m, a, b, frame) {
       float hs( vec2 p ) { return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); }
       float ns( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3. - 2. * f ); return mix( mix( hs( i ), hs( i + vec2( 1, 0 ) ), f.x ), mix( hs( i + vec2( 0, 1 ) ), hs( i + vec2( 1, 1 ) ), f.x ), f.y ); }
       vec2 cover( vec2 u, float r ) { vec2 c = u - .5; if ( r > 1. ) c.x /= r; else c.y *= r; return c + .5; }
-      ` + s.fragmentShader.replace('#include <map_fragment>', `
+      ` + s.fragmentShader.replace('irradiance += baked * PI;', `
+      { // a photograph keeps its whites: the room's light, a good deal less coloured, and never so little that nobody can see it
+        float l = dot( baked, vec3( .2126, .7152, .0722 ) ) + 1e-5, least = uLampLight.y * .42; baked = mix( baked / l, uLampLight / uLampLight.y, .62 ) * ( l < least ? least * pow( l / least, .3 ) : l ); }
+      irradiance += baked * PI;`).replace('#include <map_fragment>', `
       { vec2 u = vMapUv; float g = ns( u * 5. ) * .5 + ns( u * 17. ) * .3 + ns( u * 60. ) * .2, e = distance( u, vec2( .5 ) ) * .55 + g * .5, k = smoothstep( e - .09, e + .09, mixv * 1.15 - .09 );
         vec3 c = mix( texture2D( map, cover( u, ra ) ).rgb, texture2D( pB, cover( u, rb ) ).rgb, k ); c += vec3( 1., .72, .38 ) * k * ( 1. - k ) * step( .001, mixv ) * step( mixv, .999 ); diffuseColor.rgb = c; }`);
   };
