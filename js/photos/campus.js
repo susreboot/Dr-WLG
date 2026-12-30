@@ -50,6 +50,16 @@ export default {
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://dc.statelibrary.sc.gov/entities/publication/a6742468-d01d-48e6-aa19-f7bb57287eff"
  },
+ "campusRoom": {
+  "file": "assets/photos/campusRoom.jpg",
+  "kind": "then",
+  "date": "Published 1989",
+  "caption": "“Students live and study in modern facilities.” From the school’s handbook “Wil Lou Gray Opportunity School”, 1989, page 6.",
+  "alt": "Two students sit talking on their beds in a shared dormitory room, with a desk, a lamp and a small television between them.",
+  "by": "Photographer not recorded; from the school’s handbook, South Carolina State Library",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/entities/publication/a6742468-d01d-48e6-aa19-f7bb57287eff"
+ },
  "campusOld": {
   "file": "assets/photos/campusOld.jpg",
   "kind": "then",
