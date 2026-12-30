@@ -185,14 +185,14 @@
    "h": 0.9,
    "view": {
     "from": [
-     -1.02,
+     -0.95,
      1.62,
-     -0.7
+     -0.62
     ],
     "to": [
-     -2.72,
-     0.66,
-     -2.95
+     -2.7,
+     0.52,
+     -2.9
     ]
    },
    "hit": [
@@ -234,8 +234,8 @@
   },
   "clemson": {
    "p": [
-    -1.42,
-    1.86,
+    -1.47,
+    1.8,
     -4.424
    ],
    "n": [
@@ -243,24 +243,24 @@
     0.0,
     1.0
    ],
-   "w": 0.96,
-   "h": 0.9748,
+   "w": 1.04,
+   "h": 0.5657,
    "view": {
     "from": [
-     -1.42,
-     1.86,
-     -2.7581
+     -1.47,
+     1.8,
+     -2.67
     ],
     "to": [
-     -1.42,
-     1.86,
+     -1.47,
+     1.8,
      -4.424
     ]
    }
   },
   "cora": {
    "p": [
-    -2.55,
+    -2.35,
     1.8,
     4.424
    ],
@@ -273,12 +273,12 @@
    "h": 0.78,
    "view": {
     "from": [
-     -2.55,
+     -2.35,
      1.8,
      3.021
     ],
     "to": [
-     -2.55,
+     -2.35,
      1.8,
      4.424
     ]
@@ -338,7 +338,7 @@
   },
   "health": {
    "p": [
-    -1.42,
+    -1.36,
     1.8,
     4.424
    ],
@@ -351,20 +351,20 @@
    "h": 0.5374,
    "view": {
     "from": [
-     -1.42,
+     -1.36,
      1.8,
      3.021
     ],
     "to": [
-     -1.42,
+     -1.36,
      1.8,
      4.424
     ]
    }
   },
-  "canning": {
+  "anderson": {
    "p": [
-    1.4,
+    1.38,
     1.8,
     -4.424
    ],
@@ -373,18 +373,44 @@
     0.0,
     1.0
    ],
+   "w": 0.88,
+   "h": 0.5148,
+   "view": {
+    "from": [
+     1.38,
+     1.8,
+     -2.886
+    ],
+    "to": [
+     1.38,
+     1.8,
+     -4.424
+    ]
+   }
+  },
+  "canning": {
+   "p": [
+    -3.36,
+    1.8,
+    4.424
+   ],
+   "n": [
+    0.0,
+    0.0,
+    -1.0
+   ],
    "w": 0.84,
    "h": 0.5439,
    "view": {
     "from": [
-     1.4,
+     -3.36,
      1.8,
-     -2.94
+     2.94
     ],
     "to": [
-     1.4,
+     -3.36,
      1.8,
-     -4.424
+     4.424
     ]
    }
   }
@@ -1043,20 +1069,6 @@
    "normalScale": 1.0,
    "double": true
   },
-  "turkey red": {
-   "d": "rough_linen_1k_d.webp",
-   "n": "rough_linen_1k_n.webp",
-   "r": "rough_linen_1k_r.webp",
-   "color": [
-    0.62,
-    0.1,
-    0.07
-   ],
-   "rough": 1,
-   "metal": 0.0,
-   "normalScale": 1.0,
-   "double": true
-  },
   "opal glass": {
    "color": [
     0.8,
@@ -1068,26 +1080,13 @@
    "normalScale": 1.0,
    "double": true
   },
-  "flour": {
+  "mount core": {
    "color": [
-    0.8,
-    0.77,
-    0.7
+    0.84,
+    0.82,
+    0.76
    ],
-   "rough": 0.97,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "barrel stave": {
-   "d": "raw_plank_wall_1k_d.webp",
-   "n": "raw_plank_wall_1k_n.webp",
-   "r": "raw_plank_wall_1k_r.webp",
-   "color": [
-    0.92,
-    0.72,
-    0.5
-   ],
-   "rough": 1,
+   "rough": 0.9,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -1127,16 +1126,6 @@
    "rough": 0.9,
    "metal": 0.0,
    "normalScale": 0.4
-  },
-  "bone": {
-   "color": [
-    0.66,
-    0.58,
-    0.42
-   ],
-   "rough": 0.35,
-   "metal": 0.0,
-   "normalScale": 1.0
   },
   "zinc": {
    "color": [
@@ -1178,17 +1167,6 @@
     0.07
    ],
    "rough": 0.4,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
-  "berries": {
-   "d": "tamassee-peaches_d.webp",
-   "color": [
-    0.1,
-    0.02,
-    0.06
-   ],
-   "rough": 0.35,
    "metal": 0.0,
    "normalScale": 1.0
   },
@@ -1240,16 +1218,6 @@
    ],
    "rough": 1.0,
    "metal": 1.0,
-   "normalScale": 1.0
-  },
-  "mount core": {
-   "color": [
-    0.84,
-    0.82,
-    0.76
-   ],
-   "rough": 0.9,
-   "metal": 0.0,
    "normalScale": 1.0
   },
   "slate": {
@@ -1347,16 +1315,6 @@
    "metal": 1.0,
    "normalScale": 1.0
   },
-  "water": {
-   "color": [
-    0.045,
-    0.05,
-    0.045
-   ],
-   "rough": 0.03,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
   "round_wooden_table_02": {
    "d": "round_wooden_table_02_diff.webp",
    "r": "round_wooden_table_02_arm.webp",
@@ -1448,16 +1406,6 @@
    "metal": 1.0,
    "normalScale": 1.0
   },
-  "lye soap": {
-   "color": [
-    0.52,
-    0.42,
-    0.24
-   ],
-   "rough": 0.6,
-   "metal": 0.0,
-   "normalScale": 1.0
-  },
   "mirror": {
    "color": [
     0.8,
@@ -1466,19 +1414,6 @@
    ],
    "rough": 0.05,
    "metal": 1,
-   "normalScale": 1.0
-  },
-  "fibre case": {
-   "d": "brown_leather_1k_d.webp",
-   "n": "brown_leather_1k_n.webp",
-   "r": "brown_leather_1k_r.webp",
-   "color": [
-    0.8,
-    0.62,
-    0.4
-   ],
-   "rough": 0.95,
-   "metal": 0.0,
    "normalScale": 1.0
   },
   "dark leather": {
@@ -1508,6 +1443,6 @@
    "normalScale": 1.0
   }
  },
- "lightScale": 7.00619,
- "flameScale": 1.47581
+ "lightScale": 6.99829,
+ "flameScale": 1.45682
 }

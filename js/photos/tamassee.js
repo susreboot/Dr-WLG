@@ -39,5 +39,35 @@ export default {
   "by": "Wittemann Collection (Albertype Company), Library of Congress",
   "license": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/2025168889/"
+ },
+ "tamasseeAnderson": {
+  "file": "assets/photos/tamasseeAnderson.jpg",
+  "kind": "then",
+  "date": "1926",
+  "caption": "“1926 Anderson Opportunity School.”",
+  "alt": "Several rows of women in light summer dresses, and a man in glasses among them, pose under tall trees on a college lawn.",
+  "by": "Photographer not recorded; from George M. Smith, The Opportunity Schools and The Founder Wil Lou Gray, published by the school in 2000, South Carolina State Library",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/778ceb39-7eee-4669-a75c-890272253403/content"
+ },
+ "tamasseeClemson": {
+  "file": "assets/photos/tamasseeClemson.jpg",
+  "kind": "then",
+  "date": "1931",
+  "caption": "“1931 Clemson Opportunity School, First Co-Educational Class.”",
+  "alt": "Archival photograph of a crowd of men and women on the steps of a columned brick building at the first coeducational Opportunity School session at Clemson College in 1931.",
+  "by": "Photographer not recorded; from George M. Smith, The Opportunity Schools and The Founder Wil Lou Gray, published by the school in 2000, South Carolina State Library",
+  "license": "© Wil Lou Gray Opportunity School. Used with permission",
+  "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/778ceb39-7eee-4669-a75c-890272253403/content"
+ },
+ "tamasseeClemsonNow": {
+  "file": "assets/photos/tamasseeClemsonNow.jpg",
+  "kind": "now",
+  "date": "2017",
+  "caption": "Tillman Hall, Clemson University.",
+  "alt": "The brick clock tower of Tillman Hall among trees, with the flags of the United States and South Carolina",
+  "by": "Carol M. Highsmith. Photographs in the Carol M. Highsmith Archive, Library of Congress",
+  "license": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2017880058/"
  }
 };
