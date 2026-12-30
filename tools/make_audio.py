@@ -53,7 +53,7 @@ def spoken(line):
 
 
 # ---- Takes -------------------------------------------------------------------------------------
-def takes(models, work, rooms, count=2, batch=3):
+def takes(models, work, rooms, count=2, batch=2):
     import soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
     tts = Qwen3TTSModel.from_pretrained(fetch(models, 'base'), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
@@ -115,10 +115,11 @@ def pick(models, work, rooms):
                 move = float((12 * np.log2(pitch / np.median(pitch))).std())
                 with torch.no_grad(): quality = float(judge(torch.from_numpy((x * 32767).astype('int16'))[None]))
                 like = float(face(x) @ anchor)
+                glued = run_on(librosa.load(path, sr=SR)[0], line, words)
                 pace = len(spoken(line).split()) / len(x) * 16000 * 60
                 aim, spread = (135, 3.5) if line.get('calm') else (160, 5.5)
-                score = quality + 2 * like - .6 * wrong - .014 * abs(pace - aim) - .28 * abs(move - spread)
-                take = dict(take=path, score=round(score, 2), wrong=wrong, quality=round(quality, 2), like=round(like, 2), move=round(move, 1), pitch=round(float(np.median(pitch))), pace=round(pace), words=words)
+                score = quality + 2 * like - .6 * wrong - .014 * abs(pace - aim) - .28 * abs(move - spread) - .7 * glued
+                take = dict(take=path, score=round(score, 2), wrong=wrong, glued=glued, quality=round(quality, 2), like=round(like, 2), move=round(move, 1), pitch=round(float(np.median(pitch))), pace=round(pace), words=words)
                 if wrong: take['heard'] = ' '.join(w[0] for w in words)
                 if not best or score > best['score']: best = take
             chosen.append(best)
@@ -139,20 +140,30 @@ def quiet_runs(x):
     return runs
 
 
+def when(words, line, upto):
+    """The second at which the first `upto` letters of the line have been spoken: same word, about the same place."""
+    text, heard = line['text'], [plain(w[0]).replace(' ', '') for w in words]
+    share, last = len(text[:upto].split()) / len(text.split()), plain(text[:upto]).split()[-1]
+    near = [k for k, w in enumerate(heard) if w == last] or range(len(heard))
+    return words[min(near, key=lambda k: abs((k + 1) / len(heard) - share))][2]
+
+
+def run_on(x, line, words):
+    """How many sentence ends the voice ran over without a break."""
+    ends = [m.end() for m in re.finditer(r'\w[.?!](?= )', line['text'])]
+    breaks = [sum(b) / 2 / SR for b in quiet_runs(x)]
+    return sum(not any(abs(b - when(words, line, e)) < .45 for b in breaks) for e in ends)
+
+
 def paced(x, line, words):
     """Trim the ends and set the pauses between sentences."""
     loud = np.flatnonzero(np.abs(x) > db(-42) * np.abs(x).max())
     x[max(0, loud[-1] + SR // 8):] = 0
     x = x[:loud[-1] + SR // 7].copy()
-    ask = {}
-    heard, text = [plain(w[0]).replace(' ', '') for w in words], line['text']
-    for phrase, secs in line.get('beats', {}).items():  # find the asked-for place by its share of the words
+    ask, text = {}, line['text']
+    for phrase, secs in line.get('beats', {}).items():
         if phrase not in text: raise SystemExit(f'Not in the line: {phrase}')
-        share = len(text[:text.index(phrase) + len(phrase)].split()) / len(text.split())
-        last = plain(phrase).split()[-1]
-        near = [k for k, w in enumerate(heard) if w == last] or range(len(heard))
-        k = min(near, key=lambda k: abs((k + 1) / len(heard) - share))
-        ask[words[k][2]] = secs
+        ask[when(words, line, text.index(phrase) + len(phrase))] = secs
     for k, (word, _, end) in enumerate(words[:-1]):     # a breath after every sentence, not all alike
         if word[-1] in '.?!' and end not in ask and plain(word) not in ('dr', 'ms', 'mr'): ask[end] = (.42, .5, .45, .54)[k % 4]
     runs, out, at = quiet_runs(x), [], 0
