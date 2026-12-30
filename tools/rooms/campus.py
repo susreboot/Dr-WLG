@@ -160,11 +160,9 @@ rimmed('B', -4.12, -1.22, .98, 2.72, alu, ALU, board, True); box((-4.0, L - .085
 anchor('who', (-2.67, L - .013, 1.85), (0, -1, 0), 2.9, 1.74, view=(-1.38, 2.30, 1.66), to=(-2.62, L, 1.82), hit=(2.95, 1.8, .2))
 for i, x in enumerate((-3.6, -2.2, -1.75)): o = tube([(x, L - .055, .966), (x + .035, L - .052, .966), (x + .07, L - .050, .966)], .0055, enamel, 8)
 move([box((-.065, -.025, 0), (.065, .025, .022), forest, .003), box((-.065, -.025, .022), (.065, .025, .036), oak, .003)], (-2.9, L - .05, .957), .1)
-rimmed('B', 1.35, 3.95, 1.12, 2.36, oak, [(0, 0), (0, .02), (.006, .026), (.038, .024), (.045, .016), (.045, 0)], corkm)
+framed('air', 'campusAir', 'B', 2.09, 1.74, blackwood, mount, w=1.72, border=.085, profile=SLIM); framed('old', 'campusOld', 'B', 3.58, 1.74, blackwood, mount, w=.70, border=.075, profile=SLIM)
 def pin(c): lathe([(0, 0), (.0055, 0), (.0055, .004), (.003, .006), (.004, .010), (0, .011)], pins[R.randrange(3)], (0, 0, 0), 8).matrix_basis = Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, 'X')
 pins = [mat('extinguisher red', color=(.48, .025, .02), rough=.22), stripe, vinylseat]
-for key, x, z, ww, hh, t in (('typed', 2.65, 1.75, .46, .60, .008), ('meals', 1.72, 1.90, .29, .377, -.02), ('classes', 2.11, 1.72, .27, .351, .02), ('trades', 3.19, 1.80, .29, .377, .015), ('night', 3.61, 1.88, .27, .351, -.03), ('sport', 1.74, 1.42, .22, .286, .03)):
-    p = printed(S, key, (x, L - .014, z), (0, -1, 0), ww, hh, t, .004, .03, 5); p['fine'] = .2; pin((x, L - .015, z + hh / 2 - .018))
 clock((0, L - .002, 2.845), (0, -1, 0), alu, S, 'dial', .150, 9, 24, gb); things.exit_sign(0, L, 2.405, enamel, None, S, 'exit'); things.bell((.62, L, 2.84), (0, -1, 0), mat('extinguisher red', color=(.48, .025, .02), rough=.22), alu); things.speaker((1.35, L, 2.78), (0, -1, 0), oak, mat('grille cloth', 'hessian_230', .16, (.62, .52, .38), 1))
 # raised aluminium letters above the lockers
 def letters(text, side, u, z, size, material, depth=.018, off=.012):
@@ -230,6 +228,7 @@ for o in bpy.data.objects:
     if o not in stay: o.matrix_basis = Matrix.Translation((0, 0, sh_)) @ o.matrix_basis
 rimmed('F', -3.98, -3.26, 1.42, 2.06, oak, [(0, 0), (0, .02), (.006, .026), (.030, .024), (.036, .016), (.036, 0)], corkm)
 for key, x, z, ww, t_ in (('bring', -3.78, 1.76, .27, -.02), ('meals', -3.46, 1.72, .25, .03)): q = printed(S, key, (x, -L + .014, z), (0, 1, 0), ww, ww * 1.3, t_, .004, .03, 5); q['fine'] = .2; lathe([(0, 0), (.0055, 0), (.0055, .004), (.003, .006), (.004, .010), (0, .011)], pins[int(x * 10) % 3], (0, 0, 0), 8).matrix_basis = Matrix.Translation((x, -L + .015, z + ww * .65 - .018)) @ Matrix.Rotation(-math.pi / 2, 4, 'X')
+framed('room', 'campusRoom', 'F', -2.36, 1.80, blackwood, mount, w=.62, border=.06, profile=SLIM)
 anchor('dorm', (-2.95, -3.9, .7), (.45, .9, 0), 2.4, 1.3, view=(-1.38, -2.12, 1.58), to=(-3.02, -4.32, .74), hit=(2.3, 1.3, 2.2))
 # mop bucket, broom and a warning sign in the corner by the office door
 things.mop_bucket(4.02, -4.50, {'yellow': mat('bucket yellow', color=(.62, .37, .03), rough=.38), 'steel': alu, 'rubber': dark, 'cotton': mat('mop cotton', color=(.50, .47, .40), rough=1), 'ash': oak, 'water': mat('model window', color=(.03, .04, .045), rough=.15)}, math.radians(62)); solid(3.72, -5, 4.5, -4.22)
@@ -276,7 +275,7 @@ anchor('map', (tx, ty, TH + .08), (1, 0, 0), LY, LX, view=(-.55, -.42, 1.90), to
 for o in bpy.data.objects:   # long plain pieces need fewer points of light
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = .3 if 'chair' in o.name else {'aluminium': .45, 'white enamel': .6, 'door paint': .4, 'locker enamel': .30, 'basswood': .35, 'convector enamel': .35, 'dark rubber': .5, 'oak': .22, 'grille shadow': .7, 'stainless': .4, 'modern_arm_chair_01_pillow_8a6': .3}.get(o.data.materials[0].name, .16)
 room['stand'] = {'p': [.35, 3.9], 'yaw': 0}
-V0 = {'dorm': ((-1.38, -2.12, 1.58), (-3.02, -4.32, .74), 62), 'hands': ((.98, .34, 1.72), (2.05, .50, .84), 62), 'site': ((3.0, -4.17, 1.62), (4.5, -4.17, 1.62), 62), 'close': ((-.98, -.2, 1.22), (-1.75, .1, .86), 50), 'west': ((-1.4, -1.65, 1.35), (-2.0, -.6, .88), 55), 'cork': ((2.6, 2.9, 1.6), (2.65, 5, 1.7), 55), 'right': ((.5, -1.0, 1.6), (4.4, -2.9, 1.2), 75), 'enter': ((.45, -4.6, 1.62), (-.75, 1, 1.28), 75), 'map': ((-.55, -.42, 1.90), (-2.10, .50, .80), 64), 'who': ((-2.55, 2.0, 1.66), (-2.67, 5, 1.82), 62), 'lockers': ((-.2, .6, 1.6), (4.5, 1.9, 1.3), 75), 'back': ((.6, 4.4, 1.62), (-.6, -4, 1.3), 75), 'building': ((1.5, -1.6, 1.62), (4.5, -2.1, 1.3), 68), 'open': ((2.3, 1.2, 1.55), (4.4, 3.0, 1.1), 50), 'model': ((-1.02, .1, 1.35), (-2.3, .35, .85), 45)}
+V0 = {'dorm': ((-1.38, -2.12, 1.58), (-3.02, -4.32, .74), 62), 'hands': ((.98, .34, 1.72), (2.05, .50, .84), 62), 'site': ((3.0, -4.17, 1.62), (4.5, -4.17, 1.62), 62), 'close': ((-.98, -.2, 1.22), (-1.75, .1, .86), 50), 'west': ((-1.4, -1.65, 1.35), (-2.0, -.6, .88), 55), 'cork': ((2.5, 2.2, 1.6), (2.6, 5, 1.6), 62), 'right': ((.5, -1.0, 1.6), (4.4, -2.9, 1.2), 75), 'enter': ((.45, -4.6, 1.62), (-.75, 1, 1.28), 75), 'map': ((-.55, -.42, 1.90), (-2.10, .50, .80), 64), 'who': ((-2.55, 2.0, 1.66), (-2.67, 5, 1.82), 62), 'lockers': ((-.2, .6, 1.6), (4.5, 1.9, 1.3), 75), 'back': ((.6, 4.4, 1.62), (-.6, -4, 1.3), 75), 'building': ((1.5, -1.6, 1.62), (4.5, -2.1, 1.3), 68), 'open': ((2.3, 1.2, 1.55), (4.4, 3.0, 1.1), 50), 'model': ((-1.02, .1, 1.35), (-2.3, .35, .85), 45)}
 V0.update(boots=((3.1, 3.12, 1.35), (4.4, 3.22, .7), 50), parade=((1.42, -3.6, 1.62), (1.42, -5, 1.5), 62), doors=((3.25, 1.75, 1.45), (3.95, 1.75, 1.2), 62))
 if sys.argv[1:2] == ['count']:   # how many triangles the browser will get, by material
     kit._tidy(); n = {}; [kit._split_long(o, o.get('fine', .14) if o.get('bake') == 'vx' else 1e9) for o in bpy.data.objects if o.type == 'MESH' and o.get('bake') != 'helper']
