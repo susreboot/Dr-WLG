@@ -59,7 +59,7 @@ def card(a, b, bg, i):   # words from js/content.js
         y += .06 * k
         for l in wrap(d, b, font('sans', .105 * k), w - .18 * k): d.text((.10 * k, y), l, font=font('sans', .105 * k), fill=C('#3a3632')); y += .135 * k
     return go
-CARDS = [('14 weeks', 'on campus, each session', '#fbf6e8'), ('GED', 'the goal for the classroom', '#f4d98a'), ('Army JROTC', 'uniforms and leadership', '#d7e6df'), ('Building and automotive', 'hands-on trades', '#fbf6e8'), ('Forklift and OSHA 10', 'safety courses', '#f0c9b8'), ('Next step', 'technical college links', '#d9e2f0')]
+CARDS = [('14 weeks', 'on campus, each session', '#fbf6e8'), ('GED', 'the goal for the classroom', '#f4d98a'), ('Army JROTC', 'uniforms and leadership', '#d7e6df'), ('Building and automotive', 'hands-on trades', '#fbf6e8'), ('Personal skills', 'part of life on campus', '#f0c9b8'), ('Next step', 'technical college links', '#d9e2f0')]
 for i, (a, b, c) in enumerate(CARDS): S.add(f'card{i}', 480, 356, card(a, b, c, i))
 def poster_order(d, w, h, im):
     im.paste(C('#f6f1e2'), (0, 0, w, h)); d.rectangle((0, 0, w, h * .16), fill=C('#2f5a4c')); d.text((w / 2, h * .082), 'Order of operations', font=font('besley', h * .062), fill=C('#fbf6e8'), anchor='mm')
@@ -83,7 +83,7 @@ def flyer(head, bg, ink, seed=1, big=.10):
             while x < end: q = g.uniform(.02, .10) * w; d.rounded_rectangle((x, y, min(x + q, end), y + h * .012), 2, fill=k); x += q + w * .016
             y += h * .046; i += 1
     return go
-FLY = [('Garden', '#cfe3c4', '#1f4a2c'), ('Army JROTC', '#f0c9b8', '#4a1f17'), ('Forklift safety', '#f4d98a', '#3c2a08'), ('GED', '#fbf8ee', '#1c1a19'), ('Building construction', '#d9e2f0', '#1d2c44'), ('Automotive', '#f6f2e6', '#7a2a1e')]
+FLY = [('Garden', '#cfe3c4', '#1f4a2c'), ('Army JROTC', '#f0c9b8', '#4a1f17'), ('Leadership', '#f4d98a', '#3c2a08'), ('GED', '#fbf8ee', '#1c1a19'), ('Building construction', '#d9e2f0', '#1d2c44'), ('Automotive', '#f6f2e6', '#7a2a1e')]
 for i, (a, b, c) in enumerate(FLY): S.add(a + '!', 250, 325, flyer(a, b, c, i))
 def worksheet(d, w, h, im):
     im.paste((250, 249, 245), (0, 0, w, h)); f = font('sans', h * .030)
@@ -314,7 +314,7 @@ B(navy, 3, .47, -.30, 1.2, -13, 1); B(olive, 6, -.46, -.12, -1.9, -9, 2, .95); B
 
 # ---------- entry wall ----------
 rimmed('F', 1.25, 3.35, 1.12, 2.30, oak, WOOD, corkm)
-for k, x, z, t in (('Garden!', 1.55, 1.98, .03), ('GED!', 1.92, 1.86, -.02), ('Army JROTC!', 2.32, 1.99, .015), ('Automotive!', 2.72, 1.90, -.035), ('Building construction!', 1.68, 1.48, -.02), ('Forklift safety!', 2.12, 1.42, .03), ('Garden!', 2.98, 1.50, .02), ('GED!', 2.55, 1.46, -.01)): p = printed(S, k, (x, -L + .014, z), (0, 1, 0), .25, .325, t, .004, .03, 5); p['fine'] = .2; pin((x, -L + .016, z + .145), (0, 1, 0))
+for k, x, z, t in (('Garden!', 1.55, 1.98, .03), ('GED!', 1.92, 1.86, -.02), ('Army JROTC!', 2.32, 1.99, .015), ('Automotive!', 2.72, 1.90, -.035), ('Building construction!', 1.68, 1.48, -.02), ('Leadership!', 2.12, 1.42, .03), ('Garden!', 2.98, 1.50, .02), ('GED!', 2.55, 1.46, -.01)): p = printed(S, k, (x, -L + .014, z), (0, 1, 0), .25, .325, t, .004, .03, 5); p['fine'] = .2; pin((x, -L + .016, z + .145), (0, 1, 0))
 poster('paragraph', 'F', -3.55, 1.80, .60, .827, .01)
 box((-2.75, -L, 1.50), (-1.05, -L + .02, 1.60), oak, .004, 0)
 for i in range(6): x = -2.60 + i * .28; tube([(x, -L + .02, 1.555), (x, -L + .06, 1.545), (x, -L + .075, 1.575)], .0055, chrome, 6); tube([(x, -L + .02, 1.525), (x, -L + .045, 1.515), (x, -L + .055, 1.532)], .0055, chrome, 6)
