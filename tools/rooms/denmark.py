@@ -205,7 +205,7 @@ pile(pcx + .52, L - .20, 1.295, ((.19, .25, .024, 1, .2), (.18, .24, .020, 0, .0
 def stool(x, y):
     lathe([(0, .50), (.15, .50), (.168, .508), (.172, .525), (.165, .54), (.10, .547), (0, .545)], ebony, (x, y, 0), 44); lathe([(0, .30), (.03, .30), (.04, .32), (.024, .34), (.020, .50), (0, .50)], ebony, (x, y, 0), 20); lathe([(0, .25), (.055, .25), (.065, .27), (.055, .30), (0, .31)], ebony, (x, y, 0), 28)
     for i in range(4): a = i * math.pi / 2 + .5; c = V((math.cos(a), math.sin(a), 0)); p, q = V((x, y, .285)) + c * .04, V((x, y, 0)) + c * .20; d = q - p; lathe([(0, 0), (.014, 0), (.018, .03), (.012, .05), (.020, .11), (.022, .16), (.013, .20), (.018, .22), (.012, .25), (.014, d.length - .02), (.018, d.length), (0, d.length)], ebony, (0, 0, 0), 16).matrix_basis = Matrix.Translation(p) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
-stool(pcx + .08, L - 1.02); solid(pcx - .15, L - 1.25, pcx + .3, L - .8)
+stool(pcx + .08, L - .81); solid(pcx - .15, L - .99, pcx + .3, L - .6)   # pushed in, so that one can step up to the wall
 
 # ---------- the wall by the entry: books, clock, hats on pegs; a plant on a sill ----------
 def bookcase(cx, w=1.5, h=1.55, d=.30, n=4):
@@ -235,7 +235,7 @@ def hat(u, m, tilt):
     for q in o: q.matrix_basis = Matrix.Translation(W('R', u, .058, 1.70)) @ Matrix.Rotation(-math.pi / 2 - tilt, 4, 'Y') @ Matrix.Scale(1.12, 4, (0, 1, 0)) @ q.matrix_basis
 hat(pegs[1], fel, .22); hat(pegs[4], mat('straw', 'hessian_230', .25, (1.25, 1.0, .62), 1), .18)
 scan('potted_plant_01', (-H - .06, 2.52, z0 + .002), .4, .42, 3500)
-framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'wright', 'B', 0, 3.2, ebony, leafm, h=.7)
+framed('voorhees', 'voorheesThen', 'R', 1.25, 1.90, ebony, leafm, w=1.55, border=.09); framed('wright', 'wright', 'B', pcx, 1.99, ebony, leafm, h=.92, border=.07)   # the founder's place: over the piano, facing the room
 
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'dark trim': .28, 'radiator paint': .26, 'ebony': .22, 'table oak': .20, 'painted_wooden_chair_02': .34, 'book cloth': .2, 'book cloth red': .2, 'book cloth green': .2, 'book cloth blue': .2}.get(o.data.materials[0].name, .14)

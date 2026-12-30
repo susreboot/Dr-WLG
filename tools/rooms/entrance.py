@@ -137,6 +137,8 @@ for s in 'BF':
     for x in (-1.27, 1.27): pilaster(s, x)
 for s in 'LRBF':
     for y in (-3.76, 3.76): pilaster(s, y, .30)
+for x in (-1, 1):   # the slot between the two corner pilasters
+    for y in (-1, 1): box((min(x * 3.90, x * H), min(y * 3.90, y * L), .17), (max(x * 3.90, x * H), max(y * 3.90, y * L), 3.36), cream, 0, 2)
 E0 = 3.36; ent = [(0, 0), (.088, 0), (.088, .05), (.096, .054), (.096, .115), (.104, .12), (.112, .135), (.090, .142), (.086, .15), (.086, .335), (.096, .345), (.104, .36), (.104, .43), (.135, .44), (.150, .455), (.168, .462), (.190, .465), (.190, .52), (.200, .53), (.222, .56), (.238, .585), (.240, .60), (0, .60)]
 trim(ent, cream, E0, doors=False)
 def dentils(z0, z1, d0, d1, pitch=.105, w=.062):
@@ -232,10 +234,30 @@ for s in (-1, 1): sconce('B', s * 1.27, 2.02)
 
 # ---------- the portrait, with its picture light ----------
 WIDE = [(0, 0), (0, .014), (.008, .020), (.014, .018), (.022, .022), (.034, .020), (.050, .034), (.066, .052), (.080, .060), (.094, .058), (.104, .046), (.112, .028), (.116, .012), (.116, 0)]
+def picture_light(side, u, z, w, watts):
+    """A brass trough on two arms over a frame whose top edge is at z."""
+    for s in (-1, 1): tube([W(side, u + s * w * .27, .03, z), W(side, u + s * w * .27, .10, z + .07), W(side, u + s * w * .27, .20, z + .05)], .006, brass, 8)
+    tube([W(side, u - w / 2, .215, z + .035), W(side, u + w / 2, .215, z + .035)], .026, brass, 14); a = panel_light(W(side, u, .215, z + .004), w - .04, .03, watts, (1, .78, .50))
+    if side in 'LR': a.rotation_euler = (0, 0, math.pi / 2)
+def plate(side, u, z, d, w=.17, h=.034): slabw(side, u - w / 2, u + w / 2, d - .004, d + .0025, z - h / 2, z + h / 2, brass, .001)
 px, pz = 2.53, 1.98; framed('portrait', 'grayLate', 'B', px, pz, gilt, gilt, w=1.42, border=.012, profile=WIDE); ph = 1.42 / aspect('grayLate') / 2; tz = pz + ph + .12
-for s in (-1, 1): tube([W('B', px + s * .16, .03, tz), W('B', px + s * .16, .10, tz + .07), W('B', px + s * .16, .20, tz + .05)], .006, brass, 8)
-o = tube([W('B', px - .30, .215, tz + .035), W('B', px + .30, .215, tz + .035)], .026, brass, 14)
-panel_light(W('B', px, .215, tz + .004), .56, .03, 5, (1, .78, .50))
+picture_light('B', px, tz, .60, 5)
+# ---------- the photographs: a class, two pupils writing their names, and the young Gray across the corner from the painting ----------
+card = mat('photograph mount', color=(.70, .655, .55), rough=.95); aged = mat('old gilt', color=(.40, .27, .12), rough=.46, metal=1.0)
+OGEE = [(0, 0), (0, .017), (.006, .023), (.016, .022), (.022, .030), (.040, .046), (.056, .052), (.070, .046), (.078, .034), (.080, .014), (.080, 0)]
+FLAT = [(0, 0), (0, .018), (.004, .022), (.010, .023), (.013, .030), (.052, .034), (.058, .031), (.062, .024), (.062, 0)]
+SLIP = [(0, .017), (.003, .0235), (.009, .025), (.013, .0235)]   # a thin gilt line inside an oak frame
+def hung(id_, key, side, u, z, m, b, profile, slip=True, **size):
+    if not framed(id_, key, side, u, z, m, card, border=b, profile=profile, **size): return None
+    q = aspect(key); h = size.get('h') or size['w'] / q; w = h * q; e = profile[-1][0]
+    if slip: moulding(side, u - w / 2 - b, u + w / 2 + b, z - h / 2 - b, z + h / 2 + b, [(x - .001, d) for x, d in SLIP], aged, outside=True)
+    return z + h / 2 + b + e, z - h / 2 - b - e / 2
+top = hung('lesson', 'lesson', 'B', -2.53, 2.12, oak, .085, OGEE, w=1.34)
+if top: picture_light('B', -2.53, top[0] + .004, .60, 5)
+top = hung('names', 'names', 'R', 0, 2.10, oak, .075, FLAT, w=.94)
+if top: plate('R', 0, top[1], .034); picture_light('R', 0, top[0] + .004, .48, 4)
+top = hung('young', 'gray1903', 'R', bay, 2.12, aged, .075, OGEE, slip=False, h=.92)
+if top: picture_light('R', bay, top[0] + .004, .44, 4)
 def bx(c, lo, hi, m, b=.004, **k): return box([c[i] + lo[i] for i in range(3)], [c[i] + hi[i] for i in range(3)], m, b, **k)
 
 # ---------- the bell ----------
@@ -292,7 +314,7 @@ for y in (-bay, 0, bay): radiator('L', y)
 def palm(x, y, z0, k=1.0, n=13):
     v, f, uv = [], [], []
     for i in range(n):
-        az = i * 2.399 + R.uniform(-.2, .2); q = (i + .5) / n; lean = .10 + .62 * q; ln = k * R.uniform(1.55, 1.95) * (1 - .18 * q); out = V((math.cos(az), math.sin(az), 0)); dr = .30 + .55 * q
+        az = i * 2.399 + R.uniform(-.2, .2); q = (i + .5) / n; lean = .10 + .62 * q; ln = k * R.uniform(1.55, 1.95) * (1 - .18 * q); out = V((math.cos(az), math.sin(az), 0)); dr = .30 + .55 * q; out = V((out.x * (.46 if out.x < 0 else .74), out.y * .86, 0))   # it stands against a wall
         P = lambda t: V((x, y, z0)) + out * (.05 + ln * (math.sin(lean) * t + .30 * dr * t ** 2.4)) + V((0, 0, ln * (math.cos(lean) * t - dr * .62 * t ** 3)))
         pts = [P(t / 9) for t in range(10)]; tube(pts, .0085 * k, stem, 6); m = 25
         for j in range(m):
@@ -303,8 +325,8 @@ def palm(x, y, z0, k=1.0, n=13):
                 f += [(b + 2 * h, b + 2 * h + 1, b + 2 * h + 3, b + 2 * h + 2) for h in range(4)]
     o = obj('palm', v, f, leaf, True, [uv[i] for q in f for i in q], 'vx')
     return o
-pot = mat('green glaze', color=(.035, .085, .055), rough=.13); px_, py_ = -2.62, 3.20
-lathe([(0, 0), (.16, 0), (.165, .012), (.15, .03), (.155, .05), (.195, .12), (.222, .22), (.222, .30), (.205, .37), (.20, .385), (.222, .40), (.228, .415), (.220, .43), (.200, .43), (.195, .38), (0, .38)], pot, (px_, py_, 0), 56); lathe([(.20, .385), (.12, .40), (0, .405)], soil, (px_, py_, 0), 24); palm(px_, py_, .39, 1.12); solid(px_ - .3, py_ - .3, px_ + .3, py_ + .3)
+pot = mat('green glaze', color=(.035, .085, .055), rough=.13); px_, py_ = -3.24, 1.27
+lathe([(0, 0), (.16, 0), (.165, .012), (.15, .03), (.155, .05), (.195, .12), (.222, .22), (.222, .30), (.205, .37), (.20, .385), (.222, .40), (.228, .415), (.220, .43), (.200, .43), (.195, .38), (0, .38)], pot, (px_, py_, 0), 56); lathe([(.20, .385), (.12, .40), (0, .405)], soil, (px_, py_, 0), 24); palm(px_, py_, .39, .95); solid(px_ - .3, py_ - .3, px_ + .3, py_ + .3)
 ux, uy = 2.35, -3.62; lathe([(0, .01), (.125, .01), (.125, 0), (.135, 0), (.138, .012), (.125, .03), (.118, .05), (.118, .53), (.126, .55), (.130, .565), (.126, .58), (.118, .585), (.112, .56), (.112, .04), (0, .04)], brass, (ux, uy, 0), 48); solid(ux - .16, uy - .3, ux + .16, uy + .16); silk = mat('umbrella silk', 'poly_wool_herringbone', .3, (.06, .06, .07), .7, nscale=.3)
 for dx, dy, tx, ty, h, m in ((-.03, .02, -.085, .06, .92, iron), (.05, -.02, .09, .03, .88, oak)):
     a, b = V((ux + dx * .8, uy + dy, .05)), V((ux + tx * 1.05, uy + ty, h)); d = (b - a).normalized(); lathe([(0, 0), (.006, .0), (.010, .08), (.020, .20), (.030, .45), (.031, .62), (.024, .70), (.010, .74), (0, .745)], silk, (0, 0, 0), 14).matrix_basis = Matrix.Translation(a) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); side = V((1, .4, 0)).normalized(); tube([a + d * .7, b, b + d * .045 + side * .022, b + d * .035 + side * .062, b - d * .015 + side * .072], .009, m, 8)
@@ -313,5 +335,5 @@ box((-.95, -3.86, 0), (.95, -2.92, .014), mat_, .004, 0, 'lm')
 for o in bpy.data.objects:   # long mouldings need fewer points of light than things on the floor
     if o.type == 'MESH' and o.get('bake') == 'vx' and not o.get('fine') and o.data.materials: o['fine'] = {'cream plaster': .34, 'dark oak': .30, 'radiator paint': .26, 'pale marble': .24, 'palm stem': .30, 'dark bronze': .30}.get(o.data.materials[0].name, .14)
 room['stand'] = {'p': [-.15, 2.7], 'yaw': 0}
-V0 = {'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-3, -.8, 1.6), (4, .5, 1.6), 72)}
+V0 = {'enter': ((-.25, -3.55, 1.62), (.12, 1, 1.72), 78), 'bell': ((bx_ - 1.02, by_ - 1.62, 1.55), (bx_, by_, 1.02), 50), 'portrait': ((1.0, .9, 1.62), (2.2, 4, 1.75), 62), 'back': ((1.2, 3.2, 1.62), (-.3, -4, 1.7), 75), 'right': ((-1.6, .9, 1.6), (4, 1.35, 1.75), 72), 'lesson': ((-2.53, 2.35, 2.05), (-2.53, 4, 2.05), 72), 'names': ((2.70, 0, 2.05), (4, 0, 2.05), 72), 'corner': ((.9, .75, 1.65), (3.55, 3.5, 1.85), 74)}
 finish(V0)
