@@ -149,7 +149,7 @@ async function start() {
   const nav = $('rooms'), tabs = rooms.map((r, i) => { const b = el('button', { onclick: () => goRoom(i) }, el('i'), el('b', { textContent: r.year }), el('span', { textContent: r.short })); b.firstChild.style.background = r.swatch; nav.append(b); return b; });
   function marks() {
     tabs.forEach((b, i) => { b.setAttribute('aria-current', i === roomIx ? 'true' : 'false'); if (i === roomIx && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); });
-    $('chips').replaceChildren(...rooms[roomIx].exhibits.map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('w-name').textContent = rooms[roomIx].title;
+    $('chips').replaceChildren(...rooms[roomIx].exhibits.map(e => { const b = el('button', { textContent: e.short || e.title, onclick: () => open(e) }); b.setAttribute('aria-pressed', String(openEx === e)); return b; })); $('prev').disabled = roomIx === 0; $('next').disabled = roomIx === rooms.length - 1; $('w-name').textContent = rooms[roomIx].title; document.title = rooms[roomIx].page || rooms[roomIx].title;
   }
   function goRoom(i, slow) { i = clamp(i, 0, rooms.length - 1); const was = touring; close(false); held = false; lastShot = null; voice.pause(); sound.duck(false); arrive(i); fly(poseRoom(i), slow); loaded = -1; caption(''); if (was) narrateSoon(i); }
   $('prev').onclick = () => goRoom(roomIx - 1); $('next').onclick = () => goRoom(roomIx + 1);

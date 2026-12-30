@@ -5,7 +5,7 @@ export const photos = {
   "kind": "then",
   "date": "Undated",
   "caption": "Painted portrait of Dr. Wil Lou Gray.",
-  "alt": "Painted portrait of an older woman with white hair, Dr. Wil Lou Gray",
+  "alt": "Historical portrait of educator Wil Lou Gray of Laurens, South Carolina.",
   "by": "Artist not named; from the school’s website",
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
@@ -15,7 +15,7 @@ export const photos = {
   "kind": "then",
   "date": "Undated",
   "caption": "A lesson for grown-ups. From the school’s “100 years” collection.",
-  "alt": "A woman pours milk from a pitcher in front of a blackboard that says Drink milk every day, while men and women of all ages watch from wooden chairs",
+  "alt": "Archival black-and-white photograph of adult students of various ages seated at wooden school desks with a chalkboard recommending milk.",
   "by": "Photographer not recorded; from the school’s website",
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
@@ -25,7 +25,7 @@ export const photos = {
   "kind": "then",
   "date": "Undated",
   "caption": "Writing their names. From the school’s “100 years” collection.",
-  "alt": "Two young men write their names in chalk on a blackboard",
+  "alt": "Archival photograph of two young men practicing writing their names in chalk on a classroom blackboard.",
   "by": "Photographer not recorded; from the school’s website",
   "license": "© Wil Lou Gray Opportunity School. Used with permission",
   "url": "https://willougray.org/"
@@ -115,7 +115,7 @@ export const photos = {
   "kind": "then",
   "date": "1910",
   "caption": "A building of the Voorhees Industrial School.",
-  "alt": "A two-storey brick school building with a porch, seen across a field",
+  "alt": "Historic photograph of a brick academic building at Voorhees in Denmark, South Carolina, site of the 1936 Opportunity School.",
   "by": "From a book edited by Hartshorn and Penniman, 1910",
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Voorhees_Industrial_School.jpg"

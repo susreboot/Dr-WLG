@@ -16,8 +16,8 @@ const win = (side, u, w, y0, y1, more) => ({ side, u, w, y0, y1, cols: 1, rows: 
 
 export const rooms = [
   { // A civic vestibule of the 1920s: chequered marble, oak panelling, opal lamps
-    id: 'entrance', year: '1921', title: 'Why stop learning?', short: 'Entrance', len: 12, swatch: '#8a5a2e', ambient: .36, spot: .95, warm: '#ffe2ba', airColor: '#ffeeda', pic: .97, ink, board: cream, frame: 'brass', track: false, crown: true, base: .26,
-    wall: { mat: 'plaster', color: '#d9c7a2', text: 'Seventeen women came to a mountain camp in August 1921 to learn what childhood had not given them. This is the story of the teacher who sent for them, and of the school that grew from that summer.', big: '1921' },
+    id: 'entrance', year: '1921', title: 'Why Stop Learning?', page: 'Welcome | Why Stop Learning? — Wil Lou Gray Virtual Tour', short: 'Entrance', len: 12, swatch: '#8a5a2e', ambient: .36, spot: .95, warm: '#ffe2ba', airColor: '#ffeeda', pic: .97, ink, board: cream, frame: 'brass', track: false, crown: true, base: .26,
+    wall: { mat: 'plaster', color: '#d9c7a2', text: 'Begin your journey with the story of Wil Lou Gray and the simple question that sparked a statewide movement for lifelong education.', big: '1921' },
     wain: { h: 1.35, mat: 'oak', color: '#ffffff', panels: 1.1 }, trim: '#ffffff', trimMat: 'oak', floor: { mat: 'marble' }, ceiling: { mat: 'plaster', color: '#efe4cc', beams: 3, beamMat: 'plaster', beamColor: '#e6d9bd', deep: .2, wide: .3 },
     pendants: { kind: 'globe', drop: 1.15, power: 1.25, color: '#ffd9a0', at: [[0, 2.8], [0, -2.8]] }, stand: [0, .7], look: [0, .01], shots: [null, 'bell', 'portrait', null, null],
     things: [[P => P.bench(), 5.9, 0, 3.2, Q, 1, 1], [P => P.bench(), -5.9, 0, 3.2, Q, 1, 1], [P => P.clock(), -6.32, 0, -.6, Q, 1.05, .7], [P => P.plant(1.15, 5), -5.7, 0, -4.9, 0, 1, .7]],
@@ -32,8 +32,8 @@ export const rooms = [
     ],
   },
   { // A Victorian parlor: patterned paper, walnut, a coal fire
-    id: 'laurens', year: '1883', title: 'A daughter of Laurens', short: 'Laurens', len: 12, swatch: '#2f5a4e', ambient: .3, spot: .95, warm: '#ffdcae', airColor: '#ffe9cf', pic: .95, ink, board: cream, frame: 'walnut', track: false, crown: true, base: .24, rail: 3.75, fine: true,
-    wall: { mat: 'damask', color: '#7e9484', text: 'She was born into comfort, in a market town in the Piedmont. What she saw as a young teacher, a few miles down the road, set the direction of her life.' },
+    id: 'laurens', year: '1883', title: 'A Daughter of Laurens', page: '1883: A Daughter of Laurens | Wil Lou Gray Virtual Tour', short: 'Laurens', len: 12, swatch: '#2f5a4e', ambient: .3, spot: .95, warm: '#ffdcae', airColor: '#ffe9cf', pic: .95, ink, board: cream, frame: 'walnut', track: false, crown: true, base: .24, rail: 3.75, fine: true,
+    wall: { mat: 'damask', color: '#7e9484', text: 'Discover how Wil Lou Gray’s early life in Laurens, personal loss, and teaching experience in a one-room rural school shaped her lifelong mission.' },
     wain: { h: 1.05, mat: 'walnut', color: '#ffffff', panels: .95 }, trim: '#ffffff', trimMat: 'walnut', floor: { mat: 'oakfloor' }, ceiling: { mat: 'plaster', color: '#e8dcc2' },
     windows: [win('L', 3.1, 1.5, .95, 3.45, { view: 'pines', sun: 1.5, sunColor: '#ffe3b0', slant: -.5 })], glow: [[5.75, .75, -4.4, 0, .6, -3.6, 1.5], [5.75, .75, -4.4, 5.2, 0, -4.2, 1.2]], shots: ['courthouse', 'uncle', 'college', 'desk', null],
     things: [[P => P.rug(), 0, 0, 0, 0], [P => P.parlourFireplace(), 6.47, 0, -4.4, -Q, 1, 1.4], [P => P.clock(), -6.32, 0, 5.1, Q, 1, .6], [P => P.bookcase(2.2, 2.4), -6.47, 0, -.9, Q, 1, 1.2], [P => P.armchair(), 5.3, 0, -2.5, 2.6, 1, .8], [P => P.sideTable(), 6.0, 0, -1.9, 0, 1, .5]],
@@ -48,8 +48,8 @@ export const rooms = [
     ],
   },
   { // A whitewashed country schoolhouse, after dark
-    id: 'nightschool', year: '1915', title: 'The schoolhouse after dark', short: 'Night school', len: 13, swatch: '#b9a57e', ambient: .25, spot: .62, warm: '#ffc07a', airColor: '#d9cbb8', pic: .85, ink, board: '#e9dcc0', frame: 'oak', track: false, base: .16,
-    wall: { mat: 'beadboard', color: '#d8ceb8', text: 'In Youngs Township, Gray reopened a country school at night, for grown people. Some accounts give the year as 1914, but most agree on 1915.' },
+    id: 'nightschool', year: '1915', title: 'The Schoolhouse After Dark', page: '1915: The Schoolhouse After Dark | Wil Lou Gray Virtual Tour', short: 'Night school', len: 13, swatch: '#b9a57e', ambient: .25, spot: .62, warm: '#ffc07a', airColor: '#d9cbb8', pic: .85, ink, board: '#e9dcc0', frame: 'oak', track: false, base: .16,
+    wall: { mat: 'beadboard', color: '#d8ceb8', text: 'Step into an oil-lit country schoolhouse where working adults gathered at children’s desks after dusk to learn to read and write.' },
     trim: '#c9bfa8', trimMat: 'beadboard', floor: { mat: 'pinefloor', color: '#c9b69c' }, ceiling: { mat: 'roughboards', color: '#b7a58c', beams: 1.3, beamMat: 'roughboards', beamColor: '#a08c74', deep: .26, wide: .12 },
     windows: [win('L', 3.6, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .3, color: '#9db8e8', bright: .9 }), win('L', -3.9, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .3, color: '#9db8e8', bright: .9 }), win('R', 3, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .25, color: '#9db8e8', bright: .9 }), win('R', -1.2, 1.15, 1.1, 3.2, { view: 'night', rows: 4, lites: 3, power: .25, color: '#9db8e8', bright: .9 })],
     glow: [[3.3, 1.25, .5, 6.5, 1.6, .5, 1.7], [3.3, 1.25, .5, 3.3, 5, .5, 1.5], [3.3, 1.9, .5, 3, 0, 1, 1.5], [3.3, 1.3, .5, 2, 1.2, -5, 1.4], [5, .7, -4.7, 6.5, .6, -5, .9], [5, .7, -4.7, 4, 0, -3.6, .9], [-3.9, 1.6, 1.7, -6.5, 1.7, 1.7, .7]], shots: [null, 'model', 'class', null, 'class'],
@@ -66,8 +66,8 @@ export const rooms = [
     ],
   },
   { // A mountain lodge in August: chinked logs, a stone chimney, open windows
-    id: 'tamassee', year: '1921', title: 'A month in the mountains', short: 'Tamassee', len: 12, swatch: '#7a5a3a', ambient: .42, spot: .85, warm: '#ffe6c4', airColor: '#fff3e2', pic: 1, ink, board: cream, frame: 'oak', track: false, base: 0, fine: true,
-    wall: { mat: 'logs', color: '#f6e6cf', text: 'Seventeen women, one paid teacher and a few volunteers. For one August, at a mountain school run by the Daughters of the American Revolution, adults went away to school.' },
+    id: 'tamassee', year: '1921', title: 'A Month in the Mountains', page: '1921: A Month in the Mountains | Wil Lou Gray Virtual Tour', short: 'Tamassee', len: 12, swatch: '#7a5a3a', ambient: .42, spot: .85, warm: '#ffe6c4', airColor: '#fff3e2', pic: 1, ink, board: cream, frame: 'oak', track: false, base: 0, fine: true,
+    wall: { mat: 'logs', color: '#f6e6cf', text: 'Travel to Tamassee in Oconee County, where seventeen women gathered in the summer of 1921 to launch South Carolina’s first residential Opportunity School.' },
     trim: '#d9b98f', trimMat: 'roughboards', floor: { mat: 'roughboards', color: '#d9c4a8' }, ceiling: { mat: 'roughboards', color: '#d2bb9b', beams: 2, beamMat: 'logs', beamColor: '#c7ad8a', deep: .3, wide: .26, cross: false },
     windows: [win('L', 2.7, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 }), win('L', -.9, 1.7, .95, 3.1, { view: 'hills', cols: 2, lites: 2, rows: 3, sun: 2.3, bright: 1.3, power: 2.1 })], glow: [[5.6, .7, -4.2, 2, .4, -3.4, 1], [5.6, .7, -4.2, 5, 0, -3.8, .8]], shots: ['farmhouse', 'cot', null, 'cot', 'clemson'],
     things: [[P => P.stoneChimney(), 6.47, 0, -4.1, -Q, 1, 1.7], [P => P.chair(), 4.5, 0, -2.3, 2.4, 1, .5], [P => P.plant(.9, 4), 5.9, 0, 5.4, 0, 1, .6]], spare: { mountains: [P => P.bookcase(2, 1.3, 6), 6.47, 0, .4, -Q, 1, 1.2] },
@@ -82,8 +82,8 @@ export const rooms = [
     ],
   },
   { // A brick industrial-school hall of the 1930s
-    id: 'denmark', year: '1936', title: 'The door that stayed shut', short: 'Voorhees', len: 12, swatch: '#96513f', ambient: .44, spot: .9, warm: '#ffe6c8', airColor: '#fff3e6', pic: 1, ink, board: cream, frame: 'black', track: false, crown: true, base: .22, fine: true,
-    wall: { mat: 'brick', color: '#f3e4da', text: 'The first opportunity school was for white women only. It was years before the state opened its doors to Black South Carolinians. This room is about one of those schools, on a campus that a Black woman had founded.' },
+    id: 'denmark', year: '1936', title: 'A Door That Opened Separately', page: '1936: A Door That Opened Separately | Wil Lou Gray Virtual Tour', short: 'Voorhees', len: 12, swatch: '#96513f', ambient: .44, spot: .9, warm: '#ffe6c8', airColor: '#fff3e6', pic: 1, ink, board: cream, frame: 'black', track: false, crown: true, base: .22, fine: true,
+    wall: { mat: 'brick', color: '#f3e4da', text: 'Explore the history of segregation in South Carolina’s adult education system and how Voorhees in Denmark became the Opportunity School for Black men and women.' },
     trim: '#efe7d8', floor: { mat: 'oakfloor', color: '#f0dcc0' }, ceiling: { mat: 'beadboard', color: '#f2ead9' },
     pendants: { kind: 'globe', drop: 1, power: .9, color: '#ffe2b4', at: [[-3.4, 2.6], [-3.4, -2.6], [3.4, 2.6], [3.4, -2.6]] },
     windows: [-3.4, 0, 3.4].map(u => win('L', u, 1.5, 1, 3.7, { view: 'pines', rows: 4, lites: 3, sun: 1.8, power: 1.5 })), shots: [null, 'voorhees', 'wright', 'table', null],
@@ -97,8 +97,8 @@ export const rooms = [
     ],
   },
   { // Inside a wartime barracks: painted boards, bare studs, enamel lamps
-    id: 'airbase', year: '1947', title: 'From barracks to classrooms', short: 'The air base', len: 14, swatch: '#7f8f7a', ambient: .46, spot: .8, warm: '#fff0da', airColor: '#fbfaf2', pic: 1, ink, board: '#e9e6d6', frame: 'steel', track: false, base: .14, studs: .61, fine: true,
-    wall: { mat: 'siding', color: '#dcdcc6', text: 'Outside Columbia, the Army had trained bomber crews. When peace came, Gray obtained part of the base. The opportunity school had its first permanent home, in West Columbia.' },
+    id: 'airbase', year: '1947', title: 'From Barracks to Classrooms', page: '1947: From Barracks to Classrooms | Wil Lou Gray Virtual Tour', short: 'The air base', len: 14, swatch: '#7f8f7a', ambient: .46, spot: .8, warm: '#fff0da', airColor: '#fbfaf2', pic: 1, ink, board: '#e9e6d6', frame: 'steel', track: false, base: .14, studs: .61, fine: true,
+    wall: { mat: 'siding', color: '#dcdcc6', text: 'See how Miss Gray transformed the empty barracks of a former World War II air base into a permanent, year-round home for the Opportunity School.' },
     wain: { h: 1.15, mat: 'siding', color: '#7d8d74' }, trim: '#d3d3bd', floor: { mat: 'concrete', color: '#e0d8c8' }, ceiling: { mat: 'siding', color: '#c9b189', beams: 2, beamMat: 'roughboards', beamColor: '#f0dcbc', deep: .3, wide: .14, cross: true },
     pendants: { kind: 'dome', drop: 1.25, power: 1.7, color: '#ffe3b4', at: [[-3.9, 4.6], [-3.9, .2], [-3.9, -4.4], [4.4, 4.6], [4.4, -4.6]] },
     windows: [win('L', 3.9, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('L', .2, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3, sun: 1.6 }), win('R', 4.6, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 }), win('R', -4.4, 2, 1.25, 3.2, { view: 'base', cols: 2, lites: 2, rows: 3 })], shots: ['bomber', 'model', 'model', 'aerial', null], look: [0, .12],
@@ -114,8 +114,8 @@ export const rooms = [
     ],
   },
   { // A public building of the 1950s: terrazzo, clean plaster, a comfortable chair
-    id: 'century', year: '1957', title: 'One hundred years', short: 'Her century', len: 12, swatch: '#d2a63f', ambient: .6, spot: .75, warm: '#fff4e4', airColor: '#fffaf0', pic: 1, ink, board: '#f7f2e4', frame: 'black', base: .14, track: false, fine: true,
-    wall: { mat: 'plaster', color: '#e8cf98', text: 'Gray retired in 1957, in her seventies, and went straight back to work. She lived to be one hundred.' },
+    id: 'century', year: '1957–1984', title: 'A Lifetime of Service', page: '1957–1984: A Lifetime of Service | Wil Lou Gray Virtual Tour', short: 'Her century', len: 12, swatch: '#d2a63f', ambient: .6, spot: .75, warm: '#fff4e4', airColor: '#fffaf0', pic: 1, ink, board: '#f7f2e4', frame: 'black', base: .14, track: false, fine: true,
+    wall: { mat: 'plaster', color: '#e8cf98', text: 'Celebrate Wil Lou Gray’s enduring legacy, from her advocacy for older South Carolinians to the one hundred pencils marking every year of her life.' },
     trim: '#f4eedd', floor: { mat: 'terrazzo' }, ceiling: { mat: 'plaster', color: '#f6f0e0' },
     pendants: { kind: 'globe', drop: .8, power: .75, color: '#fff0d4', at: [[-2.8, 2.6], [-2.8, -2.6], [2.8, 2.6], [2.8, -2.6]] },
     windows: [win('L', .1, 7.2, 2.7, 4.1, { view: 'pines', cols: 5, rows: 1, sun: 1.5, power: 1.7 })], shots: [null, 'pencils', 'statehouse', null, 'pencils'],
@@ -128,8 +128,8 @@ export const rooms = [
     ],
   },
   { // A school corridor of the late 1960s, opened out for the campus model
-    id: 'campus', year: '1960s', title: 'A campus for second chances', short: 'The campus', len: 13, swatch: '#3f8a70', ambient: .72, spot: .7, warm: '#fff8ea', airColor: '#fbfdff', pic: 1.02, ink, board: '#f6f3ea', frame: 'black', base: .12, fine: true,
-    wall: { mat: 'block', color: '#eef0e4', big: 'West Columbia', text: 'In the late 1960s the school opened its doors wider: to veterans, to people in job training and vocational rehabilitation, and to young people whom ordinary schools had lost. Its home is still the ground Gray won for it in 1947.' },
+    id: 'campus', year: 'The Campus', title: 'A Place for Second Chances', page: 'The Campus: A Place for Second Chances | Wil Lou Gray Virtual Tour', short: 'West Columbia', len: 13, swatch: '#3f8a70', ambient: .72, spot: .7, warm: '#fff8ea', airColor: '#fbfdff', pic: 1.02, ink, board: '#f6f3ea', frame: 'black', base: .12, fine: true,
+    wall: { mat: 'block', color: '#eef0e4', big: 'West Columbia', text: 'Take a bird’s-eye look at how the West Columbia campus grew and adapted its residential mission to serve young people seeking a fresh start.' },
     wain: { h: 1.2, mat: 'brick', color: '#f0ded2' }, trim: '#e9e6da', floor: { mat: 'terrazzo', color: '#f2efe6' }, track: false, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-4, 0, 4].flatMap(z => [[-3, z], [3, z]]), trofferPower: .62,
     windows: [win('L', 3.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 }), win('L', -2.6, 3.4, 1.35, 3.9, { view: 'pines', cols: 3, rows: 2, sun: 1.7, power: 1.9 })], shots: ['map', 'who', 'building', 'map'],
     things: [[P => P.lockers(7), 6.47, 0, -4.4, -Q, 1, 1.5], [P => P.bench(), 5.8, 0, 5, Q, 1, 1]],
@@ -143,13 +143,13 @@ export const rooms = [
     ],
   },
   { // A classroom at the school now
-    id: 'today', year: 'Today', title: 'The mission goes on', short: 'West Columbia today', len: 18, swatch: '#e9e2cf', ambient: .74, spot: .5, warm: '#fff8ee', airColor: '#fbfcff', pic: 1.02, frame: 'oak', base: .12, track: false, fine: true,
-    wall: { mat: 'block', color: '#f7f2e4', text: 'The school Gray founded is still at work in West Columbia. Its students are 16 to 19 now. They live on campus, study for the GED and make a new start. The question she asked is still the school’s motto.' }, wain: { h: 1, mat: 'block', color: '#5f9a83' }, ink: '#1c1a19', trim: '#f2efe6', floor: { mat: 'vinyl', color: '#cfc9ba' }, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-6.6, -2.2, 2.2, 6.6].flatMap(z => [[-3, z], [3, z]]), trofferPower: .6,
+    id: 'today', year: 'Today', title: 'The Mission Goes On', page: 'Today: The Mission Goes On | Wil Lou Gray Virtual Tour', short: 'West Columbia today', len: 18, swatch: '#e9e2cf', ambient: .74, spot: .5, warm: '#fff8ee', airColor: '#fbfcff', pic: 1.02, frame: 'oak', base: .12, track: false, fine: true,
+    wall: { mat: 'block', color: '#f7f2e4', text: 'Meet the current generation of students earning their GED, building leadership skills, and preparing for their next chapter—and take part in the chalkboard tradition.' }, wain: { h: 1, mat: 'block', color: '#5f9a83' }, ink: '#1c1a19', trim: '#f2efe6', floor: { mat: 'vinyl', color: '#cfc9ba' }, ceiling: { mat: 'acoustic', color: '#ffffff' }, troffers: [-6.6, -2.2, 2.2, 6.6].flatMap(z => [[-3, z], [3, z]]), trofferPower: .6,
     windows: [win('L', 5.2, 4.4, 1.15, 3.95, { view: 'pines', cols: 4, sun: 1.8, power: 2 }), win('L', -.6, 4.4, 1.15, 3.95, { view: 'pines', cols: 4, sun: 1.8, power: 2 })], stand: [0, 1.2], shots: ['mission', 'classroom', 'week', 'week', 'board', 'board'],
     things: [[P => P.bookcase(2.4, 1.2, 31), 6.47, 0, 6.6, -Q, 1, 1.3], [P => P.plant(1.1, 3), 5.9, 0, 4.6, 0, 1, .7], [P => P.plant(1, 6), -5.8, 0, -7.6, 0, 1, .7]],
     key: { from: [-5.6, 4.9, 3], to: [-1.8, .4, 1.4], fill: [2, 4.8, 3], fillTo: [-2.4, .6, 1], power: 88 },
     exhibits: [
-      { id: 'classroom', at: ['O', -3.1, 2.2], round: 2, title: 'A classroom now', short: 'The classroom', date: 'Reconstruction', focus: [0, .85, .2], hit: [3.4, 1.2, 3.6], view: [2.4, 1, 3.4], text: ['Students are 16 to 19 years old, teenagers for whom an ordinary high school has not worked out. They live on campus for a session of about fourteen weeks, in a structured, military-style program, and prepare for the GED.', 'Tuition, room, board and books are free. Some fees apply. The school is a state agency with its own board of trustees.'],
+      { id: 'classroom', at: ['O', -3.1, 2.2], round: 2, title: 'A classroom now', short: 'The classroom', date: 'Reconstruction', focus: [0, .85, .2], hit: [3.4, 1.2, 3.6], view: [2.4, 1, 3.4], text: ['Students are 16 to 19 years old, teenagers for whom an ordinary high school has not worked out. They live on campus for a session of twelve to fourteen weeks, in a structured, military-style program, and prepare for the GED.', 'Tuition, room, board and books are free. Some fees apply. The school is a state agency with its own board of trustees.'],
         make: P => { const g = group(); [[-.9, -.8], [.8, -.8], [-.9, 1], [.8, 1]].forEach(([x, z], i) => { const d = P.modernDesk(i); d.position.set(x, 0, z); g.add(d); }); return g; } },
       { id: 'mission', at: ['O', 5.9, 1.4], over: true, turn: -Q, title: 'Still asking the question', short: 'The mission', date: 'Wil Lou Gray Opportunity School', focus: [0, 2.6, 0], hit: [.6, 2.6, 4.6], view: [-4.1, -.5, 0], text: ['The school’s own account says that Dr. Gray founded a school in 1921 “that later became her namesake,” and that it continues to be the state’s leader in providing alternative education.', 'The mission has moved with the need: first mill and farm workers, then veterans, then young people who had left school. The motto has not moved at all.'],
         make: (P, { lettering }) => { const l = wallText(lettering, 4.4, 2.3, '#1c1a19', 'Why stop learning?', 'It is still the school’s motto. The students have changed, from mill and farm workers to veterans to teenagers starting over. The offer has not: come and live here a while, work hard, and begin again.', .4, .155); return group([l, 0, 2.55, -.58]); } },
