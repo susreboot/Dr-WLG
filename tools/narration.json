@@ -4,12 +4,14 @@
    "how": "bright, gracious, a host at the door; dry sparkle on the last phrase"},
   {"text": "Now, observe that bell. A bell like this one called the children in from the yard. Only the children. And then, one lady proposed that it might also call their mothers, and their fathers.",
    "how": "poised storytelling; a stop after 'Only the children', a lift, then a clean fall on 'fathers'"},
-  {"text": "Here she is. Miss Wil Lou Gray, of Laurens, South Carolina. The school she founded has a motto, and it is not a motto at all. It is a question. Why stop learning?",
+  {"text": "And come they did. Here they are, men and women of all ages, seated at school desks. The board recommends milk. Nobody noted the date.",
+   "how": "delighted to present them; perfectly dry about the milk; quieter on the last sentence"},
+  {"text": "And here, two young men are writing their names in chalk. No date on that one, either. But for many students, that was the first lesson.",
+   "how": "closer and softer; let the last sentence land"},
+  {"text": "And this is the lady herself. Miss Wil Lou Gray, of Laurens, South Carolina. The school she founded has a motto, and it is not a motto at all. It is a question. Why stop learning?",
    "how": "presenting a distinguished guest; wry in the middle, a long pause, then the question asked simply"},
-  {"text": "This is her story, in nine rooms. We begin in a parlor. We call at a schoolhouse, lit by oil lamps. And we finish on a campus that is busy this very day.",
-   "how": "setting out a programme, each stop a little brighter"},
-  {"text": "The journey takes about a hundred and forty years. Comfortable shoes are advised. The door is open, and the year is 1883. After you.",
-   "how": "deadpan, then lowered and inviting"}
+  {"text": "We begin in a parlor. We call at a schoolhouse, lit by oil lamps. And we finish on a campus that is busy this very day. The door is open, and the year is 1883. After you.",
+   "how": "setting out a programme, each stop a little brighter; then lowered and inviting"}
  ],
  "laurens": [
   {"text": "Laurens, South Carolina. The twenty-ninth of August, 1883. And there is a new arrival in town. Her father is William. Her mother is Sarah Louise. And what does one call the child? A little of him, a little of her, and there you have it. Wil Lou.",
@@ -110,7 +112,7 @@
    "how": "sparkling; enjoy the word 'free', then practical"},
   {"text": "In 2026, the school joined with two technical colleges, to help its students along to whatever comes next. One of them is in Denmark. You remember Denmark.",
    "how": "informative, then quiet and meaningful on the last sentence"},
-  {"text": "And now, the program is yours. You see that blackboard? For a person who has only ever signed with an X, the first lesson is the one that matters most. So pick up the chalk, and write your name.",
+  {"text": "And now, the program is yours. You remember two young men, and a piece of chalk. For a person who has only ever signed with an X, the first lesson is the one that matters most. So there is the blackboard. Pick up the chalk, and write your name.",
    "how": "handing over; earnest and slow in the middle, then gentle encouragement"},
   {"text": "Take all the time you like. And when you have finished, why stop learning?",
    "how": "soft, smiling goodbye; a pause before the question, asked as a gift"}

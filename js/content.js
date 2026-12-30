@@ -19,7 +19,7 @@ export const rooms = [
     id: 'entrance', year: '1921', title: 'Why stop learning?', short: 'Entrance', len: 12, swatch: '#8a5a2e', ambient: .36, spot: .95, warm: '#ffe2ba', airColor: '#ffeeda', pic: .97, ink, board: cream, frame: 'brass', track: false, crown: true, base: .26,
     wall: { mat: 'plaster', color: '#d9c7a2', text: 'Seventeen women came to a mountain camp in August 1921 to learn what childhood had not given them. This is the story of the teacher who sent for them, and of the school that grew from that summer.', big: '1921' },
     wain: { h: 1.35, mat: 'oak', color: '#ffffff', panels: 1.1 }, trim: '#ffffff', trimMat: 'oak', floor: { mat: 'marble' }, ceiling: { mat: 'plaster', color: '#efe4cc', beams: 3, beamMat: 'plaster', beamColor: '#e6d9bd', deep: .2, wide: .3 },
-    pendants: { kind: 'globe', drop: 1.15, power: 1.25, color: '#ffd9a0', at: [[0, 2.8], [0, -2.8]] }, stand: [0, .7], look: [0, .01], shots: [null, 'bell', 'portrait', null, null],
+    pendants: { kind: 'globe', drop: 1.15, power: 1.25, color: '#ffd9a0', at: [[0, 2.8], [0, -2.8]] }, stand: [0, .7], look: [0, .01], shots: [null, 'bell', 'lesson', 'names', 'portrait', null],
     things: [[P => P.bench(), 5.9, 0, 3.2, Q, 1, 1], [P => P.bench(), -5.9, 0, 3.2, Q, 1, 1], [P => P.clock(), -6.32, 0, -.6, Q, 1.05, .7], [P => P.plant(1.15, 5), -5.7, 0, -4.9, 0, 1, .7]],
     key: { from: [2.6, 4.6, 1.6], to: [3, 1, -.6], fill: [-3, 4.6, 2], fillTo: [2.6, 1, -.6], power: 62 },
     exhibits: [
