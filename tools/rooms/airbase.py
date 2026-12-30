@@ -212,7 +212,12 @@ def hung(side, u, z, m_, long=.72, seed=1, wide=.205):
     q = random.Random(seed); ph = [q.random() * 6 for _ in range(5)]; o = []; at = W(side, u, .27, z); nz, na = 8, 14; size = MATS[m_.name][0]
     def fn(i, t):
         a = i * math.tau; sh = min(1, t / .10); w = .045 + (wide - .045) * math.sin(sh * math.pi / 2) ** .75 + .018 * t; d = (.020 + .026 * min(1, t / .22) + .010 * t) * (1 + .28 * t * math.sin(3 * a + ph[0]) + .20 * t * math.sin(7 * a + ph[1] + t)); x = w * math.copysign(abs(math.cos(a)) ** .85, math.cos(a)); drop = .055 * (abs(x) / wide) ** 1.2 * (1 - t) + .008 * math.sin(2 * a + ph[2]) * t; return x + .008 * math.sin(t * 4 + ph[3]) * t, d * math.sin(a), -.045 - long * t - drop
-    o.append(grid('shirt', fn, na, nz, m_, size, lambda a, t: (a * .9, t * long), flip=True)); o.append(tube([(.052 * math.cos(a), .030 * math.sin(a), -.040 + .012 * math.sin(a)) for a in [k / 8 * math.tau for k in range(8)]], .011, m_, 4, closed=True, k=1))
+    o.append(grid('shirt', fn, na, nz, m_, size, lambda a, t: (a * .9, t * long), flip=True))
+    # a turned-down collar with points at the front, buttons down the placket
+    def collar(i, t): a = math.pi / 2 + rad(16) + i * rad(328); f = math.exp(-((min(i, 1 - i)) / .13) ** 2); k, z_ = ((.040, -.060), (.047, -.022), (.068 + .012 * f, -.058 - .034 * f))[round(t * 2)]; return k * math.cos(a), k * .72 * math.sin(a), z_
+    o.append(grid('collar', collar, 12, 2, m_, size, lambda a, t: (a * .3, t * .08))); b = []
+    for k in range(5): x, y, zz = fn(.25, .10 + k * .19); b += [(x + e * .0055, y + .003, zz + g) for e, g in ((-1, -.0055), (1, -.0055), (1, .0055), (-1, .0055))]
+    o.append(boxuv(obj('buttons', b, [(k * 4 + 3, k * 4 + 2, k * 4 + 1, k * 4) for k in range(5)], white if m_.name in ('dark serge', 'work denim') else leather, coll='vx')))
     for s in (-1, 1):
         ln = min(.56, long * .8)
         def sl(a, t, s=s): c = s * (wide - .012 + .034 * math.sin(t * 1.9)), .012 * math.sin(t * 3 + ph[4] + s), -.105 - ln * t; a *= math.tau; rx, ry = .030 * (1 - .15 * t), .050 * (1 - .22 * t) * (1 + .06 * math.sin(t * 14 + ph[0])); return c[0] + rx * math.cos(a), c[1] + ry * math.sin(a), c[2] + .035 * (1 - t) ** 3 * (1 - s * math.cos(a)) * .5
@@ -549,20 +554,21 @@ def build():
     for s in (-1, 1): eas.append(box((s * .52 - .02, .012, -.93), (s * .52 + .02, .042, hh + .02), pine, .003, 2))
     for q in eas: q.matrix_basis = tl @ q.matrix_basis
     beam((bx - .05, by + .19, 1.62), (bx + .02, by + .70, 0), .035, .03, pine, up=(1, 0, 0)); solid(bx - .66, by - .15, bx + .66, by + .62)
-    # far wall: notice board for the aerial view, fire buckets, brooms
-    if not framed('aerial', 'baseThen', 'B', -2.02, 1.74, pine, china, h=.86, off=.092, border=.05, profile=[(0, 0), (0, .022), (.004, .026), (.040, .026), (.044, .022), (.044, 0)]):
-        fib = mat('fibreboard', 'painted_plaster_wall', .7, (.50, .37, .235), 1, nscale=.5); bu, bz, bw, bh = -2.02, 1.74, 1.16, .86; o = obj('board', [W('B', bu - bw / 2, .098, bz - bh / 2), W('B', bu + bw / 2, .098, bz - bh / 2), W('B', bu + bw / 2, .098, bz + bh / 2), W('B', bu - bw / 2, .098, bz + bh / 2)], [(0, 1, 2, 3)], fib); boxuv(o, 0); moulding('B', bu - bw / 2, bu + bw / 2, bz - bh / 2, bz + bh / 2, [(0, 0), (0, .022), (.004, .026), (.040, .026), (.044, .022), (.044, 0)], pine, off=.090, outside=True)
-        anchor('aerial', tuple(W('B', bu, .100, bz)), (0, -1, 0), bw, bh, view=(bu + .15, L - 1.25, 1.66), to=(bu, L, bz))
+    # far wall: the sewing machines in a plain dark frame, fire buckets, a broom; beside the entry the notice board, kept for the aerial view
+    framed('trade', 'sewing', 'B', -2.02, 1.68, mat('dark frame', 'plywood', .8, (.115, .070, .045), .6, grain='u', nscale=.5), mat('mount card', color=(.60, .555, .45), rough=.95), w=1.06, off=.092, border=.075, profile=[(0, 0), (0, .024), (.004, .028), (.026, .028), (.030, .024), (.030, 0)])
+    if not framed('aerial', 'baseThen', 'F', -2.02, 1.74, pine, china, h=.86, off=.092, border=.05, profile=[(0, 0), (0, .022), (.004, .026), (.040, .026), (.044, .022), (.044, 0)]):
+        fib = mat('fibreboard', 'painted_plaster_wall', .7, (.50, .37, .235), 1, nscale=.5); bu, bz, bw, bh = -2.02, 1.74, 1.16, .86; o = obj('board', [W('F', bu - bw / 2, .098, bz - bh / 2), W('F', bu + bw / 2, .098, bz - bh / 2), W('F', bu + bw / 2, .098, bz + bh / 2), W('F', bu - bw / 2, .098, bz + bh / 2)], [(0, 1, 2, 3)], fib); boxuv(o, 0); moulding('F', bu - bw / 2, bu + bw / 2, bz - bh / 2, bz + bh / 2, [(0, 0), (0, .022), (.004, .026), (.040, .026), (.044, .022), (.044, 0)], pine, off=.090, outside=True)
+        anchor('aerial', tuple(W('F', bu, .100, bz)), (0, 1, 0), bw, bh, view=(bu + .15, -L + 1.3, 1.66), to=(bu, -L, bz))
         card = mat('recognition card', files=silhouettes(), size=1, rough=.8); note = page; pin = rubber
         def pinned(x, z, w, hh, t, mm):
-            c, q = math.cos(t), math.sin(t); face('sheet', [W('B', bu + x + a * c - b * q, .0990, bz + z + a * q + b * c) for a, b in ((-w / 2, -hh / 2), (w / 2, -hh / 2), (w / 2, hh / 2), (-w / 2, hh / 2))], mm, 'vx'); face('tack', [W('B', bu + x + .004 * math.cos(a) - (hh / 2 - .012) * q, .0994, bz + z + .004 * math.sin(a) + (hh / 2 - .012) * c) for a in (0, math.pi / 2, math.pi, -math.pi / 2)], pin, 'vx')
+            c, q = math.cos(t), math.sin(t); face('sheet', [W('F', bu - (x + a * c - b * q), .0990, bz + z + a * q + b * c) for a, b in ((-w / 2, -hh / 2), (w / 2, -hh / 2), (w / 2, hh / 2), (-w / 2, hh / 2))], mm, 'vx'); face('tack', [W('F', bu - (x + .004 * math.cos(a) - (hh / 2 - .012) * q), .0994, bz + z + .004 * math.sin(a) + (hh / 2 - .012) * c) for a in (0, math.pi / 2, math.pi, -math.pi / 2)], pin, 'vx')
         pinned(-.32, .03, .42, .59, .012, card); pinned(.10, .16, .19, .26, -.03, note); pinned(.35, .11, .20, .27, .045, note); pinned(.22, -.19, .21, .14, .02, note)
-    room['anchors']['aerial']['view']['from'] = three((-1.87, L - 1.25, 1.66))   # between the last cot and the wall, with or without the photograph
+    room['anchors']['aerial']['view']['from'] = three((-1.87, -L + 1.3, 1.66))   # between the wall and the camp model
     slabw('B', 1.25, 2.75, .09, .115, 1.50, 1.60, pine2, .003, 0)
     for i in range(4):
         x = 1.42 + i * .37; o = [lathe([(.085, 0), (.09, .004), (.125, .225), (.130, .232), (.127, .236), (.120, .225), (.106, .15), (0, .15)], redp, seg=24), tube([(-.125, 0, .225), (-.09, 0, .33), (0, 0, .375), (.09, 0, .33), (.125, 0, .225)], .0032, zinc, 6)]; move(o, tuple(W('B', x, .245, 1.165)), R.uniform(-.1, .1)); tube([W('B', x, .115, 1.56), W('B', x, .20, 1.545), W('B', x, .245, 1.532), W('B', x, .265, 1.56)], .005, zinc, 6)
     scan('wooden_broom', (2.98, L - .26, 0), rad(8), 1, 1500)
     # by the entry: coats on nails, a bench
     room['stand'] = {'p': [.15, 5.55], 'yaw': 0}
-    finish({'enter': ((.15, -5.75, 1.62), (-.05, 1, 1.72), 76), 'bomber': ((-.72, -2.45, 1.60), (.18, 0, 2.74), 72), 'model': ((tx + 1.55, ty - 1.05, 1.62), (tx + .05, ty + .05, th), 55), 'study': ((.55, -5.55, 1.6), (2.3, -3.2, .95), 62), 'cots': ((.2, -.6, 1.5), (-2.6, 2.4, .7), 66), 'aerial': ((-1.87, L - 1.25, 1.66), (-2.02, L, 1.74), 60), 'back': ((-.2, 5.4, 1.6), (.3, -5, 1.5), 74), 'plane': ((-1.9, -2.3, 2.3), (.1, -.05, 2.86), 48), 'camp': ((tx + .7, ty - .9, 1.25), (tx, ty + .05, th), 50)}, light=2048)
+    finish({'enter': ((.15, -5.75, 1.62), (-.05, 1, 1.72), 76), 'bomber': ((-.72, -2.45, 1.60), (.18, 0, 2.74), 72), 'model': ((tx + 1.55, ty - 1.05, 1.62), (tx + .05, ty + .05, th), 55), 'study': ((.55, -5.55, 1.6), (2.3, -3.2, .95), 62), 'cots': ((.2, -.6, 1.5), (-2.6, 2.4, .7), 66), 'aerial': ((-1.87, -L + 1.3, 1.66), (-2.02, -L, 1.74), 60), 'trade': ((-1.87, L - 1.3, 1.6), (-2.02, L, 1.68), 60), 'back': ((-.2, 5.4, 1.6), (.3, -5, 1.5), 74), 'plane': ((-1.9, -2.3, 2.3), (.1, -.05, 2.86), 48), 'camp': ((tx + .7, ty - .9, 1.25), (tx, ty + .05, th), 50)}, light=2048)
 if __name__ == '__main__': build()
